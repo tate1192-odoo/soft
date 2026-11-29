@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="master_v3_document">
+        <t t-call="master_product_pdf.master_v3_ext">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <t t-set="forced_vat" t-value="doc.fiscal_position_id.foreign_vat"/>
+            <t t-set="is_proforma" t-value="env.context.get('proforma', False)"/>
+
+            <!-- ════════════════════════════════════════════════════
+                 LAYOUT TITLE — Layout'daki h2'yi doldurur
+                 ════════════════════════════════════════════════════ -->
+            <t t-set="layout_document_title">
+                <span>Teklif #</span>
+                <span t-field="doc.name"/>
+            </t>
+
+            <!-- ════════════════════════════════════════════════════
+                 PAGE 1 — Cover
+                 ════════════════════════════════════════════════════ -->
+            <div class="page">
+                <div class="oe_structure"/>
+
+                <!-- Greeting -->
+                <div class="mv3-greeting">
+                    <strong>Sayın</strong>
+                    <t t-if="doc.partner_id.name">
+                        <strong t-field="doc.partner_id.name"/>
+                    </t>
+                    <t t-else="">
+                        <strong t-field="doc.partner_id.parent_id.name"/>
+                    </t>
+                    <span t-if="doc.sale_terms_up" class="text-dark">
+                        <span t-out="doc.sale_terms_up"/>
+                    </span>
+                </div>
+
+                <!-- Product image -->
+                <div class="align-items-start mb-3">
+                    <t t-if="doc.master_product_id">
+                        <h5 class="mv3-cover-product-name">
+                            <span t-out="doc.master_product_id.name"/>
+                        </h5>
+                    </t>
+                    <t t-if="doc.master_product_id and doc.master_product_id.image_1920">
+                        <div class="mv3-cover-image">
+                            <img t-att-src="image_data_uri(doc.master_product_id.image_1920)"/>
+                            <div class="mv3-cover-image-caption">* Temsili görseldir. Teklifteki ürünle farklılık gösterebilir.</div>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Bank info -->
+                <div t-if="doc.sale_bank_id" class="mb-3">
+                    <span t-field="doc.sale_bank_id.bank"/>
+                </div>
+            </div>
+
+            <!-- ════════════════════════════════════════════════════
+                 PAGE 2 — Standard Features
+                 ════════════════════════════════════════════════════ -->
+            <t t-if="doc.product_standard_features">
+                <div class="page-break"/>
+                <div class="page">
+                    <div class="mv3-features">
+                        <div class="mv3-features-title">Standart Özellikler</div>
+                        <div class="mv3-features-body">
+                            <span t-out="doc.product_standard_features"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ════════════════════════════════════════════════════
+                 PAGE 3 — Technical Features
+                 ════════════════════════════════════════════════════ -->
+            <t t-if="doc.product_capacity_information">
+                <div class="page-break"/>
+                <div class="page">
+                    <div class="mv3-features">
+                        <div class="mv3-features-title">Teknik Özellikler</div>
+                        <div class="mv3-features-body">
+                            <span t-out="doc.product_capacity_information"/>
+                        </div>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ════════════════════════════════════════════════════
+                 PAGE 4 — Order Lines + Totals + Terms
+                 ════════════════════════════════════════════════════ -->
+            <div class="page-break"/>
+            <div class="page">
+                <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
+                <t t-set="display_discount" t-value="any(l.discount > 0 for l in lines_to_report)"/>
+                <t t-set="hide_taxes_details" t-value="False"/>
+                <t t-set="display_taxes"
+                   t-value="not hide_taxes_details and any(l._has_taxes() for l in lines_to_report)"/>
+
+                <table class="mv3-table table o_main_table table-borderless">
+                    <thead style="display: table-row-group">
+                        <tr>
+                            <th name="th_description" class="text-start">Açıklama</th>
+                            <th name="th_quantity" class="text-end text-nowrap">Miktar</th>
+                            <th name="th_priceunit" class="text-end text-nowrap">Birim Fiyat</th>
+                            <th name="th_discount" t-if="display_discount" class="text-end"><span>İnd.%</span></th>
+                            <th name="th_taxes" t-if="display_taxes" class="text-end"><span>Vergi</span></th>
+                            <th name="th_subtotal" class="text-end"><span>Tutar</span></th>
+                        </tr>
+                    </thead>
+                    <tbody class="sale_tbody">
+                        <t t-set="current_section" t-value="None"/>
+                        <t t-set="current_subsection" t-value="None"/>
+                        <t t-set="price_field" t-value="'price_total' if hide_taxes_details else 'price_subtotal'"/>
+
+                        <t t-foreach="lines_to_report" t-as="line">
+                            <t t-set="is_note" t-value="line.display_type == 'line_note'"/>
+                            <t t-set="is_section" t-value="line.display_type == 'line_section'"/>
+                            <t t-set="is_subsection" t-value="line.display_type == 'line_subsection'"/>
+                            <t t-set="is_combo" t-value="line.product_type == 'combo'"/>
+
+                            <t t-if="is_section">
+                                <t t-set="current_section" t-value="line"/>
+                                <t t-set="current_subsection" t-value="None"/>
+                                <t t-set="line_padding" t-value="0"/>
+                                <t t-set="collapse_prices" t-value="line.collapse_prices"/>
+                            </t>
+                            <t t-elif="is_subsection">
+                                <t t-set="current_subsection" t-value="line"/>
+                                <t t-set="line_padding" t-value="2"/>
+                                <t t-set="collapse_prices" t-value="collapse_prices or line.collapse_prices"/>
+                            </t>
+                            <t t-else="">
+                                <t t-set="line_padding"
+                                   t-value="3 if current_subsection else (2 if current_section else 0)"/>
+                            </t>
+
+                            <t t-if="line.combo_item_id">
+                                <t t-set="line_padding" t-value="line_padding + 1"/>
+                            </t>
+
+                            <t t-set="padding_class" t-value="line_padding and ('px-' + str(line_padding)) or ''"/>
+                            <t t-set="show_section_total"
+                               t-value="is_section or not line.parent_id.collapse_prices"/>
+
+                            <t t-if="not line.collapse_composition">
+                                <tr t-if="is_section or is_subsection"
+                                    name="tr_section"
+                                    t-att-class="'fw-bolder o_line_section' if is_section else 'fw-bold o_line_subsection'">
+                                    <t t-set="show_section_total"
+                                       t-value="(is_section or not line.parent_id.collapse_prices) and not line.is_downpayment"/>
+                                    <t t-set="section_name_colspan"
+                                       t-value="3 + (1 if display_discount else 0) + (1 if display_taxes else 0)"/>
+                                    <t t-if="not show_section_total">
+                                        <t t-set="section_name_colspan" t-value="99"/>
+                                    </t>
+                                    <td name="td_section_name"
+                                        t-att-colspan="section_name_colspan"
+                                        t-att-class="padding_class">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td t-if="show_section_total" name="td_section_price"
+                                        class="text-end o_price_total">
+                                        <span name="price_subtotal_section"
+                                              t-out="line._get_section_totals(price_field)"
+                                              class="text-nowrap"
+                                              t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr t-elif="is_note" name="tr_note" class="fst-italic o_line_note">
+                                    <td name="td_note_name" colspan="99" t-att-class="padding_class">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                </tr>
+                                <tr t-elif="is_combo" name="tr_combo" class="fw-bold o_line_subsection">
+                                    <td name="td_combo_name"
+                                        t-att-colspan="3 + (1 if display_discount else 0) + (1 if display_taxes else 0)"
+                                        t-att-class="padding_class">
+                                        <span t-field="line.name"/> x <span t-field="line.product_uom_qty" t-options="{'widget': 'integer'}"/>
+                                    </td>
+                                    <td name="td_combo_price" class="text-end o_price_total">
+                                        <span t-if="not collapse_prices"
+                                              name="price_subtotal_combo"
+                                              t-out="line._get_combo_totals(price_field)"
+                                              class="text-nowrap"
+                                              t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                </tr>
+                                <tr t-else="" name="tr_product">
+                                    <td name="td_product_name" t-att-class="padding_class">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td name="td_product_quantity" class="o_td_quantity text-end">
+                                        <span t-field="line.product_uom_qty" class="text-nowrap"/>
+                                        <span t-field="line.product_uom_id"/>
+                                    </td>
+                                    <td name="td_product_priceunit" class="text-end text-nowrap">
+                                        <span t-if="not collapse_prices" t-field="line.price_unit"/>
+                                    </td>
+                                    <td t-if="display_discount" name="td_product_discount" class="text-end">
+                                        <t t-if="not collapse_prices">
+                                            <span t-if="line.discount > 0" t-field="line.discount"/>
+                                        </t>
+                                    </td>
+                                    <t t-set="taxes"
+                                       t-value="', '.join(tax.tax_label for tax in line.tax_ids if tax.tax_label)"/>
+                                    <td t-if="display_taxes" name="td_product_taxes"
+                                        t-attf-class="text-end {{ 'text-nowrap' if len(taxes) &lt; 10 else '' }}">
+                                        <span t-out="taxes"/>
+                                    </td>
+                                    <td name="td_product_subtotal" class="text-end o_price_total">
+                                        <t t-if="not line.is_downpayment and not collapse_prices">
+                                            <span t-field="line.price_subtotal"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                            <t t-else="">
+                                <tr t-foreach="line._get_grouped_section_summary(display_taxes)"
+                                    t-as="section_line" name="tr_section_group" class="o_line_section">
+                                    <td name="td_section_group_name" t-att-class="padding_class">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td name="td_section_group_quantity" class="text-end text-nowrap">
+                                        <span>1.00 Birim</span>
+                                    </td>
+                                    <td name="td_section_group_priceunit" class="text-end text-nowrap">
+                                        <span t-if="show_section_total"
+                                              t-out="section_line['price_subtotal']"
+                                              t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                    <td t-if="display_discount" name="td_section_group_discount">
+                                        <t t-set="aggregated_discount" t-value="section_line.get('discount', 0)"/>
+                                        <span t-if="aggregated_discount" t-out="aggregated_discount"/>
+                                    </td>
+                                    <td t-if="display_taxes" name="td_section_group_taxes"
+                                        t-attf-class="text-end {{ 'text-nowrap' if len(section_line['tax_labels']) &lt; 10 else '' }}">
+                                        <span t-out="', '.join(section_line['tax_labels'])"/>
+                                    </td>
+                                    <td name="td_section_group_total" class="text-end o_price_total">
+                                        <span t-if="show_section_total"
+                                              t-out="section_line[price_field]"
+                                              t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
+                                    </td>
+                                </tr>
+                            </t>
+                        </t>
+                    </tbody>
+                </table>
+
+                <!-- Totals -->
+                <div class="mv3-totals-wrapper" name="so_total_summary">
+                    <table class="mv3-totals table table-borderless">
+                        <t t-call="sale.document_tax_totals">
+                            <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                            <t t-set="currency" t-value="doc.currency_id"/>
+                        </t>
+                    </table>
+                </div>
+
+                <!-- Portal QR -->
+                <t t-set="mv3_portal_url" t-value="doc.get_portal_url()"/>
+                <div class="mv3-portal" t-if="doc.state in ('draft', 'sent')">
+                    <table class="mv3-portal-table">
+                        <tr>
+                            <td class="mv3-portal-qr">
+                                <img t-att-src="'/master_product_pdf/qr?value=%s&amp;size=128' % quote_plus(mv3_portal_url)" alt="QR"/>
+                            </td>
+                            <td class="mv3-portal-text">
+                                <strong>Online Onay</strong>
+                                Bu teklifi telefonunuzda açmak için karekodu okutun; dilediğiniz an görüntüleyip ön onay verebilirsiniz.
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <div class="oe_structure"/>
+
+                <!-- Terms -->
+                <div t-if="doc.sale_terms_down" class="mv3-terms">
+                    <div class="mv3-terms-title">Şartlar ve Koşullar</div>
+                    <div class="mv3-terms-body" t-out="doc.sale_terms_down"/>
+                </div>
+
+                <!-- Signature -->
+<!--                <div t-if="doc.signature" class="mt-4" name="signature">-->
+<!--                    <div class="row">-->
+<!--                        <div class="offset-7 col-5 text-center">-->
+<!--                            <strong>İmza</strong>-->
+<!--                            <div>-->
+<!--                                <img t-att-src="image_data_uri(doc.signature)" style="max-height: 3cm; max-width: 6cm;"/>-->
+<!--                            </div>-->
+<!--                            <span t-field="doc.signed_by"/>-->
+<!--                        </div>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+                <!-- Notes -->
+                <div t-if="doc.note" class="mt-3">
+                    <span t-field="doc.note" name="order_note"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="master_v3_quotation">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="master_product_pdf.master_v3_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

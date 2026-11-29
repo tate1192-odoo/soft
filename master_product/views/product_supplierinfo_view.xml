@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--
+        Single source of truth for the is_default column.
+        Base tree view extends to add the toggle + decoration.
+        The product form's Vendors tab uses purchase.*_tree_view2
+        (mode="primary", inherit_id=base), so this extension is
+        automatically inherited by those primary views too.
+        No need for separate primary extensions — that would add
+        the column twice.
+    -->
+    <record id="view_product_supplier_tree_inherit_is_default" model="ir.ui.view">
+        <field name="name">product.supplierinfo.tree.inherit.is_default</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_tree_view"/>
+        <field name="arch" type="xml">
+            <list position="attributes">
+                <attribute name="decoration-muted">not is_default</attribute>
+            </list>
+            <field name="price" position="before">
+                <field name="is_default" optional="show" widget="boolean_toggle"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_product_supplierinfo_form_inherit_is_default" model="ir.ui.view">
+        <field name="name">product.supplierinfo.form.inherit.is_default</field>
+        <field name="model">product.supplierinfo</field>
+        <field name="inherit_id" ref="product.product_supplierinfo_form_view"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="before">
+                <field name="is_default"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>

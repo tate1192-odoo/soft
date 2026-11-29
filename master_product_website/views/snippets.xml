@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="s_master_product_features" name="Product Features">
+        <section class="s_master_product_features o_cc o_cc2 pt48 pb48">
+            <div class="container">
+                <div class="row d-flex align-items-stretch">
+                    <div class="col-lg-6 pt16 pb16" data-name="Features Card">
+                        <div class="card border-0 shadow-sm h-100 o_cc o_cc5">
+                            <div class="card-body">
+                                <h4 class="card-header border-0 bg-transparent">
+                                    <i class="fa fa-list-check me-2"></i>
+                                    <span>Standart Özellikleri</span>
+                                </h4>
+                                <ul class="list-group list-group-flush bg-transparent">
+                                    <li class="list-group-item border-0 bg-transparent"><p>Ürünün standart özelliklerini buraya yazın.</p></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-6 pt16 pb16" data-name="Capacity Card">
+                        <div class="card border-0 shadow-sm h-100 o_cc o_cc3">
+                            <div class="card-body">
+                                <h4 class="card-header border-0 bg-transparent">
+                                    <i class="fa fa-gauge-high me-2"></i>
+                                    <span>Kapasite Bilgileri</span>
+                                </h4>
+                                <ul class="list-group list-group-flush bg-transparent">
+                                    <li class="list-group-item border-0 bg-transparent"><p>Ürünün kapasite bilgilerini buraya yazın.</p></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </template>
+
+    <template id="snippet_structure_extend" inherit_id="website.snippets">
+        <xpath expr="//snippets[@id='snippet_structure']" position="inside">
+            <t t-snippet="master_product_website.s_master_product_features"
+               string="Product Features"
+               group="content"/>
+        </xpath>
+    </template>
+
+</odoo>

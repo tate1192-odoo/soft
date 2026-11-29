@@ -1,0 +1,186 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* master_product_sale
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-10-15 21:01+0000\n"
+"PO-Revision-Date: 2026-10-15 21:01+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: master_product_sale
+#: model:ir.model.fields,help:master_product_sale.field_res_config_settings__group_master_sale_edit_order_date
+#: model_terms:ir.ui.view,arch_db:master_product_sale.res_config_settings_view_form_master_sale
+msgid ""
+"Allow internal users to change the order date of a confirmed sales order."
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__master_sale_can_edit_order_date
+msgid "Can Edit Order Date"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model,name:master_product_sale.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_res_config_settings__display_name
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__display_name
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: master_product_sale
+#: model:res.groups,name:master_product_sale.group_master_sale_edit_order_date
+msgid "Edit Order Date"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_res_config_settings__group_master_sale_edit_order_date
+msgid "Edit Order Date of Confirmed Orders"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_res_config_settings__id
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__id
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__id
+msgid "ID"
+msgstr ""
+
+#. module: master_product_sale
+#: model:res.groups.privilege,name:master_product_sale.master_sale_privilege
+msgid "Master Sale"
+msgstr ""
+
+#. module: master_product_sale
+#: model_terms:ir.ui.view,arch_db:master_product_sale.res_config_settings_view_form_master_sale
+msgid "Order Date"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model,name:master_product_sale.model_sale_order
+msgid "Sales Order"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,help:master_product_sale.field_sale_order__master_sale_can_edit_order_date
+msgid ""
+"Whether the current user may change the order date of a confirmed order; "
+"drives the readonly modifier of the Order Date field on the form."
+msgstr ""
+
+#. module: master_product_sale
+#. odoo-python
+#: code:addons/master_product_sale/models/sale_order.py:0
+msgid ""
+"You are not allowed to change the order date of a confirmed order. Enable "
+"'Edit Order Date' in the Sales settings or ask an administrator."
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__bank
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__sale_bank_id
+msgid "Bank Content"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.ui.menu,name:master_product_sale.menu_bank_invoice_template_sale
+msgid "Bank Document"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__name
+msgid "Bank Name"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.actions.act_window,name:master_product_sale.action_sale_bank_template
+#: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_form_view
+#: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_list_view
+#: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_search_view
+msgid "Bank Templates"
+msgstr ""
+
+#. module: master_product_sale
+#: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_form_view
+msgid "Bank Title..."
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__product_capacity_information
+msgid "Capacity Information"
+msgstr ""
+
+#. module: master_product_sale
+#: model_terms:ir.ui.view,arch_db:master_product_sale.master_sale_order_view_form
+msgid "Capacity Information:"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__master_order_delivery
+msgid "Delivery Time"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields.selection,name:master_product_sale.selection__sale_bank_template__priority__1
+msgid "High"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields.selection,name:master_product_sale.selection__sale_bank_template__priority__0
+msgid "Low"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__master_product_id
+msgid "Master Product"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__priority
+msgid "Priority"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model,name:master_product_sale.model_sale_bank_template
+msgid "Sale Bank Template"
+msgstr ""
+
+#. module: master_product_sale
+#: model_terms:ir.ui.view,arch_db:master_product_sale.master_sale_order_view_form
+msgid "Specifications"
+msgstr ""
+
+#. module: master_product_sale
+#: model:ir.model.fields,field_description:master_product_sale.field_sale_order__product_standard_features
+msgid "Standard Features"
+msgstr ""

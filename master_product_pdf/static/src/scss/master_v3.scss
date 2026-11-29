@@ -1,0 +1,422 @@
+// ── Master v3 — Modern Elegant Invoice Template ────────────────
+// Inspired by Invoma invoice design — clean header with
+// transparent logo left + accent-shaped company info right.
+//
+// wkhtmltopdf-compatible: no CSS custom properties.
+
+// ── Variables ──────────────────────────────────────────────────
+$mv3-primary: #2c3e50;      // Dark blue-gray (headings, total)
+$mv3-accent: #007aff;        // Bright blue (top bar, shape bg, borders)
+$mv3-accent-bg: rgba(0, 122, 255, 0.08);  // Light blue bg (info panel)
+$mv3-light-bg: #f8f9fa;    // Light gray (table header)
+$mv3-text: #2c3e50;         // Body text
+$mv3-muted: #7f8c8d;       // Secondary text
+$mv3-border: #e5e9f0;      // Subtle borders
+
+// ── Base Font ──────────────────────────────────────────────────
+.mv3-body,
+.mv3-header,
+.mv3-footer {
+    font-family: 'Helvetica', 'Inter', 'Lato', sans-serif;
+}
+
+.mv3-company-name,
+.mv3-title,
+.mv3-badge-number,
+strong, b, .fw-bold {
+    font-family: 'Helvetica', 'Inter', 'Lato', sans-serif;
+    font-weight: 700;
+}
+
+// ── HEADER ──────────────────────────────────────────────────────
+.mv3-header {
+    border-top: 4px solid $mv3-accent;
+    padding-top: 18px;
+    margin-bottom: 15px;
+}
+
+.mv3-header-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td, th { border: none; padding: 0; }
+}
+
+// Logo — sol taraf, şeffaf
+.mv3-header-logo {
+    width: 25%;
+    vertical-align: middle;
+
+    img {
+        max-height: 5rem;
+        max-width: 12rem;
+        background: transparent !important;
+    }
+}
+
+// Firma bilgileri — sağ taraf, açık renk zeminli
+.mv3-header-info {
+    width: 75%;
+    vertical-align: middle;
+    padding-left: 20px;
+}
+
+.mv3-header-shape {
+    display: inline-block;
+    background-color: $mv3-accent-bg;
+    border: 1px solid rgba($mv3-accent, 0.15);
+    border-radius: 8px;
+    padding: 12px 20px;
+    width: 100%;
+}
+
+.mv3-header-shape-inner {
+    width: 100%;
+}
+
+.mv3-company-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: $mv3-primary;
+    margin-bottom: 4px;
+}
+
+// Contact info grid (table-based for wkhtmltopdf)
+.mv3-contact-grid {
+    width: 100%;
+    border-collapse: collapse;
+
+    td, th { border: none; padding: 0; }
+}
+
+.mv3-contact-icon {
+    width: 20px;
+    vertical-align: middle;
+    color: $mv3-accent;
+
+    svg {
+        display: block;
+        width: 14px;
+        height: 14px;
+    }
+}
+
+.mv3-contact-value {
+    font-size: 12px;
+    color: $mv3-muted;
+    vertical-align: middle;
+    padding-right: 15px;
+    line-height: 1.6;
+}
+
+// ── ADDRESS BLOCK ──────────────────────────────────────────────
+.mv3-address-block {
+    border-left: 3px solid $mv3-accent;
+    padding-left: 12px;
+    margin-bottom: 15px;
+
+    address p { margin-bottom: 0; }
+}
+
+// ── INFO BAR (Invoice #, Date, Due Date) ──────────────────────
+.mv3-info-bar {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: $mv3-light-bg;
+    border: 1px solid $mv3-border;
+    border-radius: 6px;
+    margin-bottom: 15px;
+
+    td { padding: 0; }
+}
+
+.mv3-info-item {
+    padding: 10px 15px !important;
+    border: none;
+    width: 33.33%;
+}
+
+.mv3-info-label {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: $mv3-muted;
+    display: block;
+    margin-bottom: 1px;
+}
+
+.mv3-info-value {
+    font-size: 16px;
+    color: $mv3-primary;
+    font-weight: 600;
+}
+
+// ── MAIN TABLE ─────────────────────────────────────────────────
+.mv3-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 15px;
+
+    thead tr {
+        background-color: $mv3-accent-bg;
+    }
+
+    thead th {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: $mv3-primary;
+        padding: 8px 6px;
+        font-weight: 700;
+        border-bottom: 2px solid $mv3-accent;
+    }
+
+    tbody td {
+        padding: 6px;
+        font-size: 13px;
+        color: $mv3-text;
+        border-bottom: 1px solid $mv3-border;
+        vertical-align: middle;
+    }
+
+    tbody tr:last-child td {
+        border-bottom: none;
+    }
+
+    tbody tr.o_line_section td {
+        background-color: $mv3-light-bg;
+        font-weight: 700;
+        border-top: 2px solid $mv3-accent;
+        border-bottom: 2px solid $mv3-accent;
+    }
+
+    tbody tr.o_line_subsection td {
+        background-color: #f4f5f7;
+        font-weight: 600;
+    }
+
+    tbody tr.o_line_note td {
+        font-style: italic;
+    }
+}
+
+// ── TOTALS ──────────────────────────────────────────────────────
+.mv3-totals-wrapper {
+    display: flex;
+    -webkit-box-pack: end;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.mv3-totals {
+    width: 45%;
+    border-collapse: collapse;
+
+    td {
+        border: none;
+        padding: 4px 6px;
+        font-size: 12px;
+        color: $mv3-muted;
+    }
+
+    td:first-child {
+        text-align: left;
+    }
+
+    td:last-child {
+        text-align: right;
+        width: 40%;
+    }
+
+    .mv3-totals-grand {
+        td {
+            border-top: 2px solid $mv3-accent;
+            font-weight: 700;
+            font-size: 14px;
+            color: $mv3-primary;
+            padding-top: 6px;
+        }
+    }
+}
+
+// ── TERMS ──────────────────────────────────────────────────────
+.mv3-terms {
+    border-top: 1px solid $mv3-border;
+    padding-top: 10px;
+    margin-bottom: 15px;
+
+    .mv3-terms-title {
+        font-size: 12px;
+        font-weight: 700;
+        color: $mv3-primary;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 4px;
+    }
+
+    .mv3-terms-body {
+        font-size: 12px;
+        color: $mv3-text;
+        line-height: 1.6;
+    }
+}
+
+// ── BADGE ───────────────────────────────────────────────────────
+.mv3-badge {
+    text-align: right;
+
+    .mv3-badge-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: $mv3-muted;
+        display: block;
+    }
+
+    .mv3-badge-number {
+        font-size: 18px;
+        font-weight: 700;
+        color: $mv3-primary;
+    }
+}
+
+// ── FOOTER ─────────────────────────────────────────────────────
+.mv3-footer {
+    border-top: 1px solid $mv3-border;
+    padding-top: 6px;
+}
+
+.mv3-footer-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td, th { border: none; }
+}
+
+.mv3-footer-left {
+    width: 60%;
+    text-align: left;
+    font-size: 12px;
+    color: $mv3-muted;
+}
+
+.mv3-footer-right {
+    width: 40%;
+    text-align: right;
+    font-size: 12px;
+    color: $mv3-muted;
+}
+
+// ── UTILITIES ──────────────────────────────────────────────────
+.page-break {
+    page-break-before: always;
+}
+
+.mv3-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: $mv3-primary;
+    margin-bottom: 15px;
+}
+
+.mv3-greeting {
+    font-size: 12px;
+    color: $mv3-text;
+    margin-bottom: 10px;
+}
+
+// ── COVER ──────────────────────────────────────────────────────
+.mv3-cover-product-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: $mv3-primary;
+    margin-bottom: 10px;
+}
+
+.mv3-cover-image {
+    display: inline-block;
+    padding: 12px;
+    border: 1px solid $mv3-border;
+    border-radius: 8px;
+    background-color: #fff;
+
+    img {
+        max-height: 330px;
+        max-width: 100%;
+        display: block;
+        background-color: transparent !important;
+    }
+}
+
+.mv3-cover-image-caption {
+    font-size: 10px;
+    color: $mv3-muted;
+    font-style: italic;
+    margin-top: 6px;
+}
+
+// ── FEATURES PANEL (standard / technical pages) ────────────────
+.mv3-features {
+    border: 1px solid $mv3-border;
+    border-left: 4px solid $mv3-accent;
+    border-radius: 6px;
+
+    .mv3-features-title {
+        background-color: $mv3-light-bg;
+        border-bottom: 1px solid $mv3-border;
+        padding: 8px 14px;
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: $mv3-primary;
+    }
+
+    .mv3-features-body {
+        padding: 12px 14px;
+        font-size: 12px;
+        color: $mv3-text;
+        line-height: 1.6;
+    }
+}
+
+// ── Zebra rows (visual only — sections keep their own bg) ──────
+.mv3-table tbody tr:nth-child(even):not(.o_line_section):not(.o_line_subsection) td {
+    background-color: #fafbfc;
+}
+
+// ── PORTAL QR ──────────────────────────────────────────────────
+.mv3-portal {
+    border: 1px solid $mv3-border;
+    border-left: 4px solid $mv3-accent;
+    border-radius: 6px;
+    background-color: $mv3-accent-bg;
+    padding: 8px 12px;
+    margin-top: 4px;
+}
+
+.mv3-portal-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td, th { border: none; }
+}
+
+.mv3-portal-qr img {
+    width: 64px;
+    height: 64px;
+}
+
+.mv3-portal-text {
+    font-size: 11px;
+    color: $mv3-text;
+    padding-left: 12px;
+    line-height: 1.5;
+
+    strong {
+        font-size: 12px;
+        color: $mv3-primary;
+        display: block;
+        margin-bottom: 2px;
+    }
+}

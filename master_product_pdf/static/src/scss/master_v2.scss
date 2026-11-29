@@ -1,0 +1,258 @@
+// Master v2 - Corporate PDF Report Styles
+// S00077.pdf referans alınarak sadeleştirilmiştir
+
+// ── Variables ──────────────────────────────────────────────
+$mv2-dark: $o-gray-900;
+$mv2-muted: $o-gray-600;
+$mv2-light-bg: $gray-100;
+$mv2-border: $gray-300;
+
+// ── Header ─────────────────────────────────────────────────
+.master-v2-header {
+    border-bottom: 1px solid $mv2-dark;
+}
+
+.master-v2-header-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td, th {
+        border: none;
+        padding: 0;
+    }
+}
+
+.master-v2-header-logo {
+    width: 22%;
+    vertical-align: middle;
+    padding: 6px 12px;
+
+    img {
+        max-height: 5rem;
+        max-width: 10rem;
+    }
+}
+
+.master-v2-header-info {
+    width: 78%;
+    vertical-align: middle;
+    text-align: right;
+    padding: 6px 12px;
+}
+
+.master-v2-contact-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: $mv2-dark;
+    font-size: 9px;
+    line-height: 1.5;
+}
+
+.master-v2-company-name {
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 1px;
+}
+
+.master-v2-vat-row {
+    font-size: 8px;
+    color: $mv2-muted;
+}
+
+// ── Body ────────────────────────────────────────────────────
+.master-v2-body {
+    padding: 15px 0;
+}
+
+// ── Footer ─────────────────────────────────────────────────
+.master-v2-footer {
+    border-top: 1px solid $mv2-border;
+}
+
+.master-v2-footer-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    td, th {
+        border: none;
+    }
+}
+
+.master-v2-footer-left {
+    width: 50%;
+    text-align: left;
+    color: $mv2-dark;
+    font-size: 9px;
+    font-weight: 600;
+    padding-top: 4px;
+}
+
+.master-v2-footer-right {
+    width: 50%;
+    text-align: right;
+    color: $mv2-muted;
+    font-size: 9px;
+    padding-top: 4px;
+}
+
+// ── Partner Block ───────────────────────────────────────────
+.master-v2-partner-block {
+    border-left: 3px solid $mv2-dark;
+    padding-left: 12px;
+}
+
+.master-v2-partner-vat {
+    font-size: 11px;
+    color: $mv2-muted;
+}
+
+// ── Order Badge ─────────────────────────────────────────────
+.master-v2-order-badge {
+    background-color: $mv2-dark;
+    color: $o-white;
+    padding: 10px 16px;
+    display: inline-block;
+    text-align: center;
+}
+
+.master-v2-order-badge-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: $gray-400;
+}
+
+.master-v2-order-badge-number {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 2px;
+}
+
+// ── Greeting ────────────────────────────────────────────────
+.master-v2-greeting {
+    font-size: 13px;
+    color: $mv2-dark;
+}
+
+// ── Info Bar ────────────────────────────────────────────────
+.master-v2-info-bar {
+    background-color: $mv2-light-bg;
+    border: 1px solid $mv2-border;
+    padding: 10px 15px;
+    display: block;
+    width: 100%;
+
+    & > .col {
+        float: left;
+    }
+}
+
+.master-v2-info-label {
+    color: $mv2-muted;
+    text-transform: uppercase;
+    font-size: 9px;
+    letter-spacing: 0.5px;
+}
+
+.master-v2-info-value {
+    font-weight: 600;
+    color: $mv2-dark;
+    font-size: 12px;
+}
+
+// ── Terms ───────────────────────────────────────────────────
+.master-v2-terms {
+    padding-top: 12px;
+    border-top: 1px solid $mv2-border;
+}
+
+.master-v2-terms-title {
+    font-size: 11px;
+    color: $mv2-dark;
+    font-weight: 700;
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.master-v2-terms-body {
+    font-size: 10px;
+    color: $mv2-muted;
+    line-height: 1.5;
+}
+
+// ── Page Break ───────────────────────────────────────────────
+.page-break {
+    page-break-before: always;
+}
+
+.page-break-after {
+    page-break-after: always;
+}
+
+// ── Main Table ───────────────────────────────────────────────
+.master-v2-table {
+    width: 100%;
+    border-collapse: collapse;
+
+    thead tr {
+        background-color: $gray-200;
+        border-bottom: 2px solid $mv2-dark;
+    }
+
+    thead th {
+        font-size: 14px;
+        font-weight: 700;
+        color: $mv2-dark;
+        padding: 8px 6px;
+        vertical-align: middle;
+    }
+
+    tbody tr {
+        border-bottom: 1px solid $mv2-border;
+        &:last-child { border-bottom: none; }
+    }
+
+    tbody td {
+        padding: 6px;
+        font-size: 12px;
+        vertical-align: middle;
+    }
+
+    tbody tr.o_line_section {
+        border-top: 1px solid $mv2-dark;
+        td {
+            background-color: $gray-200;
+            font-weight: 700;
+        }
+    }
+
+    tbody tr.o_line_subsection {
+        td {
+            background-color: $gray-100;
+            font-weight: 600;
+        }
+    }
+}
+
+// ── Zebra rows (visual only — sections keep their own bg) ──────
+.master-v2-table tbody tr:nth-child(even):not(.o_line_section):not(.o_line_subsection) td {
+    background-color: $gray-100;
+}
+
+// ── Totals emphasis ──────────────────────────────────────────
+.master-v2-body .o_total_table {
+    width: 45%;
+    margin-left: auto;
+
+    td {
+        font-size: 12px;
+    }
+
+    tr.o_total td {
+        font-weight: 700;
+        font-size: 14px;
+        border-top: 2px solid $mv2-dark;
+    }
+}
