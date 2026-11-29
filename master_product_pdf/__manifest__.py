@@ -1,7 +1,7 @@
 # Copyright 2019 - Today Softteknik (<https://www.softteknik.com>)
 {
-    'name': 'Master PDF',
-    'summary': 'Master PDF Out',
+    'name': 'Master Product PDF',
+    'summary': 'Master product quotation, agreement and proforma PDF reports',
     'category': 'Extra Tools',
     'author': 'Softteknik Bilişim',
     'website': 'https://softteknik.com',
@@ -9,7 +9,6 @@
     'version': '19.0.1.2.0',
     'depends': [
         'sale',
-        'project',
         'master_product',
         'master_product_sale',
         'sale_terms',

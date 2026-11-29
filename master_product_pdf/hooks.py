@@ -10,7 +10,7 @@ def _merge_module_records(cr):
         (_OLD_MODULE,),
     )
     old_module = cr.fetchone()
-    if not old_module or old_module[1] != "installed":
+    if not old_module or old_module[1] not in ("installed", "to upgrade"):
         return False
 
     old_id, _old_state, old_version = old_module
