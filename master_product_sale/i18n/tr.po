@@ -95,19 +95,23 @@ msgstr ""
 "bölümünden 'Sipariş Tarihini Düzenle' seçeneğini açın veya yöneticinize "
 "başvurun."
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__bank
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_order__sale_bank_id
 msgid "Bank Content"
 msgstr "Banka İçeriği"
 
+#. module: master_product_sale
 #: model:ir.ui.menu,name:master_product_sale.menu_bank_invoice_template_sale
 msgid "Bank Document"
 msgstr "Banka Belgesi"
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__name
 msgid "Bank Name"
 msgstr "Banka Adı"
 
+#. module: master_product_sale
 #: model:ir.actions.act_window,name:master_product_sale.action_sale_bank_template
 #: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_form_view
 #: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_list_view
@@ -115,62 +119,77 @@ msgstr "Banka Adı"
 msgid "Bank Templates"
 msgstr "Banka Şablonları"
 
+#. module: master_product_sale
 #: model_terms:ir.ui.view,arch_db:master_product_sale.sale_bank_template_form_view
 msgid "Bank Title..."
 msgstr "Banka Unvanı..."
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_order__product_capacity_information
 msgid "Capacity Information"
 msgstr "Kapasite Bilgileri"
 
+#. module: master_product_sale
 #: model_terms:ir.ui.view,arch_db:master_product_sale.master_sale_order_view_form
 msgid "Capacity Information:"
 msgstr "Kapasite Bilgileri:"
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__create_uid
 msgid "Created by"
 msgstr ""
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__create_date
 msgid "Created on"
 msgstr ""
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_order__master_order_delivery
 msgid "Delivery Time"
 msgstr "Teslim Zamanı"
 
+#. module: master_product_sale
 #: model:ir.model.fields.selection,name:master_product_sale.selection__sale_bank_template__priority__1
 msgid "High"
 msgstr "Yüksek"
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__write_uid
 msgid "Last Updated by"
 msgstr ""
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__write_date
 msgid "Last Updated on"
 msgstr ""
 
+#. module: master_product_sale
 #: model:ir.model.fields.selection,name:master_product_sale.selection__sale_bank_template__priority__0
 msgid "Low"
 msgstr ""
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_order__master_product_id
 msgid "Master Product"
 msgstr ""
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_bank_template__priority
 msgid "Priority"
 msgstr "Öncelik"
 
+#. module: master_product_sale
 #: model:ir.model,name:master_product_sale.model_sale_bank_template
 msgid "Sale Bank Template"
 msgstr ""
 
+#. module: master_product_sale
 #: model_terms:ir.ui.view,arch_db:master_product_sale.master_sale_order_view_form
 msgid "Specifications"
 msgstr "Özellikler"
 
+#. module: master_product_sale
 #: model:ir.model.fields,field_description:master_product_sale.field_sale_order__product_standard_features
 msgid "Standard Features"
 msgstr "Standart Özellikler"
