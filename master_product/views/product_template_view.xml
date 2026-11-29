@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="master_product_template_search_view" model="ir.ui.view">
+        <field name="name">product.template.search</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_search_view"/>
+        <field name="arch" type="xml">
+            <filter name="combo" position="after">
+                <separator/>
+                <filter string="Machine" name="machine" domain="[('product_kind','=','machine')]"/>
+                <filter string="Parts" name="part" domain="[('product_kind','=','part')]"/>
+                <filter string="Options" name="options" domain="[('product_kind','=','opt')]"/>
+            </filter>
+        </field>
+    </record>
+
+    <record id="master_product_template_view_form" model="ir.ui.view">
+        <field name="name">product.template.form</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <!--            <xpath expr="//page/group/group/field[@name='type']" position="after">-->
+            <!--                <field name="product_kind"/>-->
+            <!--            </xpath>-->
+            <page name="sales" position="after">
+                <page string="Master" name="master">
+                    <group>
+                        <group>
+                            <field name="product_kind"/>
+                            <field name="product_model"/>
+                            <field name="proforma_name"/>
+                        </group>
+                        <group>
+                            <field name="gtip_code"/>
+                            <field name="origin_id"/>
+                        </group>
+                    </group>
+                    <group string="Standard Features">>
+                        <field name="standard_features" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Capacity Information">
+                        <field name="capacity_information" nolabel="1" colspan="2"/>
+                    </group>
+                    <group string="Installation Info">
+                        <field name="installation_info" nolabel="1" colspan="2"/>
+                    </group>
+                </page>
+            </page>
+        </field>
+    </record>
+
+    <record id="master_product_product_list_view" model="ir.ui.view">
+        <field name="name">product.product.template.tree</field>
+        <field name="model">product.product</field>
+        <field name="inherit_id" ref="product.product_product_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="product_kind" optional="hide"/>
+            </xpath>
+            <field name="standard_price" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="uom_id" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+
+        </field>
+    </record>
+
+    <record id="master_product_template_list_view" model="ir.ui.view">
+        <field name="name">product.template.product.tree</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_tree_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='default_code']" position="after">
+                <field name="product_kind" optional="hide"/>
+            </xpath>
+            <field name="standard_price" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </field>
+            <field name="uom_id" position="attributes">
+                <attribute name="optional">hide</attribute>
+            </field>
+        </field>
+    </record>
+
+</odoo>
