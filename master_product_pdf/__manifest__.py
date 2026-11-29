@@ -1,0 +1,58 @@
+# Copyright 2019 - Today Softteknik (<https://www.softteknik.com>)
+{
+    'name': 'Master PDF',
+    'summary': 'Master PDF Out',
+    'category': 'Extra Tools',
+    'author': 'Softteknik Bilişim',
+    'website': 'https://softteknik.com',
+    'license': 'AGPL-3',
+    'version': '19.0.1.2.0',
+    'depends': [
+        'sale',
+        'project',
+        'master_product',
+        'master_product_sale',
+        'sale_terms',
+        'sale_proforma',
+        'sale_agreement',
+    ],
+    'data': [
+        'data/paper_formats.xml',
+
+        'template/header_footer_v1.xml',
+        'template/header_footer_v2.xml',
+        'template/header_footer_v3.xml',
+        # 'template/header_footer_wave.xml',
+        # 'template/header_footer_bubble.xml',
+
+        'template/master_quotation_v1.xml',
+        'template/master_quotation_v2.xml',
+        'template/master_quotation_v3.xml',
+        'template/sale_agreement.xml',
+        'template/sale_proforma.xml',
+        # 'template/inh_sale_order_pdf.xml',
+        # 'template/worksheet_pdf.xml',
+        # 'template/devreye_alama_pdf.xml',
+        # 'template/kurulum_bilgilendirme_pdf.xml',
+        # 'template/kontrol_unitesi_devreye_alma_pdf.xml',
+
+        'views/res_company.xml',
+        'views/pdf_menu.xml',
+    ],
+    'assets': {
+        'web.report_assets_common': [
+            'master_product_pdf/static/src/scss/helvetica.scss',
+            # 'master_product_pdf/static/src/scss/master_v1.scss',
+            'master_product_pdf/static/src/scss/master_v2.scss',
+            'master_product_pdf/static/src/scss/master_v3.scss',
+            'master_product_pdf/static/src/scss/report_tables.scss',
+        ],
+        # 'web.report_assets_pdf': [
+        #     'master_product_pdf/static/src/scss/helvetica.scss',
+        # ],
+    },
+    'application': True,
+    'installable': True,
+    'auto_install': False,
+    'pre_init_hook': 'pre_init_hook',
+}

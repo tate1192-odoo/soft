@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="master_sale_prof_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <div class="page" style="font-family:'Roboto'; font-size:14px !important;">
+                <div class="oe_structure"/>
+                <div class="d-flex flex-row" style="font-family:'Roboto'; font-size:16px;">
+                    <div class="col-7">
+                        <!--                        <h6>MÜŞTERİ FİRMA BİLGİLERİ </h6>-->
+                        <ul class="list-unstyled">
+                            <li t-if="doc.partner_invoice_id.name">
+                                <span t-out="doc.partner_invoice_id.name"/>
+                            </li>
+                            <li t-if="doc.partner_invoice_id.street">
+                                <span t-out="doc.partner_invoice_id.street"/>
+                            </li>
+                            <li t-if="doc.partner_invoice_id.street2">
+                                <span t-out="doc.partner_invoice_id.street2"/>
+                            </li>
+                            <li t-if="doc.partner_invoice_id.city and doc.partner_invoice_id.state_id and doc.partner_invoice_id.country_id">
+                                <span t-out="doc.partner_invoice_id.city"/>
+                                /
+                                <span class="pl-1" t-out="doc.partner_invoice_id.state_id.name"/>
+                                /
+                                <span class="pl-1" t-out="doc.partner_invoice_id.country_id.name"/>
+                            </li>
+                            <li t-if="doc.partner_invoice_id.phone">
+                                <span t-out="doc.partner_invoice_id.phone"/>
+                            </li>
+                            <li t-if="doc.partner_invoice_id.email">
+                                <span t-out="doc.partner_invoice_id.email"/>
+                            </li>
+                            <li t-if="doc.partner_invoice_id.vat">
+                                <span t-out="doc.partner_invoice_id.vat"/>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <br/>
+                <div class="row text-end mt-3">
+                    <ul class="list-unstyled" style="font-size: 16px; ">
+                        <li>
+                            <strong>Proforma No:</strong>
+                            <span t-field="doc.name"/>
+                        </li>
+                        <li>
+                            <strong>Proforma Tarihi:</strong>
+                            <span t-field="doc.date_order" t-options='{"format": "dd/MM/yyyy"}'/>
+                        </li>
+                    </ul>
+                </div>
+                <br/>
+                <div class="align-items-start row mt-4">
+                    <strong class=" " style="font-size: 30px;">Proforma Fatura:</strong>
+                </div>
+                <br/>
+
+                <div class="oe_structure"/>
+                <table class="o_has_total_table table o_main_table table-borderless">
+                    <thead style="display: table-row-group">
+                        <tr>
+                            <th name="th_description" class="text-start">Ekipmanın Tanımı</th>
+                            <th name="th_quantity" class="text-center text-nowrap">Miktar</th>
+                            <th name="th_priceunit" class="text-end text-nowrap">Menşei</th>
+                            <th name="th_priceunit" class="text-end text-nowrap">GTIP No</th>
+                        </tr>
+                    </thead>
+
+                    <tbody class="sale_tbody" style="font-size: 14px !important;">
+                        <tr>
+                            <td class="text-start">
+                                <t t-if="doc.master_product_id">
+                                    <span t-out="doc.master_product_id.proforma_name"/>
+                                </t>
+                            </td>
+                            <td class="text-center">
+                                <t t-if="doc.order_line[:1]">
+                                    <span t-field="doc.order_line[0].product_uom_qty"/>
+                                    <span t-field="doc.order_line[0].product_uom_id" groups="uom.group_uom"/>
+                                </t>
+                            </td>
+                            <td class="text-end">
+                                <t t-if="doc.master_product_id">
+                                    <span t-out="doc.master_product_id.origin_id.name"/>
+                                </t>
+                            </td>
+                            <td class="text-end">
+                                <t t-if="doc.master_product_id">
+                                    <span t-out="doc.master_product_id.gtip_code"/>
+                                </t>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+                <br/>
+                <div class="align-items-start" style=" ">
+                    <t t-set="sellers" t-value="doc.master_product_id.seller_ids"/>
+                    <ul class="list-unstyled">
+                        <li>
+                            <strong>Toplam Ürün Bedeli:</strong>
+                            <span t-field="doc.amount_total"/>
+                        </li>
+                        <t t-foreach="sellers.filtered(lambda x: x.delay == 0)" t-as="s">
+                            <li>
+                                <strong>Üretici Firma:</strong>
+                                <span t-out="s.partner_id.name"/>
+                            </li>
+                        </t>
+                        <li>
+                            <strong>Teslim Şekli:</strong>
+                            <span t-field="doc.incoterm.name"/>
+                        </li>
+                        <li>
+                            <strong>Tahmini Teslim Tarihi:</strong>
+                            <span t-field="doc.master_order_delivery"/>
+                        </li>
+                        <li>
+                            <strong>Ödeme Şekli:</strong>
+                            <span t-field="doc.payment_term_id.name"/>
+                        </li>
+                        <li>
+                            <strong>Ürün Model:</strong>
+                            <span t-field="doc.master_product_id.product_model"/>
+                        </li>
+                        <li>
+                            <t t-if="doc.sale_proforma">
+                                <span t-out="doc.sale_proforma"/>
+                            </t>
+                        </li>
+                    </ul>
+                </div>
+                <br/>
+                <div class="align-items-start">
+                    <t t-if="doc.sale_bank_id">
+                        <span t-out="doc.sale_bank_id.bank"/>
+                    </t>
+                </div>
+                <div class="row">
+                    <div class="col-2">
+                        <!--                        <strong>Alıcı Firma Kaşe ve İmza</strong>-->
+                    </div>
+                    <div class="col-6">
+                        <strong>Satıcı Firma Kaşe ve İmza</strong>
+                        <div>
+                            <img class=" " t-if="doc.company_id.pdf_signature"
+                                 t-att-src="image_data_uri(doc.company_id.pdf_signature)" style="max-height:110px;"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="sale_proforma_pdf">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="master_product_pdf.master_sale_prof_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+</odoo>
