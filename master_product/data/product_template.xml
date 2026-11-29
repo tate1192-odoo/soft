@@ -1,0 +1,126 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<odoo noupdate="1">
+    <record id="product_template_10" model="product.template">
+        <field name="name">HAITIAN CFV600 CNC Dik İşleme Merkezi</field>
+<!--        <field name="type">good</field>-->
+        <field name="product_kind">machine</field>
+        <field name="list_price">60000</field>
+        <field name="image_1920" type="base64" file="master_product/static/img/10-image_1920.png"/>
+        <field name="standard_features">
+            Yüksek Hız (High Speed) ve Yüksek hassasiyet özellikleri ile daha iyi yüzey kalitesi
+Güçlü ve geniş gövde yapısı ile uzun süre bozulmayan rijitlik
+Servo ATC (Otomatik Takım Değiştirme) Teknolojisi
+Built-in (Electro) Spindle
+Palet Tipi Talaş Konveyörü
+Gres Yağlamalı Eksenler - Otomatik Gres Pompası ile
+Spindle Soğutma Ünitesi
+Rigit Tapping (Rijit Kılavuz Çekme Fonksiyonu)
+24 İstasyonlu Kol tipi ATC ​
+Elektrik dolabı havalandırma sistemi
+Tam kapalı kasa
+Taşınabilir el çarkı
+Ayarlanabilir Hava hortumu ile ile takım soğutma sistemi
+Ayarlanabilir Bor yağı hortumu ile takım soğutma sistemi
+Bor yağı tabancası
+Hava tabancası
+Merkezi yağlama ünitesi
+Makina çalışma durumu gösteren renkli ikaz lambası
+Led İç Aydınlatma lambası
+Makina montaj ayak seti
+Takım Çantası ve Kitleri
+CE Ekipmanları
+Transformatör
+Kullanım ve Bakım Kılavuzları
+        </field>
+        <field name="capacity_information">
+
+                Tabla Ölçüleri: 900 x 430 (mm)
+Tabla T-Slot: Ölçüleri: 18 x 3 x 125 (mm)
+Maksimum Taşıma Kapasitesi: 500 (kg)
+X eksen hareket miktarı 600 (mm)
+Y eksen hareket miktarı: 430 (mm)
+Z eksen hareket miktarı: 510 (mm)
+Spindle Alnı ile Tabla Arası Mesafe: 150 ~ 660 (mm)
+Spindle motor gücü (Sürekli 30 dakikalık aşırı yük): 7,5/11 (kW)
+Spindle Torku: 71,6/105 (Nm)
+Spindle Koniği: BT-40
+Spindle Devri: 12.000 (rpm)
+Spindle - Motor Aktarma Tipi: Built-in (Electro) Spindle
+Magazin tipi: Servo ve Kol Tipi ATC
+ATC Magazin Kapasitesi: 24 (adet)
+Maksimum Takım Çapı: 80(mm) / 125(mm)
+Maksimum Takım Boyu: 300 (mm)
+Maksimum Takım Ağırlığı: 7 kg
+Takım Değiştirme Süresi (T-T): 1,5 (sn.)
+Seri Hareket Hızları X*Y*Z: 36*36*36 (m/dk.)
+Kesme İlerlemesi X*Y*Z: 20 (m/dk.)
+Makina Dış Kasa Ölçüleri W * D * H: 2.060 * 2.400 * 2.660 (mm)
+
+
+        </field>
+    </record>
+    <record id="product_template_11" model="product.template">
+        <field name="name">HAITIAN TC25IIx500 - 8 inch CNC Torna</field>
+        <field name="detailed_type">product</field>
+        <field name="product_kind">machine</field>
+        <field name="list_price">50000</field>
+        <field name="image_1920" type="base64" file="master_product/static/img/11-image_1920.png"/>
+        <field name="standard_features">
+                <![CDATA[
+                Monoblock, Tek Parça Güçlü, Geniş döküm gövde yapısı
+Geniş sürtünme tipi (kutu) kızaklar ile daha fazla rijitlik
+3 Ayaklı Hidrolik Ayna
+Hidrolik Taret
+Eğik banko döküm gövde
+Palet Tipi Talaş Konveyörü
+Merkezi Yağlama Sistemi
+1 set yumuşak ayak
+Ayana clamp-unclamp için Ayak Pedalı
+Tam Kapalı Kasa
+Elektrik dolabı havalandırma sistemi
+Makina çalışma durumu gösteren renkli ikaz lambası
+İç Aydınlatma lambası
+Makina montaj ayak seti
+Takım Çantası ve Kitleri
+CE Ekipmanları
+Transformatör
+Kullanım ve Bakım Kılavuzları
+
+		    ]]>
+        </field>
+        <field name="capacity_information">
+
+                Yatak üstü çevirme çapı: 560 (mm
+                Maks. tornalama çapı: 400 (mm)
+                Maks. tornalama boyu: 548 (mm)
+                Ayna çapı: 8 inch
+                Maks. Fener mili devri: 4.500 (rpm)
+                Fener mili koniği: A2-6
+                Çubuk kapasitesi: Ø50 (mm) / *Opsiyon: Ø65 (mm)
+                Fener mili - motor aktarma tipi: Kayış ile aktarma
+                Fener mili ön rulman çapı: Ø100 (mm)
+                Fener mili motor gücü: 11/15 (kW)
+                Fener mili Torku: 140/250 (Nm)
+                X eksen hareket miktarı: 210 (mm)
+                Z eksen hareket miktarı: 610 (mm)
+                X eksen seri hareket hızı: 24 (m/dk.)
+                Z eksen seri hareket hızı: 30 (m/dk.)
+                Kızak tipi (X&amp;Z): Sürtünme (Kutu) Kızak
+                Taret tipi : Hidrolik
+                Taret istasyon sayısı: 12 (adet)
+                Dış çap kare takım ölçüsü: 25x25 (mm)
+                Delik kater tutucusu iç çapı: Ø40 (mm)
+                Karşı Punta Tipi: Hidrolik
+                Karşı Punta Konik Tipi: MT NO.4
+                Punta Hareket Miktarı: 410 (mm)
+                Punta Pinol Çapı: Φ100
+                Punta Pinol Hareketi: 120 (mm)
+                Toplam Güç: 25 (kVA)
+                Makina ölçüleri (LxWxH): 4.200x2.050x1.900 (mm)
+                Makina ağırlığı: 4.600 (kg
+
+
+
+        </field>
+    </record>
+</odoo>
