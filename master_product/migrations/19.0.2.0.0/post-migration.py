@@ -64,7 +64,9 @@ def _remove_pdf_jpeg_artifacts(env):
             ("name", "=", "field_product_product__pdf_jpeg"),
         ]
     ).unlink()
-    env["ir.model.fields"].sudo().search(
+    # The field row belongs to this module (state='base'), so unlinking it
+    # outside uninstall mode raises "This column contains module data".
+    env["ir.model.fields"].sudo().with_context(_force_unlink=True).search(
         [
             ("model", "in", ("product.product", "product.template")),
             ("name", "=", "pdf_jpeg"),
