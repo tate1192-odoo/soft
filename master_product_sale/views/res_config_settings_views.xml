@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_master_sale" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.soft.sale</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//app[@name='sale_management']" position="inside">
+                <block title="Order Date" name="master_sale_order_date_container">
+                    <setting id="master_sale_edit_order_date"
+                             help="Allow internal users to change the order date of a confirmed sales order.">
+                        <field name="group_master_sale_edit_order_date"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

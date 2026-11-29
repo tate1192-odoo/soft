@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="sale_bank_template_search_view" model="ir.ui.view">
+        <field name="name">sale.bank.template.search</field>
+        <field name="model">sale.bank.template</field>
+        <field name="arch" type="xml">
+            <search string="Bank Templates">
+                <field name="name"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="sale_bank_template_form_view" model="ir.ui.view">
+        <field name="name">sale.bank.template.form</field>
+        <field name="model">sale.bank.template</field>
+        <field name="arch" type="xml">
+            <form string="Bank Templates">
+                <h1 class="d-flex justify-content-between align-items-center">
+                    <div class="d-flex w-100">
+                        <field name="priority" widget="priority" class="me-3"/>
+                        <field name="name" class="o_task_name text-truncate w-100 w-md-75 pe-2"
+                               placeholder="Bank Title..."/>
+                    </div>
+                </h1>
+                <group>
+                    <field name="bank" colspan="2"/>
+                </group>
+            </form>
+        </field>
+    </record>
+
+    <record id="sale_bank_template_list_view" model="ir.ui.view">
+        <field name="name">sale.bank.template.list</field>
+        <field name="model">sale.bank.template</field>
+        <field name="arch" type="xml">
+            <list string="Bank Templates">
+                <field name="priority" widget="priority" optional="show" nolabel="1" options="{'autosave': False}"/>
+                <field name="name"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_sale_bank_template" model="ir.actions.act_window">
+        <field name="name">Bank Templates</field>
+        <field name="type">ir.actions.act_window</field>
+        <field name="res_model">sale.bank.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_id" ref="sale_bank_template_list_view"/>
+    </record>
+
+    <menuitem
+        name="Bank Document"
+        id="menu_bank_invoice_template_sale"
+        action="action_sale_bank_template"
+        parent="sale.menu_sale_config"
+    />
+</odoo>

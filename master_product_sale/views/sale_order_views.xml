@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_master_sale_order_form" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.soft.sale</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='date_order'][2]" position="before">
+                <field name="master_sale_can_edit_order_date" invisible="1"/>
+            </xpath>
+            <xpath expr="//field[@name='date_order'][2]" position="attributes">
+                <attribute name="readonly">state == 'cancel' or (state == 'sale' and not master_sale_can_edit_order_date)</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="master_view_sales_order_filter" model="ir.ui.view">
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <field name="user_id" position="after">
+                <field name="master_product_id"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="master_sale_order_view_form" model="ir.ui.view">
+        <field name="name">Quotation</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='partner_shipping_id']" position="after">
+                <field name="master_product_id"/>
+                <field name="master_order_delivery"/>
+            </xpath>
+            <xpath expr="//field[@name='payment_term_id']" position="after">
+                <field name="incoterm"/>
+                <field name="sale_bank_id"/>
+            </xpath>
+            <xpath expr="//page[last()]" position="after">
+                <page string="Specifications" name="master_product">
+                    <p style="margin-top: 10px;">Standard Features:</p>
+                    <field name="product_standard_features" nolabel="1" colspan="2"/>
+                    <p style="margin-top: 10px;">Capacity Information:</p>
+                    <field name="product_capacity_information" nolabel="1" colspan="2"/>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="master_sale_order_view_list" model="ir.ui.view">
+        <field name="name">sale.order.list</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="master_product_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="master_quotation_view_list" model="ir.ui.view">
+        <field name="name">sale.order.list</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_quotation_tree"/>
+        <field name="arch" type="xml">
+            <field name="partner_id" position="after">
+                <field name="master_product_id" optional="hide"/>
+            </field>
+        </field>
+    </record>
+</odoo>
