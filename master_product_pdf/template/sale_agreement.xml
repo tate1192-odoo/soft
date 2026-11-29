@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="sale_agreement_layout_document">
+        <t t-call="web.external_layout">
+            <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
+            <div class="page" style="font-family:'Roboto'; font-size:15px !important; ">
+                <div class="oe_structure"/>
+                <div class="text-end"
+                     style="font-family:'Roboto-Bold'; font-size: 16px;color:#6F8490; padding-right:4px; ">
+                    <strong>Satış Sözleşmesi /
+                        <span t-field="doc.name"/>
+                    </strong>
+                </div>
+                <br/>
+                <br/>
+                <br/>
+                <div class="align-items-start " style=" ">
+                    <ul class="list-unstyled">
+                        <li>
+                            <strong>MADDE 1-TARAFLAR:</strong>
+                        </li>
+                        <p>İş bu sözleşme
+                            <strong t-field="doc.company_id"/>
+                            (Bundan böyle “SATICI” olarak
+                            anılacaktır) ile,
+                            <strong t-field="doc.partner_id.parent_id"/>
+                            (Bundan böyle “ALICI” olarak anılacaktır) arasında 
+                            <strong>
+                                <span t-field="doc.date_order" t-options='{"format": "dd/MM/yyyy"}'/>
+                            </strong>
+                            tarihinde tüm şartlarında anlaşılmak sureti ile mutabık kalınarak imzalanmıştır.
+                            İş bu sözleşmede “SATICI” ile “ALICI” nın her biri ayrı ayrı anıldığında “Taraf”, müştereken
+                            anıldıklarında ise “Taraflar” olarak zikrolunacaktır.
+                            İş bu sözleşme, Taraflar arasında imzalandıktan sonra, söz konusu ürüne ait eski tarihli
+                            Satış Sözleşmeleri ve Teklifleri fesih olmuş sayılır ve “ALICI”, “SATICI” dan hiçbir hak ve
+                            alacak talep edemez
+                        </p>
+                    </ul>
+                </div>
+                <div class="align-items-start " style=" ">
+                    <strong>MADDE 2 - MALIN TANIMI:</strong>
+                </div>
+                <!-- Is there a discount on at least one line? -->
+                <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
+                <t t-set="display_discount" t-value="any(l.discount for l in lines_to_report)"/>
+                <table class="o_main_table table-borderless">
+                    <thead style="display: table-row-group">
+                        <tr>
+                            <th width="50%" class="text-start">Ürün ve Hizmetler</th>
+                            <th width="10%" class="text-center">Miktar</th>
+                            <th width="10%" class="text-center">Menşei</th>
+                            <th width="15%" class="text-center">GTIP No</th>
+                        </tr>
+                    </thead>
+                    <tbody class="sale_tbody">
+                        <t t-set="current_subtotal" t-value="0"/>
+                        <t t-foreach="lines_to_report" t-as="line">
+                            <t t-set="current_subtotal" t-value="current_subtotal + line.price_subtotal"/>
+                            <tr t-att-class="'bg-200 font-weight-bold o_line_section' if line.display_type == 'line_section' else 'font-italic o_line_note' if line.display_type == 'line_note' else ''">
+                                <t t-if="not line.display_type">
+                                    <td class="text-start">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="line.product_uom_qty"/>
+                                        <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-field="line.product_id.origin_id"/>
+                                    </td>
+                                    <td class="text-center">
+                                        <span t-esc="line.product_id.gtip_code"/>
+                                    </td>
+                                </t>
+                                <t t-if="line.display_type == 'line_section'">
+                                    <td colspan="99">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                    <t t-set="current_section" t-value="line"/>
+                                    <t t-set="current_subtotal" t-value="0"/>
+                                </t>
+                                <t t-if="line.display_type == 'line_note'">
+                                    <td colspan="99">
+                                        <span t-field="line.name"/>
+                                    </td>
+                                </t>
+                            </tr>
+                        </t>
+                    </tbody>
+                </table>
+
+                <div class="align-items-start " style="">
+                    <ul class="list-unstyled">
+                        <li>
+                            <strong>Genel Toplam:</strong>
+                            <span t-field="doc.amount_total"/>
+                        </li>
+                        <li>
+                            <strong>Teslimat Koşulları:</strong>
+                            <span t-field="doc.incoterm.name"/>
+                        </li>
+                        <li>
+                            <strong>Tahmini Teslim Tarihi:</strong>
+                            <span t-field="doc.master_order_delivery"/>
+                        </li>
+                        <li t-if="doc.master_product_id.seller_ids">
+                            <strong>Üretici Firma:</strong>
+                            <span t-out="doc.master_product_id.seller_ids[0].partner_id.name"/>
+                        </li>
+                        <li>
+                            <strong>Ödeme Şekli:</strong>
+                            <span t-field="doc.payment_term_id.name"/>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="align-items-start " style=" ">
+                    <!-- <p><strong>MADDE 3 - TESLİM ŞEKLİ:</strong></p> -->
+                    <t t-if="doc.sale_terms_down">
+                        <strong>MADDE 3 - TESLİM ŞEKLİ:</strong>
+                        <span t-field="doc.sale_terms_down"/>
+                    </t>
+                </div>
+
+                <div class="align-items-start " style=" ">
+                    <div t-field="doc.sale_agreement"/>
+                </div>
+
+                <br/>
+                <br/>
+
+                <!-- İmza ve Notlar -->
+                <div class="row">
+                    <div class="col-6">
+                        <strong>Satıcı Firma Kaşe ve İmza</strong>
+                        <div class=" ">
+                            <img class=" " t-if="doc.company_id.pdf_signature"
+                                 t-att-src="image_data_uri(doc.company_id.pdf_signature)" style="max-height:110px;"/>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <strong>Alıcı Firma Kaşe ve İmza</strong>
+                    </div>
+                </div>
+                <br/>
+                <div class="oe_structure"/>
+            </div>
+        </t>
+    </template>
+
+    <template id="sale_agreement_layout">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="doc">
+                <t t-call="master_product_pdf.sale_agreement_layout_document" t-lang="doc.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>
