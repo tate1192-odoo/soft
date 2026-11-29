@@ -1,0 +1,39 @@
+/* Reset inline styles injected via Html fields (standard_features, capacity_information)
+   so the card uses standard theme colors. Customers can still adjust the card itself
+   via the website editor — these rules only neutralize legacy inline styles copied
+   from the old rich-text editor. */
+
+.master_product_features {
+    // Make the t-field span behave as a block so nested block elements render correctly
+    .card-body .feature-content > span {
+        display: block;
+    }
+
+    // Neutralize legacy <font> color/background inline styles inside cards
+    .card-body font[color],
+    .card-body font[style*="color"],
+    .card-body [style*="color"] {
+        color: inherit !important;
+    }
+    .card-body font[style*="background-color"],
+    .card-body [style*="background-color"] {
+        background-color: transparent !important;
+    }
+
+    // Reset the old small-font class to inherit card body sizing
+    .card-body .o_small-fs {
+        font-size: inherit !important;
+    }
+
+    // Spacing between legacy <div> lines inside Html fields
+    .card-body .feature-content > span > div + div,
+    .card-body .feature-content p + p {
+        margin-top: 0.4rem;
+    }
+
+    // Ensure each wrapped line reads as a list-like item
+    .card-body .feature-content > span > div {
+        padding-left: 0;
+        line-height: 1.55;
+    }
+}
