@@ -13,7 +13,9 @@ def migrate(cr, version):
     )
     if view:
         view.unlink()
-    env["ir.model.fields"].sudo().search(
+    # The field row belongs to this module (state='base'), so unlinking it
+    # outside uninstall mode raises "This column contains module data".
+    env["ir.model.fields"].sudo().with_context(_force_unlink=True).search(
         [("model", "=", "product.template"), ("name", "=", "website_catalog")]
     ).unlink()
     env["ir.model.data"].sudo().search(
