@@ -1,0 +1,77 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced" style="margin-bottom: 8px;">
+        <img src="banner.png" alt="PlutoPrint PDF Engine" style="width: 100%; border-radius: 8px;"/>
+    </div>
+
+    <div class="oe_row oe_spaced">
+        <h2 class="oe_slogan" style="color: #714B67; margin-bottom: 4px;">QWeb PDFs without the wkhtmltopdf binary</h2>
+        <h3 class="oe_slogan" style="margin-top: 0;">A report can use PlutoPrint instead of wkhtmltopdf. Only that report.</h3>
+    </div>
+
+    <div class="row" style="margin: 24px 0;">
+        <div class="col-md-4" style="padding: 12px;">
+            <h4 style="color: #714B67;">Per report engine</h4>
+            <p style="color: #555;">
+                A <em>PDF Engine</em> field is added on report actions. Reports set to
+                PlutoPrint are rendered in-process; everything else keeps the standard
+                Odoo pipeline, so no behaviour changes by surprise.
+            </p>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <h4 style="color: #714B67;">One document per record</h4>
+            <p style="color: #555;">
+                Each record is rendered into its own document, so a bulk print produces
+                one PDF per record with its own header, footer and page numbering &mdash;
+                never a stack of every header on every page.
+            </p>
+        </div>
+        <div class="col-md-4" style="padding: 12px;">
+            <h4 style="color: #714B67;">Real page furniture</h4>
+            <p style="color: #555;">
+                Header and footer are repeated on every page with CSS paged media, page
+                numbers are filled by CSS counters, and the paper size, orientation and
+                margins come from the report paperformat.
+            </p>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="border-top: 1px solid #eee; padding-top: 16px;">
+        <h3 style="color: #714B67;">How it works</h3>
+        <ol style="color: #555; line-height: 1.8;">
+            <li>Odoo renders the QWeb report as HTML, with the rights of the user who prints.</li>
+            <li>Odoo's own <code>_prepare_html</code> splits the document into body, header and footer.</li>
+            <li>The header and footer are placed in CSS paged media margin boxes
+                (<code>position: running()</code> + <code>@page</code>).</li>
+            <li>PlutoPrint converts the document to PDF inside the Odoo worker.</li>
+            <li>Stylesheets, fonts and images are downloaded once per print job through the
+                Odoo server, using a temporary session that is deleted afterwards.</li>
+        </ol>
+    </div>
+
+    <div class="row" style="border-top: 1px solid #eee; padding-top: 16px;">
+        <div class="col-md-6">
+            <h3 style="color: #714B67;">Configuration</h3>
+            <p style="color: #555;">
+                Install the <code>plutoprint</code> Python package on the server, restart
+                Odoo, then open <em>Settings &rarr; Technical &rarr; Actions &rarr; Reports</em>,
+                pick a QWeb PDF report and set <em>PDF Engine</em> to <em>PlutoPrint</em>.
+            </p>
+        </div>
+        <div class="col-md-6">
+            <h3 style="color: #714B67;">Good to know</h3>
+            <ul style="color: #555;">
+                <li>No JavaScript is executed: Odoo report bundles are CSS only.</li>
+                <li>Flexbox is supported, CSS grid is not.</li>
+                <li>PDF outlines/bookmarks are not generated.</li>
+                <li><code>dpi</code>, <code>header spacing</code> and
+                    <code>disable smart shrinking</code> are wkhtmltopdf-only options.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="oe_row oe_spaced" style="text-align: center; margin-top: 24px;">
+        <p style="color: #777; font-size: 13px;">
+            Softteknik Bili&#351;im &middot; LGPL-3 &middot; PlutoPrint &copy; Samuel Ugochukwu
+        </p>
+    </div>
+</section>
