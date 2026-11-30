@@ -109,12 +109,13 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 125 test methods in fourteen files: file filtering,
-encryption, path safety, provider preflight, database preflight, the rclone
-command line, the restore guard, retention, the paramiko SFTP session, ZIP
-verification, notifications, UI configuration and encryption-key management.
-They run without a network or a remote server: the SFTP session and rclone are
-stubbed.
+``tests/`` holds 211 test methods in nineteen files: file filtering, encryption,
+key management, path safety, provider preflight, database preflight, the rclone
+command line, RPC security, the restore guard, restore safety, atomic uploads,
+backup integrity, retention policy, retention/artifact ownership, the paramiko
+SFTP session, ZIP verification, notifications, UI configuration and
+authorization scope. They run without a network or a remote server: the SFTP
+session and rclone are stubbed.
 
 License
 =======
