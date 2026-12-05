@@ -159,6 +159,50 @@ jobs:
           echo "${line:-test sonucu satiri bulunamadi}"
           echo "$line" | grep -qE "of [1-9][0-9]* tests" || { echo "::error::Hic test kosmadi - addons-path veya test-tags hatali"; exit 1; }
 
+      - name: Hoot birim testleri (bilgi amacli, bloklamaz)
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -o pipefail
+          if ! command -v google-chrome >/dev/null 2>&1 && \
+             ! command -v chromium >/dev/null 2>&1 && \
+             ! command -v chromium-browser >/dev/null 2>&1; then
+            echo "::notice::Chrome bulunamadi; HOOT testleri bu runner'da calismayabilir"
+          fi
+          # HOOT suite etiketleri test dosyasinin static/tests altindaki yoludur:
+          # soft_web_map/static/tests/map_utils.test.js -> @soft_web_map/map_utils
+          # Kaynak dosyalarin static/src yolu etiket DEGILDIR.
+          # Odoo'nun headless runner'i CDP/Chrome ister; runner'da garanti
+          # edilmedigi icin adim advisory kalir. Hard timeout olmadan
+          # browser_js Chrome'u dakikalarca bekleyebilir.
+          python3 -m pip install --quiet websocket-client
+          cd odoo-src
+          timeout 300s python3 odoo-bin \
+            --addons-path="$GITHUB_WORKSPACE/addons/soft,addons,odoo/addons" \
+            --db_host=localhost --db_port=5432 --db_user=odoo --db_password=odoo \
+            --data-dir="$RUNNER_TEMP/odoo-data-js" --no-http --without-demo=True \
+            --log-level=test \
+            -d ci_js -i soft_web_map \
+            --test-enable \
+            --test-tags "/web/tests/test_js.py:WebSuite.test_unit_desktop[@soft_web_map/map_utils,@soft_web_map/map_arch_parser,@soft_web_map/map_state,@soft_web_map/map_route]" \
+            --stop-after-init 2>&1 | tee "$RUNNER_TEMP/odoo-js-test.log"
+          log="$RUNNER_TEMP/odoo-js-test.log"
+          ran=$(grep -cE 'Running test.*@soft_web_map/' "$log" || true)
+          summary=$(grep -oE '\[HOOT\] (Passed|Failed) [0-9]+ tests' "$log" | tail -1 || true)
+          echo "HOOT: kosan soft_web_map testi = ${ran}; ozet = ${summary:-yok}"
+          if grep -qE 'no tests to run|Passed 0 tests' "$log"; then
+            echo "::error::HOOT hic test kosmadi - etiketler yanlis olabilir"
+            exit 1
+          fi
+          if [ "$ran" -eq 0 ]; then
+            echo "::error::HOOT testi kosmadi - etiketler veya Chrome/CDP kontrol edilmeli"
+            exit 1
+          fi
+          if [ -z "$summary" ]; then
+            echo "::warning::HOOT test ozeti log'da bulunamadi"
+            exit 1
+          fi
+
       - name: Hata gunlugu
         if: failure()
         run: |
