@@ -6,6 +6,8 @@ import { session } from "@web/session";
 import { _t } from "@web/core/l10n/translation";
 import { useBus, useService } from "@web/core/utils/hooks";
 
+import { getCoordinates } from "./map_utils";
+
 const DEFAULT_TILE_URL = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
 const DEFAULT_ATTRIBUTION = "© OpenStreetMap contributors";
 const DEFAULT_CENTER = [39.0, 35.0];
@@ -136,24 +138,11 @@ export class MapRenderer extends Component {
      * usable geolocation.
      */
     coordinates(record) {
-        if (!record) {
-            return null;
-        }
-        const latField = this.metaData.latitudeField || "partner_latitude";
-        const lngField = this.metaData.longitudeField || "partner_longitude";
-        const lat = Number(record[latField]);
-        const lng = Number(record[lngField]);
-        if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
-            return null;
-        }
-        if (lat < -90 || lat > 90 || lng < -180 || lng > 180) {
-            return null;
-        }
-        // (0, 0) is the default value of the Odoo geolocation fields.
-        if (lat === 0 && lng === 0) {
-            return null;
-        }
-        return { lat, lng };
+        return getCoordinates(
+            record,
+            this.metaData.latitudeField || "partner_latitude",
+            this.metaData.longitudeField || "partner_longitude"
+        );
     }
 
     hasCoordinates(record) {
@@ -187,13 +176,15 @@ export class MapRenderer extends Component {
 
     addressLabel(record) {
         // Models such as field.operation expose a ready-to-display address
-        // field; prefer it over the individual address components.
+        // field; prefer it over the individual address components. The arch
+        // parser fetches it automatically when the model defines it.
         if (record.display_address) {
             return String(record.display_address);
         }
         const parts = [
             record.street,
             record.street2,
+            record.zip,
             record.city,
             this.many2oneLabel(record.state_id),
             this.many2oneLabel(record.country_id),

@@ -15,6 +15,7 @@ Key Features:
 - Geolocation support (coordinates can be entered manually; install `base_geolocalize` for the
   Geolocate button)
 - Contact address visualization
+- Only located records are loaded, counted and paginated
 
 ## Installation
 
@@ -79,10 +80,29 @@ the Leaflet +/- controls or the keyboard.
 
 `<field name="..."/>` adds a field to the `search_read` field list. The popup
 shows the name, address, email and phone when those fields are available. If the
-record has a `display_address` field (for example `field.operation`), that value
-is used as the popup address instead of the individual street/city components.
-`<options>` supports `<tile_layer url="..."/>` and
-`<clustering enabled="1" radius="80"/>`.
+model has a `display_address` field (for example `field.operation`), it is
+fetched automatically and that value is used as the popup address instead of the
+individual street/zip/city/state/country components. `<options>` supports
+`<tile_layer url="..."/>` and `<clustering enabled="1" radius="80"/>`.
+
+## Record selection and coordinates
+
+The view extends the action domain so only records with both coordinates are
+loaded: unset (`False`) values and Odoo's `(0, 0)` default are excluded.
+`limit` therefore applies to located records, and the pager and the
+"located / total" statistics reflect them. When a coordinate field is not
+stored or not searchable (for example a non-stored computed field), the domain
+filter is skipped; the renderer still ignores records without usable
+coordinates.
+
+A coordinate is used only when both axes are finite numbers within -90..90 /
+-180..180. A missing axis is never treated as `0` (Odoo returns `False` for an
+unset `Float` field).
+
+If the current action has no form view, the popup's "View Details" button opens
+a standalone form action instead of switching views. If the Leaflet asset
+bundle cannot be loaded, the map shows an error message instead of failing the
+whole action.
 
 ## Credits
 

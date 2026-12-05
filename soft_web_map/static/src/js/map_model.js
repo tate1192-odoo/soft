@@ -3,6 +3,8 @@
 import { Model } from "@web/model/model";
 import { orderByToString } from "@web/search/utils/order_by";
 
+import { buildLocatedDomain } from "./map_utils";
+
 export class MapModel extends Model {
     static services = [];
 
@@ -27,7 +29,14 @@ export class MapModel extends Model {
                 ? params.orderBy
                 : metaData.defaultOrder || [];
 
-        const searchDomain = metaData.domain || [];
+        // Only load records that can actually be drawn: otherwise an
+        // unlocated first page would fill the limit and leave the map empty.
+        const searchDomain = buildLocatedDomain(
+            metaData.domain || [],
+            metaData.latitudeField || "partner_latitude",
+            metaData.longitudeField || "partner_longitude",
+            metaData.fields || {}
+        );
         const searchContext = metaData.context || {};
         const [records, count] = await Promise.all([
             this.orm.searchRead(

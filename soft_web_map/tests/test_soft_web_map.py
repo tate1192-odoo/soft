@@ -40,6 +40,40 @@ class TestSoftWebMap(TransactionCase):
                 }
             )
 
+    def test_extended_arch_is_accepted(self):
+        """The Relax NG schema still accepts the documented options block."""
+        view = self.env["ir.ui.view"].create(
+            {
+                "name": "soft_web_map extended view",
+                "model": "res.partner",
+                "type": "leaflet_map",
+                "arch": (
+                    '<leaflet_map latitude="partner_latitude" '
+                    'longitude="partner_longitude" limit="80" zoom="6" '
+                    'clustering="1" clustering_radius="80" hide_address="0" '
+                    'map_height="500px" default_order="name asc">'
+                    '<field name="display_name"/>'
+                    "<options>"
+                    '<tile_layer url="https://tiles.example/{z}/{x}/{y}.png"/>'
+                    '<clustering enabled="1" radius="80"/>'
+                    "</options>"
+                    "</leaflet_map>"
+                ),
+            }
+        )
+        self.assertEqual(view.type, "leaflet_map")
+        view.unlink()
+
+    def test_leaflet_map_type_and_mode_are_registered(self):
+        """Both selections and the view switcher metadata expose the view."""
+        view_types = self.env["ir.ui.view"].fields_get(["type"])["type"]["selection"]
+        self.assertIn("leaflet_map", [code for code, _label in view_types])
+        view_modes = self.env["ir.actions.act_window.view"].fields_get(["view_mode"])[
+            "view_mode"
+        ]["selection"]
+        self.assertIn("leaflet_map", [code for code, _label in view_modes])
+        self.assertIn("leaflet_map", self.env["ir.ui.view"].get_view_info())
+
     def test_uninstall_hook_cleans_window_actions(self):
         Action = self.env["ir.actions.act_window"]
         only_map = Action.create(
