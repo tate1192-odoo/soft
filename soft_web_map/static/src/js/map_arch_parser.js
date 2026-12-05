@@ -196,16 +196,16 @@ export class MapArchParser {
         add(config.longitudeField);
 
         if (!config.hideAddress) {
-            for (const name of ["street", "street2", "city", "state_id", "country_id", "zip"]) {
+            // Some models expose a ready-to-render address field; the renderer
+            // prefers it over the individual components, so fetch it too.
+            add("display_address");
+            for (const name of ["street", "street2", "zip", "city", "state_id", "country_id"]) {
                 add(name);
             }
         }
 
-        // The built-in popup knows how to resolve these many2one values.
-        for (const name of ["country_id", "state_id", "company_id"]) {
-            add(name);
-        }
-        for (const name of ["email", "phone", "mobile"]) {
+        // Fields used by the built-in popup and the record sidebar.
+        for (const name of ["email", "phone"]) {
             add(name);
         }
 

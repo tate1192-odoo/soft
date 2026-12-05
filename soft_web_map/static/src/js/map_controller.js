@@ -34,7 +34,16 @@ export class MapController extends Component {
 
         usePager(() => this.pagerProps);
 
-        onWillStart(() => loadBundle("soft_web_map.assets_leaflet"));
+        onWillStart(async () => {
+            try {
+                await loadBundle("soft_web_map.assets_leaflet");
+            } catch (error) {
+                // Keep the action alive when the bundle cannot be fetched:
+                // the renderer reports a friendly error when the Leaflet
+                // global is missing (see MapRenderer.initializeMap).
+                console.error("soft_web_map: failed to load the Leaflet assets", error);
+            }
+        });
 
         this.searchBarToggler = useSearchBarToggler();
     }
@@ -58,11 +67,27 @@ export class MapController extends Component {
     /**
      * Open a record in the form view.
      *
+     * When the current action has no form view, ``switchView`` would raise a
+     * ViewNotFoundError; open a standalone form action instead.
+     *
      * @param {Number} recordId record id
      * @param {Boolean} [newWindow] open in a new browser window
      */
     openRecord(recordId, newWindow) {
         if (recordId === undefined || recordId === null) {
+            return;
+        }
+        if (this.model.metaData.hasFormView === false) {
+            this.action.doAction(
+                {
+                    type: "ir.actions.act_window",
+                    res_model: this.props.resModel,
+                    res_id: recordId,
+                    views: [[false, "form"]],
+                    target: "current",
+                },
+                { newWindow }
+            );
             return;
         }
         this.action.switchView("form", { resId: recordId }, { newWindow });
