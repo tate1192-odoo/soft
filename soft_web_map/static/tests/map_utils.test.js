@@ -55,11 +55,21 @@ describe("getCoordinates", () => {
         ).toBe(null);
     });
 
-    test("rejects the Odoo (0, 0) default but keeps single zero values", () => {
+    test("rejects the Odoo (0, 0) default", () => {
         expect(getCoordinates({ partner_latitude: 0, partner_longitude: 0 })).toBe(null);
-        expect(
-            getCoordinates({ partner_latitude: 0, partner_longitude: 32.8597 })
-        ).toEqual({ lat: 0, lng: 32.8597 });
+    });
+
+    test("keeps single-zero coordinates (issue #87)", () => {
+        // The SQL domain must not hide these either: see the
+        // buildLocatedDomain tests below.
+        expect(getCoordinates({ partner_latitude: 0, partner_longitude: 29 })).toEqual({
+            lat: 0,
+            lng: 29,
+        });
+        expect(getCoordinates({ partner_latitude: 41, partner_longitude: 0 })).toEqual({
+            lat: 41,
+            lng: 0,
+        });
     });
 
     test("rejects out-of-range coordinates", () => {
@@ -77,45 +87,82 @@ describe("getCoordinates", () => {
     });
 });
 
-const FIELDS = {
+const FLOAT_FIELDS = {
     partner_latitude: { type: "float", store: true, searchable: true },
     partner_longitude: { type: "float", store: true, searchable: true },
 };
 
+const CHAR_FIELDS = {
+    geo_lat: { type: "char", store: true, searchable: true },
+    geo_lng: { type: "char", store: true, searchable: true },
+};
+
 describe("buildLocatedDomain", () => {
-    test("adds the coordinate filter to the user's domain", () => {
-        expect(
-            buildLocatedDomain(
-                [["country_id", "=", 1]],
-                "partner_latitude",
-                "partner_longitude",
-                FIELDS
-            )
-        ).toEqual([
+    test("excludes only the (0, 0) pair for numeric fields", () => {
+        // Regression for issue #87: "!= False" on a Float is "!= 0"
+        // (Odoo falsy_value), so it must NOT be used on both axes.
+        const domain = buildLocatedDomain(
+            [["country_id", "=", 1]],
+            "partner_latitude",
+            "partner_longitude",
+            FLOAT_FIELDS
+        );
+        expect(domain).toEqual([
             ["country_id", "=", 1],
-            ["partner_latitude", "!=", false],
-            ["partner_longitude", "!=", false],
             "|",
             ["partner_latitude", "!=", 0],
             ["partner_longitude", "!=", 0],
         ]);
+        expect(
+            domain.some(
+                (leaf) => Array.isArray(leaf) && leaf[0].startsWith("partner_") && leaf[2] === false
+            )
+        ).toBe(false);
     });
 
     test("keeps an OR domain intact at the front", () => {
         const domain = ["|", ["name", "=", "A"], ["name", "=", "B"]];
         expect(
-            buildLocatedDomain(domain, "partner_latitude", "partner_longitude", FIELDS)
+            buildLocatedDomain(domain, "partner_latitude", "partner_longitude", FLOAT_FIELDS)
         ).toEqual([
             ...domain,
-            ["partner_latitude", "!=", false],
-            ["partner_longitude", "!=", false],
             "|",
             ["partner_latitude", "!=", 0],
             ["partner_longitude", "!=", 0],
         ]);
     });
 
-    test("skips the filter for non-stored or non-searchable coordinate fields", () => {
+    test("text fields get a real null check plus the (0, 0) exclusion", () => {
+        // On Char, "!= False" means "!= ''" (falsy_value is ''), so it is a
+        // null check that still keeps '0' values.
+        expect(
+            buildLocatedDomain([["id", "=", 7]], "geo_lat", "geo_lng", CHAR_FIELDS)
+        ).toEqual([
+            ["id", "=", 7],
+            ["geo_lat", "!=", false],
+            ["geo_lng", "!=", false],
+            "|",
+            ["geo_lat", "!=", 0],
+            ["geo_lng", "!=", 0],
+        ]);
+    });
+
+    test("mixed numeric/text fields only null-check the text axis", () => {
+        const mixed = {
+            partner_latitude: FLOAT_FIELDS.partner_latitude,
+            geo_lng: CHAR_FIELDS.geo_lng,
+        };
+        expect(
+            buildLocatedDomain([], "partner_latitude", "geo_lng", mixed)
+        ).toEqual([
+            ["geo_lng", "!=", false],
+            "|",
+            ["partner_latitude", "!=", 0],
+            ["geo_lng", "!=", 0],
+        ]);
+    });
+
+    test("skips the filter for unsafe or unknown coordinate fields", () => {
         const domain = [["active", "=", true]];
         const nonStored = {
             partner_latitude: { type: "float", store: false, searchable: true },
@@ -125,6 +172,10 @@ describe("buildLocatedDomain", () => {
             partner_latitude: { type: "float", store: true, searchable: false },
             partner_longitude: { type: "float", store: true, searchable: false },
         };
+        const unknownType = {
+            partner_latitude: { type: "selection", store: true, searchable: true },
+            partner_longitude: { type: "selection", store: true, searchable: true },
+        };
         expect(
             buildLocatedDomain(domain, "partner_latitude", "partner_longitude", nonStored)
         ).toBe(domain);
@@ -132,7 +183,10 @@ describe("buildLocatedDomain", () => {
             buildLocatedDomain(domain, "partner_latitude", "partner_longitude", nonSearchable)
         ).toBe(domain);
         expect(
-            buildLocatedDomain(domain, "unknown_lat", "unknown_lng", FIELDS)
+            buildLocatedDomain(domain, "partner_latitude", "partner_longitude", unknownType)
+        ).toBe(domain);
+        expect(
+            buildLocatedDomain(domain, "unknown_lat", "unknown_lng", FLOAT_FIELDS)
         ).toBe(domain);
         expect(
             buildLocatedDomain(domain, "partner_latitude", "partner_longitude", {})

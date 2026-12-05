@@ -29,8 +29,9 @@ export class MapModel extends Model {
                 ? params.orderBy
                 : metaData.defaultOrder || [];
 
-        // Only load records that can actually be drawn: otherwise an
-        // unlocated first page would fill the limit and leave the map empty.
+        // Exclude records with no coordinates at all, so an unlocated first
+        // page cannot fill the limit and leave the map empty. The renderer's
+        // getCoordinates() still drops records with only one usable axis.
         const searchDomain = buildLocatedDomain(
             metaData.domain || [],
             metaData.latitudeField || "partner_latitude",
