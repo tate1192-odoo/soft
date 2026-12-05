@@ -13,6 +13,29 @@ import { useSearchBarToggler } from "@web/search/search_bar/search_bar_toggler";
 import { CogMenu } from "@web/search/cog_menu/cog_menu";
 import { standardViewProps } from "@web/views/standard_view_props";
 
+// Only transient search state is exported when the action is left. Static
+// configuration (field metadata, arch info, helper functions such as
+// `isAlive`) is rebuilt from the view on restore instead of being stored.
+export const MAP_STATE_KEYS = [
+    "offset",
+    "limit",
+    "domain",
+    "context",
+    "orderBy",
+    "groupBy",
+    "comparison",
+];
+
+export function exportMapState(metaData) {
+    const state = {};
+    for (const key of MAP_STATE_KEYS) {
+        if (metaData[key] !== undefined) {
+            state[key] = metaData[key];
+        }
+    }
+    return state;
+}
+
 export class MapController extends Component {
     static template = "soft_web_map.MapView";
     static components = { Layout, SearchBar, CogMenu };
@@ -29,7 +52,7 @@ export class MapController extends Component {
         this.model = useModelWithSampleData(this.props.Model, this.props.modelParams);
 
         useSetupAction({
-            getLocalState: () => this.model.metaData,
+            getLocalState: () => exportMapState(this.model.metaData),
         });
 
         usePager(() => this.pagerProps);
