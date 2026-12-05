@@ -53,6 +53,49 @@ jobs:
         continue-on-error: true
         run: ruff format --check .
 
+  lint_js:
+    name: JS sozdizimi ve test baglantisi
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: JS sozdizimi kontrolu (bloklayici)
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          count=0
+          # Odoo modules are ES modules; copy each file to .mjs so that
+          # node --check parses it as ESM on every Node version.
+          while IFS= read -r file; do
+            cp "$file" "$tmp/check.mjs"
+            if ! node --check "$tmp/check.mjs"; then
+              echo "::error::JS syntax check failed for $file"
+              exit 1
+            fi
+            count=$((count + 1))
+          done < <(git ls-files '*.js')
+          echo "$count JS dosyasi kontrol edildi"
+      - name: Hoot test dosyalari manifeste bagli mi? (bloklayici)
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import ast
+          import glob
+
+          manifest = ast.literal_eval(open("soft_web_map/__manifest__.py").read())
+          assets = manifest.get("assets", {}).get("web.assets_unit_tests", [])
+          tests = sorted(glob.glob("soft_web_map/static/tests/*.test.js"))
+          assert tests, "no Hoot test files found"
+          assert any("static/tests/**/*" in entry for entry in assets), (
+              "Hoot tests are not wired into web.assets_unit_tests"
+          )
+          print(f"{len(tests)} Hoot test files are wired into web.assets_unit_tests")
+          PY
+
   tests:
     name: Odoo 19 testleri
     runs-on: ubuntu-24.04
