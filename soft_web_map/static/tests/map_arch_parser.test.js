@@ -118,4 +118,31 @@ describe("MapArchParser", () => {
         expect(info.clustering).toBe(true);
         expect(info.clusteringRadius).toBe(80);
     });
+
+    test("uses the default select/fit zoom levels", () => {
+        const info = parse("<leaflet_map/>");
+        expect(info.selectZoom).toBe(15);
+        expect(info.fitMaxZoom).toBe(15);
+    });
+
+    test("reads and clamps select_zoom and fit_max_zoom", () => {
+        const info = parse('<leaflet_map select_zoom="12" fit_max_zoom="10"/>');
+        expect(info.selectZoom).toBe(12);
+        expect(info.fitMaxZoom).toBe(10);
+
+        const clamped = parse('<leaflet_map select_zoom="99" fit_max_zoom="0"/>');
+        expect(clamped.selectZoom).toBe(18);
+        expect(clamped.fitMaxZoom).toBe(1);
+    });
+
+    test("accepts only plain CSS lengths for map_height", () => {
+        expect(parse('<leaflet_map map_height="500px"/>').mapHeight).toBe("500px");
+        expect(parse('<leaflet_map map_height=" 60vh "/>').mapHeight).toBe("60vh");
+
+        const { info, warnings } = parseQuietly(
+            '<leaflet_map map_height="500px; background:url(evil)"/>'
+        );
+        expect(info.mapHeight).toBe(null);
+        expect(warnings.length).toBe(1);
+    });
 });

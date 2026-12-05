@@ -21,6 +21,7 @@
         "web.assets_backend": [
             # 1. Core View Components
             "soft_web_map/static/src/js/map_utils.js",
+            "soft_web_map/static/src/js/map_route.js",
             "soft_web_map/static/src/js/map_arch_parser.js",
             "soft_web_map/static/src/js/map_model.js",
             "soft_web_map/static/src/js/map_renderer.js",
