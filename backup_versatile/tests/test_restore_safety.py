@@ -39,7 +39,10 @@ class TestRestoreSafety(TransactionCase):
             'neutralize_database': False,
         }
         defaults.update(values)
-        return self.env['backup.restore.wizard'].new(defaults)
+        # The assertions below match the English msgid text, so pin the
+        # language instead of inheriting the database default language.
+        wizard = self.env['backup.restore.wizard'].with_context(lang='en_US')
+        return wizard.new(defaults)
 
     def _write_zip(self, entries=None, db_name='source_db', corrupt=False):
         path = os.path.join(self.temp_dir, 'backup.zip')
@@ -53,7 +56,10 @@ class TestRestoreSafety(TransactionCase):
         if corrupt:
             with zipfile.ZipFile(path) as zf:
                 info = zf.getinfo('dump.sql')
-                data_offset = info.header_offset + 30 + len(info.filename.encode()) + len(info.extra)
+                data_offset = (
+                    info.header_offset + 30
+                    + len(info.filename.encode()) + len(info.extra)
+                )
             with open(path, 'r+b') as backup:
                 backup.seek(data_offset)
                 original = backup.read(1)
@@ -101,7 +107,10 @@ class TestRestoreSafety(TransactionCase):
     def test_crc_failure_precedes_database_and_drop_operations(self):
         wizard = self._wizard()
         backup = self._write_zip(corrupt=True)
-        with patch.object(type(wizard), '_get_provider', return_value=self._provider(backup)), \
+        with patch.object(
+                type(wizard), '_get_provider',
+                return_value=self._provider(backup),
+        ), \
                 patch.object(type(wizard), '_database_exists') as exists, \
                 patch.object(type(wizard), '_create_database') as create, \
                 patch.object(type(wizard), '_drop_database') as drop, \
@@ -118,11 +127,17 @@ class TestRestoreSafety(TransactionCase):
         backup = os.path.join(self.temp_dir, 'backup.dump')
         with open(backup, 'wb') as dump:
             dump.write(b'PGDMPnot-a-complete-archive')
-        with patch.object(type(wizard), '_get_provider', return_value=self._provider(backup)), \
+        with patch.object(
+                type(wizard), '_get_provider',
+                return_value=self._provider(backup),
+        ), \
                 patch.object(type(wizard), '_database_exists') as exists, \
                 patch.object(type(wizard), '_create_database') as create, \
                 patch.object(type(wizard), '_drop_database') as drop, \
-                patch.object(type(wizard), '_run_pg_tool', side_effect=UserError('bad archive')) as run_tool:
+                patch.object(
+                    type(wizard), '_run_pg_tool',
+                    side_effect=UserError('bad archive'),
+                ) as run_tool:
             with self.assertRaisesRegex(UserError, 'bad archive'):
                 wizard.action_restore()
         self.assertEqual(run_tool.call_args.args[0], 'pg_restore')
@@ -148,7 +163,9 @@ class TestRestoreSafety(TransactionCase):
 
     def test_zip_manifest_requires_valid_db_name(self):
         wizard = self._wizard()
-        for manifest in ({}, {'db_name': ''}, {'db_name': '../unsafe'}, {'db_name': 42}):
+        for manifest in (
+            {}, {'db_name': ''}, {'db_name': '../unsafe'}, {'db_name': 42},
+        ):
             path = os.path.join(self.temp_dir, 'manifest.zip')
             with zipfile.ZipFile(path, 'w') as zf:
                 zf.writestr('dump.sql', b'-- dump\n')
@@ -205,10 +222,16 @@ class TestRestoreSafety(TransactionCase):
         # without them and keep its own random token.
         fd, dump_path = tempfile.mkstemp(suffix='.sql')
         with os.fdopen(fd, 'w') as handle:
-            handle.write('--\n\\restrict DUMPKEY\nCREATE TABLE t (id int);\n\\unrestrict DUMPKEY\n')
+            handle.write(
+                '--\n\\restrict DUMPKEY\nCREATE TABLE t (id int);\n'
+                '\\unrestrict DUMPKEY\n'
+            )
         self.addCleanup(os.unlink, dump_path)
         restore = {'method': 'psql', 'source': dump_path}
-        with patch.object(restore_module.secrets, 'token_hex', side_effect=['abc123', 'def456']) as token, \
+        with patch.object(
+                restore_module.secrets, 'token_hex',
+                side_effect=['abc123', 'def456'],
+        ) as token, \
                 patch.object(type(wizard), '_run_pg_tool') as run_tool:
             wizard._restore_staging_database('stage_one', restore)
             wizard._restore_staging_database('stage_two', restore)
@@ -226,14 +249,23 @@ class TestRestoreSafety(TransactionCase):
         self.assertNotIn('\\restrict', stripped)
         self.assertNotIn('\\unrestrict', stripped)
         self.assertIn('CREATE TABLE t (id int);', stripped)
-        self.addCleanup(lambda: os.path.exists(stripped_path) and os.unlink(stripped_path))
+        self.addCleanup(
+            lambda: os.path.exists(stripped_path) and os.unlink(stripped_path),
+        )
 
     def test_pg_tools_use_odoo_path_and_environment(self):
         wizard = self._wizard()
         environment = {'PGHOST': 'db.internal', 'PGUSER': 'odoo'}
-        with patch.object(restore_module, 'find_pg_tool', return_value='/pg/bin/psql') as find, \
-                patch.object(restore_module, 'exec_pg_environ', return_value=environment), \
-                patch.object(restore_module.subprocess, 'run', return_value=self._completed()) as run:
+        with patch.object(
+                restore_module, 'find_pg_tool', return_value='/pg/bin/psql',
+        ) as find, \
+                patch.object(
+                    restore_module, 'exec_pg_environ', return_value=environment,
+                ), \
+                patch.object(
+                    restore_module.subprocess, 'run',
+                    return_value=self._completed(),
+                ) as run:
             wizard._run_pg_tool('psql', ['--dbname=postgres'])
         find.assert_called_once_with('psql')
         self.assertEqual(run.call_args.args[0], ['/pg/bin/psql', '--dbname=postgres'])
@@ -241,20 +273,25 @@ class TestRestoreSafety(TransactionCase):
 
     def test_database_queries_use_validated_sql_literals(self):
         wizard = self._wizard()
-        with patch.object(type(wizard), '_run_pg_tool', return_value=self._completed('1')) as run_tool:
+        with patch.object(
+            type(wizard), '_run_pg_tool', return_value=self._completed('1'),
+        ) as run_tool:
             self.assertTrue(wizard._database_exists(self.target))
         self.assertEqual(
             run_tool.call_args.args[1][-1],
-            "SELECT 1 FROM pg_database WHERE datname = '%s';" % self.target,
+            f"SELECT 1 FROM pg_database WHERE datname = '{self.target}';",
         )
 
         with patch.object(type(wizard), '_close_database_connections'), \
-                patch.object(type(wizard), '_run_pg_tool', return_value=self._completed()) as run_tool:
+                patch.object(
+                    type(wizard), '_run_pg_tool',
+                    return_value=self._completed(),
+                ) as run_tool:
             wizard._terminate_database(self.target)
         self.assertEqual(
             run_tool.call_args.args[1][-1],
             'SELECT pg_terminate_backend(pid) FROM pg_stat_activity '
-            "WHERE datname = '%s' AND pid <> pg_backend_pid();" % self.target,
+            f"WHERE datname = '{self.target}' AND pid <> pg_backend_pid();",
         )
 
     def test_staging_restore_and_verification_precede_target_rename(self):
@@ -271,27 +308,36 @@ class TestRestoreSafety(TransactionCase):
             verification.append(database)
             commands.append(('verify', [database]))
 
-        with patch.object(type(wizard), '_get_provider', return_value=self._provider(backup)), \
+        with patch.object(
+                type(wizard), '_get_provider',
+                return_value=self._provider(backup),
+        ), \
                 self._filestore_patch(), \
                 patch.object(type(wizard), '_database_exists', return_value=True), \
-                patch.object(type(wizard), '_verify_staging_database', side_effect=verify), \
+                patch.object(
+                    type(wizard), '_verify_staging_database', side_effect=verify,
+                ), \
                 patch.object(type(wizard), '_run_pg_tool', side_effect=run_tool):
             wizard.action_restore()
 
-        create_index = next(i for i, (tool, _args) in enumerate(commands) if tool == 'createdb')
+        create_index = next(
+            i for i, (tool, _args) in enumerate(commands) if tool == 'createdb'
+        )
         restore_index = next(
             i for i, (tool, args) in enumerate(commands)
             if tool == 'psql' and '-f' in args
         )
-        verify_index = next(i for i, (tool, _args) in enumerate(commands) if tool == 'verify')
+        verify_index = next(
+            i for i, (tool, _args) in enumerate(commands) if tool == 'verify'
+        )
         cutover_index, cutover_args = next(
             (i, args) for i, (tool, args) in enumerate(commands)
             if tool == 'psql' and any('ALTER DATABASE' in arg for arg in args)
         )
         self.assertIn('--single-transaction', cutover_args)
         cutover_sql = next(arg for arg in cutover_args if 'ALTER DATABASE' in arg)
-        old_rename = 'ALTER DATABASE "%s" RENAME TO "_bv_rollback_' % self.target
-        new_rename = 'RENAME TO "%s";' % self.target
+        old_rename = f'ALTER DATABASE "{self.target}" RENAME TO "_bv_rollback_'
+        new_rename = f'RENAME TO "{self.target}";'
         self.assertIn(old_rename, cutover_sql)
         self.assertIn(new_rename, cutover_sql)
         self.assertLess(cutover_sql.index(old_rename), cutover_sql.index(new_rename))
@@ -308,9 +354,16 @@ class TestRestoreSafety(TransactionCase):
         wizard = self._wizard()
         staging = '_bv_restore_fixed'
         rollback = '_bv_rollback_fixed'
-        with patch.object(type(wizard), '_scratch_database_name', return_value=rollback), \
-                patch.object(type(wizard), '_rename_databases', side_effect=UserError('rename failed')) as rename, \
-                patch.object(type(wizard), '_rollback_database_cutover') as rollback_names:
+        with patch.object(
+                type(wizard), '_scratch_database_name', return_value=rollback,
+        ), \
+                patch.object(
+                    type(wizard), '_rename_databases',
+                    side_effect=UserError('rename failed'),
+                ) as rename, \
+                patch.object(
+                    type(wizard), '_rollback_database_cutover',
+                ) as rollback_names:
             with self.assertRaisesRegex(UserError, 'cutover failed'):
                 wizard._database_cutover(staging, self.target, True)
         rename.assert_called_once_with([
@@ -376,21 +429,28 @@ class TestRestoreSafety(TransactionCase):
         observed = {}
 
         def run_tool(tool, args, **kwargs):
-            if tool == 'psql' and any('RENAME TO "%s";' % self.target in arg for arg in args):
+            if tool == 'psql' and any(
+                f'RENAME TO "{self.target}";' in arg for arg in args
+            ):
                 filestore_root = os.path.dirname(self.target_filestore)
                 staged = [
                     os.path.join(filestore_root, name)
                     for name in os.listdir(filestore_root)
-                    if name.startswith('.%s.restore-' % self.target)
+                    if name.startswith(f'.{self.target}.restore-')
                 ]
                 self.assertEqual(len(staged), 1)
                 self.assertEqual(os.path.dirname(staged[0]), filestore_root)
                 self.assertTrue(os.path.isfile(os.path.join(staged[0], 'aa', 'bb')))
-                self.assertTrue(os.path.isfile(os.path.join(self.target_filestore, 'old')))
+                self.assertTrue(
+                    os.path.isfile(os.path.join(self.target_filestore, 'old')),
+                )
                 observed['staged'] = staged[0]
             return self._completed()
 
-        with patch.object(type(wizard), '_get_provider', return_value=self._provider(backup)), \
+        with patch.object(
+                type(wizard), '_get_provider',
+                return_value=self._provider(backup),
+        ), \
                 self._filestore_patch(), \
                 patch.object(type(wizard), '_database_exists', return_value=True), \
                 patch.object(type(wizard), '_verify_staging_database'), \
@@ -414,12 +474,18 @@ class TestRestoreSafety(TransactionCase):
             commands.append((tool, list(args)))
             return self._completed()
 
-        with patch.object(type(wizard), '_get_provider', return_value=self._provider(backup)), \
+        with patch.object(
+                type(wizard), '_get_provider',
+                return_value=self._provider(backup),
+        ), \
                 self._filestore_patch(), \
                 patch.object(type(wizard), '_database_exists', return_value=True), \
                 patch.object(type(wizard), '_verify_staging_database'), \
                 patch.object(type(wizard), '_run_pg_tool', side_effect=run_tool), \
-                patch.object(type(wizard), '_swap_filestore', side_effect=OSError('swap failed')):
+                patch.object(
+                    type(wizard), '_swap_filestore',
+                    side_effect=OSError('swap failed'),
+                ):
             with self.assertRaisesRegex(UserError, 'rolled back'):
                 wizard.action_restore()
 
@@ -429,16 +495,18 @@ class TestRestoreSafety(TransactionCase):
             if arg.startswith('ALTER DATABASE')
         ]
         self.assertTrue(any(
-            statement.startswith('ALTER DATABASE "%s" RENAME TO "_bv_rollback_' % self.target)
+            statement.startswith(
+                f'ALTER DATABASE "{self.target}" RENAME TO "_bv_rollback_'
+            )
             for statement in statements
         ))
         self.assertTrue(any(
-            'ALTER DATABASE "%s" RENAME TO "%s";' % (self.target, staging) in statement
+            f'ALTER DATABASE "{self.target}" RENAME TO "{staging}";' in statement
             for statement in statements
         ))
         self.assertTrue(any(
             'ALTER DATABASE "_bv_rollback_' in statement
-            and statement.endswith('RENAME TO "%s";' % self.target)
+            and statement.endswith(f'RENAME TO "{self.target}";')
             for statement in statements
         ))
 
@@ -453,12 +521,18 @@ class TestRestoreSafety(TransactionCase):
             commands.append((tool, list(args)))
             return self._completed()
 
-        with patch.object(type(wizard), '_get_provider', return_value=self._provider(backup)), \
+        with patch.object(
+                type(wizard), '_get_provider',
+                return_value=self._provider(backup),
+        ), \
                 self._filestore_patch(), \
                 patch.object(type(wizard), '_database_exists', return_value=True), \
                 patch.object(type(wizard), '_verify_staging_database'), \
                 patch.object(type(wizard), '_run_pg_tool', side_effect=run_tool), \
-                patch.object(restore_module.odoo.sql_db, 'db_connect', return_value=connection), \
+                patch.object(
+                    restore_module.odoo.sql_db, 'db_connect',
+                    return_value=connection,
+                ), \
                 patch.object(
                     restore_module.odoo.modules.neutralize,
                     'neutralize_database',
@@ -467,7 +541,10 @@ class TestRestoreSafety(TransactionCase):
             with self.assertRaisesRegex(UserError, 'neutralization failed'):
                 wizard.action_restore()
 
-        statements = [arg for _tool, args in commands for arg in args if arg.startswith('ALTER DATABASE')]
+        statements = [
+            arg for _tool, args in commands for arg in args
+            if arg.startswith('ALTER DATABASE')
+        ]
         self.assertFalse(statements)
         drop_calls = [args for tool, args in commands if tool == 'dropdb']
         self.assertTrue(drop_calls)
