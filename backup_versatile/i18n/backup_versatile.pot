@@ -1,0 +1,2202 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* backup_versatile
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:56+0000\n"
+"PO-Revision-Date: 2026-12-08 18:56+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "--checksum --verbose"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "1. Select Storage Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "2. Choose Backup File"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "3. Restore Options"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "4. Encryption (if applicable)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\" role=\"img\" aria-label=\"Info\"/>\n"
+"                                If rclone is not installed, S3-compatible services fall back to boto3.\n"
+"                                Install rclone:"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"<i class=\"fa fa-warning me-1\" role=\"img\" aria-label=\"Warning\"/>\n"
+"                                <b>IMPORTANT:</b> Encrypted backups can ONLY be restored with the\n"
+"                                same encryption key. Store the key securely! If you lose the key,\n"
+"                                your backups are permanently unrecoverable."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_key
+msgid ""
+"AES-256 key encoded as base64 (exactly 32 bytes = 44 base64 chars). Use "
+"\"Generate Encryption Key\" to create one."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "AES-256-GCM Encryption"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__aws_s3
+msgid "AWS S3"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__region
+msgid "AWS region (e.g. eu-central-1) or equivalent"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_abstract
+msgid "Abstract Backup Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__access_key_id
+msgid "Access Key ID"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__acl
+msgid "Access control for uploaded objects"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__access_key_id
+msgid "Access key / application key for the cloud service"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__active
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Active"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__rclone_flags
+msgid ""
+"Additional rclone flags passed to every command (e.g. ``--checksum "
+"--verbose``)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:res.groups,name:backup_versatile.group_backup_admin
+msgid "Administrator"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Advanced"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__neutralize_database
+msgid ""
+"After restore, disable outgoing emails, crons, and payment providers — safe "
+"for staging/development copies."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+msgid ""
+"At least one active storage provider must be configured for active backup "
+"configurations"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Authentication"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__auth_type
+msgid "Authentication Type"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__auth_type
+msgid "Authentication method for SFTP connection"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__create_remote_dirs
+msgid "Automatically create remote directories if they do not exist"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__available_backups
+msgid "Available Backups"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__azure
+msgid "Azure Blob Storage"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__b2
+msgid "Backblaze B2"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_artifact
+msgid "Backup Artifact"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_config
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__config_id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__config_id
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Backup Configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_config
+#: model:ir.ui.menu,name:backup_versatile.menu_backup_configurations
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Backup Configurations"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_details
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Backup Details"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__backup_directory
+msgid "Backup Directory"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__filename
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_filename
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__selected_backup
+msgid "Backup Filename"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_format
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_format
+msgid "Backup Format"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Backup History"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_job
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__job_id
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Backup Job"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_job
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_job_ids
+#: model:ir.ui.menu,name:backup_versatile.menu_backup_jobs
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Backup Jobs"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_name_template
+msgid "Backup Name Template"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_size_human
+msgid "Backup Size"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_size_mb
+msgid "Backup Size (MB)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.database_ultimate_backup_menu_root
+msgid "Backup Versatile"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup ZIP exceeds the total extracted size limit."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup ZIP has too many members (maximum %s)."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+#: code:addons/backup_versatile/models/backup_job.py:0
+#: code:addons/backup_versatile/models/backup_provider_abstract.py:0
+msgid "Backup administrator rights are required for this operation."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Backup deletion requires an absolute full path"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup file is not a valid ZIP archive: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__available_backups
+msgid ""
+"Backup files found on the selected provider. Refresh the list after "
+"selecting a provider."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup is marked as encrypted but no encryption key provided."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_job
+msgid ""
+"Backup jobs will appear here when you create backups from your configurations.\n"
+"                Each job tracks the execution, timing, and results of individual backup operations."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Backup path is outside the configured backup directory"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Basic Information"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__bucket
+msgid "Bucket / Container"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__acl__bucket-owner-full-control
+msgid "Bucket Owner Full Control"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__bucket
+msgid "Bucket name (S3) or container (Azure) or remote path"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Cancel"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__check_disk_space
+msgid "Check Disk Space"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__check_disk_space
+msgid "Check available disk space before creating backups"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__backup_is_encrypted
+msgid "Check this if the backup was encrypted with AES-256-GCM"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Cleanup Old Backups"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Cleanup Settings"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__provider_type__cloud
+msgid "Cloud (rclone)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_cloud
+msgid "Cloud Backup Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__cloud_provider_id
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__provider_type__cloud
+msgid "Cloud Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__cloud_service
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Cloud Service"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.menu_cloud_providers
+msgid "Cloud Storage"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Cloud Storage Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_provider_cloud
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__cloud_provider_ids
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_list
+msgid "Cloud Storage Providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__cloud_provider_ids
+msgid ""
+"Cloud storage providers (S3 / R2 / B2 / GCS / Azure / WebDAV via rclone)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__notification_emails
+msgid "Comma-separated list of email addresses for notifications"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Configuration Name"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_config
+msgid ""
+"Configure automated database backups with local storage providers,\n"
+"                retention policies, and verification options."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_local
+msgid ""
+"Configure local filesystem locations where your database backups will be stored.\n"
+"                Local providers are fast and reliable for on-premise backup storage."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_sftp
+msgid ""
+"Configure remote SFTP servers where your database backups will be stored.\n"
+"                SFTP providers offer secure, encrypted transfer to remote locations."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__confirm
+msgid "Confirm Restore"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Connection"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Connection Settings"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Connection Test"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__connection_timeout
+msgid "Connection Timeout (seconds)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Copy the filename from the list above"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Corrupt entry in ZIP backup: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Create Backup Now"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__create_database
+msgid "Create Database"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__create_remote_dirs
+msgid "Create Remote Directories"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__create_subdirectories
+msgid "Create Subdirectories"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__create_subdirectories
+msgid "Create subdirectories by date for better organization"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__create_database
+msgid "Create the target database if it does not exist"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_sftp
+msgid "Create your first SFTP storage provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_config
+msgid "Create your first backup configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_local
+msgid "Create your first local storage provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__retention_policy__custom
+msgid "Custom Retention Policy"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__endpoint
+msgid ""
+"Custom endpoint for S3-compatible services (e.g. https://s3.eu-"
+"central-1.amazonaws.com, https://fra1.digitaloceanspaces.com)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Database"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"Database \"%s\" already exists. Check \"Drop Existing Database\" to replace "
+"it after a successful staged restore."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.module.category,name:backup_versatile.module_category_backup
+#: model:res.groups.privilege,name:backup_versatile.privilege_backup
+msgid "Database Backup"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Database Configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__database_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__database_name
+msgid "Database Name"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Database Settings"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.server,name:backup_versatile.backup_temp_sweep_cron_ir_actions_server
+msgid "Database Versatile Backup - Stale Temp Sweep"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.server,name:backup_versatile.backup_cleanup_cron_ir_actions_server
+msgid "Database Versatile Backup Cleanup"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.server,name:backup_versatile.backup_cron_ir_actions_server
+msgid "Database Versatile Backup Scheduler"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Database cutover failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Database rollback failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__retention_days
+msgid "Days to Keep Backups"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Decrypted backup file is missing or empty."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__storage_class__deep_archive
+msgid "Deep Archive"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__job_retention_days
+msgid ""
+"Delete backup job records (and their logs) older than this many days. The "
+"retention policy above only deletes the stored backup files, so without this"
+" the job history grows forever. 0 = keep all."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__deleted_date
+msgid "Deleted Date"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__description
+msgid "Description"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_details
+msgid "Detailed information about the backup process"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__log_entries
+msgid "Detailed log of backup process"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+msgid "Directory"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Directory Configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__directory_pattern
+msgid "Directory Pattern"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Directory Settings"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Download did not produce exactly one readable backup file."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Download failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Downloaded backup file is missing or empty."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__drop_existing
+msgid "Drop Existing Database"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Duplicate member in backup ZIP: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__duration_human
+msgid "Duration"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Duration (s)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__duration
+msgid "Duration (seconds)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Email Notifications"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__encrypt_backup
+msgid "Encrypt Backup"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_backup
+msgid ""
+"Encrypt the backup file with AES-256-GCM before upload. Requires the "
+"``cryptography`` Python package: pip install cryptography"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__backup_is_encrypted
+msgid "Encrypted Backup"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Encryption"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__encrypt_key
+msgid "Encryption Key (base64 — 32 bytes)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__encryption_key
+msgid "Encryption Key (base64)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__end_time
+msgid "End Time"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__endpoint
+msgid "Endpoint URL"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__last_backup_status__error
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__error
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Error"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Error Details"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__error_message
+msgid "Error Message"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__error_message
+msgid "Error message if backup failed"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_artifact__object_path
+msgid "Exact local path or remote object key returned by the provider."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"Export the current key before deliberately clearing it and generating a "
+"replacement."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Extra Flags"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__rclone_flags
+msgid "Extra rclone Flags"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Extracted ZIP member has an unexpected size: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Failed"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Failed to list backups: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_artifact__active
+msgid "False after the artifact has been deleted by retention."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore cutover failed and rollback also failed: %s; %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore cutover failed; database restore was rolled back: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore rollback failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore rollback path already exists."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Format"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__backup_format
+msgid "Format of the backup file"
+msgstr ""
+
+#. module: backup_versatile
+#: model:res.groups,comment:backup_versatile.group_backup_admin
+msgid ""
+"Full access to backup system, including sensitive operations and system "
+"configuration."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__backup_directory
+msgid "Full path to the directory where backups will be stored"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Generate Encryption Key"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__storage_class__glacier
+msgid "Glacier (archive)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__gcs
+msgid "Google Cloud Storage"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__host_key_fingerprint
+msgid "Host Key Fingerprint"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Host Key Security"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Hostname"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__hostname
+msgid "Hostname/IP"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_size_human
+msgid "Human-readable backup file size"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__name
+msgid "Human-readable name for this backup configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_abstract__name
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__name
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__name
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__name
+msgid "Human-readable name for this backup provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__id
+msgid "ID"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Inactive"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Invalid backup filename. Provide a plain file name (no folders)."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Invalid backup filename: null byte not allowed."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Invalid backup path"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"Invalid database name. Use 1-63 bytes consisting only of letters, numbers, "
+"underscores, hyphens, and dots, starting with a letter, number, or "
+"underscore."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Invalid empty or null-containing ZIP member name."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__provider_results
+msgid "JSON-encoded results from storage providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Job"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__job_retention_days
+msgid "Job History Retention (Days)"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+msgid "Job retention days must be non-negative"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__retention_policy__days
+msgid "Keep Backups for N Days"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__retention_policy__count
+msgid "Keep Last N Backups"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__max_concurrent_transfers
+msgid ""
+"Kept for backward compatibility. Transfers are performed sequentially by "
+"Paramiko, so this value has no effect."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__private_key_passphrase
+msgid "Key Passphrase"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__last_backup_date
+msgid "Last Backup Date"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__last_backup_message
+msgid "Last Backup Message"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__last_backup_status
+msgid "Last Backup Status"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__test_connection_result
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__test_connection_result
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__test_connection_result
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__test_connection_result
+msgid "Last Connection Test"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__test_connection_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__test_connection_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__test_connection_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__test_connection_date
+msgid "Last Test Date"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "List Available Backups"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_local
+msgid "Local Backup Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__local_provider_id
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__provider_type__local
+msgid "Local Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Local Providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__provider_type__local
+#: model:ir.ui.menu,name:backup_versatile.menu_local_providers
+msgid "Local Storage"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Local Storage Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_provider_local
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__local_provider_ids
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+msgid "Local Storage Providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__local_provider_ids
+msgid "Local filesystem storage providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__log_entries
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Log Entries"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.module.category,description:backup_versatile.module_category_backup
+msgid "Manage database backup system access"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__is_manual
+msgid "Manual Backup"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__max_concurrent_transfers
+msgid "Max Concurrent Transfers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__max_directory_size_gb
+msgid "Max Directory Size (GB)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__max_directory_size_gb
+msgid "Maximum size allowed for the backup directory (0 = unlimited)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_list
+msgid "Min Space (GB)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__min_free_space_gb
+msgid "Minimum Free Space (GB)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__min_free_space_gb
+msgid "Minimum free disk space required to create backups"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__name
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Name"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__selected_backup
+msgid "Name of the backup file to restore"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__database_name
+msgid "Name of the database being backed up"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__database_name
+msgid ""
+"Name of the database to backup. Non-system backup administrators can only "
+"back up the database served by this Odoo instance."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__target_database
+msgid ""
+"Name of the database to restore into. Will be created if it does not exist."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_filename
+msgid "Name of the generated backup file"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__custom_remote_name
+msgid "Name of the pre-configured rclone remote (e.g. ``my-s3-remote``)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__neutralize_database
+msgid "Neutralize Database"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Never Backed Up"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__none
+msgid "No Subdirectories"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_job
+msgid "No backup jobs found"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Non-regular file in staged filestore: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__verification_status__not_verified
+msgid "Not Verified"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__notification_emails
+msgid "Notification Emails"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Notifications"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__notify_failure
+msgid "Notify on Failure"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__notify_success
+msgid "Notify on Success"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__retention_count
+msgid "Number of Backups to Keep"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__retention_days
+msgid "Number of days to keep backups (for time-based retention)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__retention_count
+msgid "Number of recent backups to keep (for count-based retention)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid ""
+"Only reset the pinned host key if the SFTP server was legitimately "
+"reinstalled or migrated. If you are not sure why the host key changed, do "
+"NOT reset it and investigate first. Continue?"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__description
+msgid "Optional description for this backup configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__private_key_passphrase
+msgid "Passphrase for the private key (if encrypted)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__password
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_sftp__auth_type__password
+msgid "Password"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__password
+msgid "Password for password-based authentication"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__private_key
+msgid ""
+"Paste your private key content (RSA, ECDSA, Ed25519). Leave empty to use "
+"~/.ssh/id_* default keys."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__custom_remote_path
+msgid "Path inside the remote (e.g. ``backups/odoo``)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__pending
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Pending"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Performance"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Performance Metrics"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__verify_host_key
+msgid ""
+"Pin the server host key on the first successful connection and verify it on "
+"every connection after that (trust on first use). Disable only for testing: "
+"without verification, connections are vulnerable to man-in-the-middle "
+"attacks."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__server_host_key
+msgid "Pinned Server Host Key"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Please enter a target database name."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Please select a backup file to restore."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Please select a provider first."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__port
+msgid "Port"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "PostgreSQL %s failed (exit %s): %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "PostgreSQL %s failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__backup_format__dump
+msgid "PostgreSQL Dump"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__backup_format__dump
+msgid "PostgreSQL Dump (SQL only)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Pre-configured rclone Remote"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__preserve_file_permissions
+msgid "Preserve File Permissions"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__acl__private
+msgid "Private"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__provider_id
+msgid "Provider ID"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__provider_model
+msgid "Provider Model"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Provider Name"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__object_path
+msgid "Provider Object Path"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__provider_results
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Provider Results"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__provider_type
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__provider_type
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__provider_type
+msgid "Provider Type"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__server_host_key
+msgid ""
+"Public host key of the SFTP server, captured automatically on the first "
+"successful connection. Later connections must present the same key. Use "
+"\"Reset Pinned Host Key\" if the server was legitimately reinstalled or "
+"migrated."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Recent Backup Jobs"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Refusing non-regular ZIP member: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Refusing to delete a non-backup file"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Refusing to delete a symbolic link"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Refusing to extract \"%s\": the path escapes the destination."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Refusing unsafe ZIP member path: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__region
+msgid "Region"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__remote_directory
+msgid "Remote Directory"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__custom_remote_path
+msgid "Remote Path"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__remote_directory
+msgid "Remote directory where backups will be stored"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__drop_existing
+msgid ""
+"Replace an existing target only after a staged restore has succeeded. The "
+"previous database is retained for rollback."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Reset Pinned Host Key"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Reset Remote"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Reset to connection fields mode?"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_restore_wizard
+#: model:ir.ui.menu,name:backup_versatile.menu_restore_backup
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Restore Backup"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_restore_wizard
+msgid "Restore Backup Wizard"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__done
+msgid "Restore Complete"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__restore_log
+msgid "Restore Log"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Restore Progress"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_restore_wizard
+msgid "Restore a backup from any configured storage provider."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Restore failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"Restoring requires \"Create Database\" because the backup is first restored "
+"into a fresh staging database."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__restoring
+msgid "Restoring..."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_abstract__test_connection_result
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__test_connection_result
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__test_connection_result
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__test_connection_result
+msgid "Result of the last connection test"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__preserve_file_permissions
+msgid ""
+"Retained for backward compatibility. Uploaded backups are always set to "
+"owner-only permissions (0600)."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__retention_policy
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Retention Policy"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__running
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Running"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__s3
+msgid "S3 Compatible (MinIO / R2 / DigitalOcean)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__storage_class
+msgid "S3 storage class for uploaded objects"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_sftp
+msgid "SFTP Backup Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__sftp_provider_id
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__provider_type__sftp
+msgid "SFTP Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.menu_sftp_providers
+msgid "SFTP Storage"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "SFTP Storage Provider"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_provider_sftp
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__sftp_provider_ids
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "SFTP Storage Providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__hostname
+msgid "SFTP server hostname or IP address"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__port
+msgid "SFTP server port (default: 22)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_sftp__provider_type__sftp
+msgid "SFTP/SSH"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__sftp_provider_ids
+msgid "SFTP/SSH remote storage providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__host_key_fingerprint
+msgid ""
+"SHA-256 fingerprint of the pinned server host key. Compare it with the "
+"output of \"ssh-keyscan <hostname>\" on a trusted machine to confirm you are"
+" talking to the right server."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__private_key
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_sftp__auth_type__key
+msgid "SSH Private Key"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__secret_access_key
+msgid "Secret Access Key"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__secret_access_key
+msgid "Secret key / application secret for the cloud service"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__select
+msgid "Select Provider & Backup"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_restore_wizard
+msgid ""
+"Select a provider, list available backups, choose a file, and restore it to "
+"a database."
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__notify_success
+msgid "Send notification when backup completes successfully"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__notify_failure
+msgid "Send notification when backup fails"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Server Configuration"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__size_bytes
+msgid "Size Bytes"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_size_mb
+msgid "Size of the backup file in megabytes (with sub-MB precision)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Space Management"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Staged filestore does not match the backup ZIP."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Staged filestore is missing or invalid."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Staging database verification failed: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__storage_class__standard
+msgid "Standard"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Start Date"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__start_time
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Start Time"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__state
+msgid "State"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Statistics"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__status
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Status"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__storage_class
+msgid "Storage Class"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.menu_storage_providers
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Storage Providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Storage Settings"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__provider_type
+msgid "Storage Type"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__last_backup_status__success
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__success
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Success"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_success_rate
+msgid "Success Rate (%)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__backup_success_rate
+msgid "Success rate based on backup job history"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Symlink found in staged filestore: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__target_database
+msgid "Target Database Name"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__cloud_service
+msgid "Target cloud storage service type"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__backup_name_template
+msgid ""
+"Template for backup filenames. Available variables: {database}, {timestamp},"
+" {format}"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Test Connection"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Test Providers"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Test Results"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Test Retention Policy"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__encryption_key
+msgid ""
+"The AES-256 key used when the backup was created (base64-encoded, 32 bytes)"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"The target database \"%s\" is reserved by PostgreSQL. Choose a different "
+"target database name."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"The target database \"%s\" is the database this Odoo instance is currently "
+"running on. Restoring on top of it would destroy the live database. Choose a"
+" different target database name."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"This will permanently delete old backups according to your retention policy."
+" Are you sure?"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid ""
+"This will restore the backup into the target database. Existing data may be "
+"overwritten. Are you sure?"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__connection_timeout
+msgid "Timeout for establishing SSH connection"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__transfer_timeout
+msgid "Timeout for file transfer operations (0 = no timeout)"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Timeouts"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Timing"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__total_backups_created
+msgid "Total Backups Created"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__duration_human
+msgid "Total backup duration in a human-readable format (e.g. \"1h 2m 15s\")"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__duration
+msgid "Total backup duration in seconds"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Transfer Settings"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__transfer_timeout
+msgid "Transfer Timeout (seconds)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__is_manual
+msgid "True if this backup was triggered manually by a user"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__provider_type
+msgid "Type of storage provider to restore from"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Unexpected member in backup ZIP: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Unsafe directory entry in backup ZIP: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__acl
+msgid "Upload ACL"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__use_custom_remote
+msgid "Use Pre-configured rclone Remote"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__use_custom_remote
+msgid ""
+"Use a remote already configured via ``rclone config`` on the server instead "
+"of the connection fields above. Enable this if you have a complex rclone "
+"setup."
+msgstr ""
+
+#. module: backup_versatile
+#: model:res.groups,name:backup_versatile.group_backup_user
+msgid "User"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__username
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Username"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__username
+msgid "Username for SFTP authentication"
+msgstr ""
+
+#. module: backup_versatile
+#: model:res.groups,comment:backup_versatile.group_backup_user
+msgid ""
+"Users can view backup configurations and jobs, but cannot create or modify "
+"them."
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Verification"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__verification_details
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Verification Details"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__verification_status__failed
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Verification Failed"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__verification_status
+msgid "Verification Status"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__verification_status__verified
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Verified"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__verify_backups
+msgid "Verify Backup Integrity"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__verify_host_key
+msgid "Verify Server Host Key"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__verify_backups
+msgid "Verify backup integrity after creation and upload"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__last_backup_status__warning
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__warning
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Warning"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__webdav
+msgid "WebDAV (Nextcloud / ownCloud / Hetzner Box)"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__active
+msgid "Whether this backup configuration is active"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_abstract__active
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__active
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__active
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__active
+msgid "Whether this provider is available for use"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__yyyy-mm-dd
+msgid "YYYY-MM-DD"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__yyyy/mm
+msgid "YYYY/MM"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__yyyy/mm/dd
+msgid "YYYY/MM/DD"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__backup_format__zip
+msgid "ZIP Archive"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__backup_format__zip
+msgid "ZIP Archive (includes filestore)"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP backup missing %s file."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP manifest.json exceeds the size limit."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP manifest.json is not valid JSON: %s"
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP manifest.json must contain a JSON object."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP member %s exceeds the per-file size limit."
+msgstr ""
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP member name is too long: %s"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "email1@example.com, email2@example.com"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "https://s3.eu-central-1.amazonaws.com"
+msgstr ""
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__custom_remote_name
+msgid "rclone Remote Name"
+msgstr ""
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "rclone.org/install"
+msgstr ""

@@ -1,0 +1,2293 @@
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-08 18:56+0000\n"
+"PO-Revision-Date: 2026-12-08 21:57+0000\n"
+"Last-Translator: Softteknik\n"
+"Language-Team: Turkish\n"
+"Language: tr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "--checksum --verbose"
+msgstr "--checksum --verbose"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "1. Select Storage Provider"
+msgstr "1. Depolama Sağlayıcısını Seçin"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "2. Choose Backup File"
+msgstr "2. Yedek Dosyasını Seçin"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "3. Restore Options"
+msgstr "3. Geri Yükleme Seçenekleri"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "4. Encryption (if applicable)"
+msgstr "4. Şifreleme (varsa)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid ""
+"<i class=\"fa fa-info-circle me-1\" role=\"img\" aria-label=\"Info\"/>\n"
+"                                If rclone is not installed, S3-compatible services fall back to boto3.\n"
+"                                Install rclone:"
+msgstr ""
+"<i class=\"fa fa-info-circle me-1\" role=\"img\" aria-label=\"Bilgi\"/>\n"
+"                                rclone kurulu değilse S3 uyumlu servisler boto3'e geri döner.\n"
+"                                rclone kurulumu:"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"<i class=\"fa fa-warning me-1\" role=\"img\" aria-label=\"Warning\"/>\n"
+"                                <b>IMPORTANT:</b> Encrypted backups can ONLY be restored with the\n"
+"                                same encryption key. Store the key securely! If you lose the key,\n"
+"                                your backups are permanently unrecoverable."
+msgstr ""
+"<i class=\"fa fa-warning me-1\" role=\"img\" aria-label=\"Uyarı\"/>\n"
+"                                <b>ÖNEMLİ:</b> Şifrelenmiş yedekler YALNIZCA aynı şifreleme\n"
+"                                anahtarıyla geri yüklenebilir. Anahtarı güvenli bir yerde saklayın! Anahtarı kaybederseniz\n"
+"                                yedekleriniz kalıcı olarak kurtarılamaz."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_key
+msgid ""
+"AES-256 key encoded as base64 (exactly 32 bytes = 44 base64 chars). Use "
+"\"Generate Encryption Key\" to create one."
+msgstr ""
+"Base64 olarak kodlanmış AES-256 anahtarı (tam 32 bayt = 44 base64 karakter)."
+" Oluşturmak için \"Şifreleme Anahtarı Üret\" düğmesini kullanın."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "AES-256-GCM Encryption"
+msgstr "AES-256-GCM Şifreleme"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__aws_s3
+msgid "AWS S3"
+msgstr "AWS S3"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__region
+msgid "AWS region (e.g. eu-central-1) or equivalent"
+msgstr "AWS bölgesi (örn. eu-central-1) veya eşdeğeri"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_abstract
+msgid "Abstract Backup Provider"
+msgstr "Soyut Yedekleme Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__access_key_id
+msgid "Access Key ID"
+msgstr "Erişim Anahtarı Kimliği"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__acl
+msgid "Access control for uploaded objects"
+msgstr "Yüklenen nesneler için erişim denetimi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__access_key_id
+msgid "Access key / application key for the cloud service"
+msgstr "Bulut servisi için erişim anahtarı / uygulama anahtarı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__active
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__active
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Active"
+msgstr "Etkin"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__rclone_flags
+msgid ""
+"Additional rclone flags passed to every command (e.g. ``--checksum "
+"--verbose``)"
+msgstr ""
+"Her komuta aktarılan ek rclone parametreleri (örn. ``--checksum --verbose``)"
+
+#. module: backup_versatile
+#: model:res.groups,name:backup_versatile.group_backup_admin
+msgid "Administrator"
+msgstr "Yönetici"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Advanced"
+msgstr "Gelişmiş"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__neutralize_database
+msgid ""
+"After restore, disable outgoing emails, crons, and payment providers — safe "
+"for staging/development copies."
+msgstr ""
+"Geri yüklemeden sonra giden e-postaları, zamanlanmış işleri ve ödeme "
+"sağlayıcılarını devre dışı bırakır — test/geliştirme kopyaları için "
+"güvenlidir."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+msgid ""
+"At least one active storage provider must be configured for active backup "
+"configurations"
+msgstr ""
+"Etkin yedekleme yapılandırmaları için en az bir etkin depolama sağlayıcısı "
+"tanımlanmalıdır"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Authentication"
+msgstr "Kimlik Doğrulama"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__auth_type
+msgid "Authentication Type"
+msgstr "Kimlik Doğrulama Türü"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__auth_type
+msgid "Authentication method for SFTP connection"
+msgstr "SFTP bağlantısı için kimlik doğrulama yöntemi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__create_remote_dirs
+msgid "Automatically create remote directories if they do not exist"
+msgstr "Uzak dizinler yoksa otomatik oluşturulsun"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__available_backups
+msgid "Available Backups"
+msgstr "Kullanılabilir Yedekler"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__azure
+msgid "Azure Blob Storage"
+msgstr "Azure Blob Depolama"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__b2
+msgid "Backblaze B2"
+msgstr "Backblaze B2"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_artifact
+msgid "Backup Artifact"
+msgstr "Yedek Kaydı"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_config
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__config_id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__config_id
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Backup Configuration"
+msgstr "Yedekleme Yapılandırması"
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_config
+#: model:ir.ui.menu,name:backup_versatile.menu_backup_configurations
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Backup Configurations"
+msgstr "Yedekleme Yapılandırmaları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_details
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Backup Details"
+msgstr "Yedek Ayrıntıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__backup_directory
+msgid "Backup Directory"
+msgstr "Yedek Dizini"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__filename
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_filename
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__selected_backup
+msgid "Backup Filename"
+msgstr "Yedek Dosya Adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_format
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_format
+msgid "Backup Format"
+msgstr "Yedek Biçimi"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Backup History"
+msgstr "Yedekleme Geçmişi"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_job
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__job_id
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Backup Job"
+msgstr "Yedekleme İşi"
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_job
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_job_ids
+#: model:ir.ui.menu,name:backup_versatile.menu_backup_jobs
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Backup Jobs"
+msgstr "Yedekleme İşleri"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_name_template
+msgid "Backup Name Template"
+msgstr "Yedek Adı Şablonu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_size_human
+msgid "Backup Size"
+msgstr "Yedek Boyutu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__backup_size_mb
+msgid "Backup Size (MB)"
+msgstr "Yedek Boyutu (MB)"
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.database_ultimate_backup_menu_root
+msgid "Backup Versatile"
+msgstr "Yedekleme"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup ZIP exceeds the total extracted size limit."
+msgstr "Yedek ZIP dosyası toplam açılmış boyut sınırını aşıyor."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup ZIP has too many members (maximum %s)."
+msgstr "Yedek ZIP dosyasında çok fazla öğe var (en fazla %s)."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+#: code:addons/backup_versatile/models/backup_job.py:0
+#: code:addons/backup_versatile/models/backup_provider_abstract.py:0
+msgid "Backup administrator rights are required for this operation."
+msgstr "Bu işlem için yedek yöneticisi yetkileri gerekir."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Backup deletion requires an absolute full path"
+msgstr "Yedek silme işlemi mutlak tam yol gerektirir"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup file is not a valid ZIP archive: %s"
+msgstr "Yedek dosyası geçerli bir ZIP arşivi değil: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__available_backups
+msgid ""
+"Backup files found on the selected provider. Refresh the list after "
+"selecting a provider."
+msgstr ""
+"Seçilen sağlayıcıda bulunan yedek dosyaları. Sağlayıcıyı seçtikten sonra "
+"listeyi yenileyin."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Backup is marked as encrypted but no encryption key provided."
+msgstr ""
+"Yedek şifreli olarak işaretlenmiş ancak şifreleme anahtarı verilmemiş."
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_job
+msgid ""
+"Backup jobs will appear here when you create backups from your configurations.\n"
+"                Each job tracks the execution, timing, and results of individual backup operations."
+msgstr ""
+"Yedekleme işleri, yapılandırmalarınızdan yedek oluşturduğunuzda burada görünür.\n"
+"                Her iş, tek tek yedekleme işlemlerinin yürütülmesini, süresini ve sonuçlarını izler."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Backup path is outside the configured backup directory"
+msgstr "Yedek yolu, tanımlı yedek dizininin dışında"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Basic Information"
+msgstr "Temel Bilgiler"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__bucket
+msgid "Bucket / Container"
+msgstr "Bucket / Kapsayıcı"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__acl__bucket-owner-full-control
+msgid "Bucket Owner Full Control"
+msgstr "Bucket Sahibine Tam Denetim"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__bucket
+msgid "Bucket name (S3) or container (Azure) or remote path"
+msgstr "Bucket adı (S3) veya kapsayıcı (Azure) ya da uzak yol"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Cancel"
+msgstr "İptal"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__check_disk_space
+msgid "Check Disk Space"
+msgstr "Disk Alanını Denetle"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__check_disk_space
+msgid "Check available disk space before creating backups"
+msgstr "Yedek oluşturmadan önce boş disk alanını denetle"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__backup_is_encrypted
+msgid "Check this if the backup was encrypted with AES-256-GCM"
+msgstr "Yedek AES-256-GCM ile şifrelendiyse bunu işaretleyin"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Cleanup Old Backups"
+msgstr "Eski Yedekleri Temizle"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Cleanup Settings"
+msgstr "Temizlik Ayarları"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__provider_type__cloud
+msgid "Cloud (rclone)"
+msgstr "Bulut (rclone)"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_cloud
+msgid "Cloud Backup Provider"
+msgstr "Bulut Yedekleme Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__cloud_provider_id
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__provider_type__cloud
+msgid "Cloud Provider"
+msgstr "Bulut Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__cloud_service
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Cloud Service"
+msgstr "Bulut Servisi"
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.menu_cloud_providers
+msgid "Cloud Storage"
+msgstr "Bulut Depolama"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Cloud Storage Provider"
+msgstr "Bulut Depolama Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_provider_cloud
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__cloud_provider_ids
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_list
+msgid "Cloud Storage Providers"
+msgstr "Bulut Depolama Sağlayıcıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__cloud_provider_ids
+msgid ""
+"Cloud storage providers (S3 / R2 / B2 / GCS / Azure / WebDAV via rclone)"
+msgstr ""
+"Bulut depolama sağlayıcıları (rclone ile S3 / R2 / B2 / GCS / Azure / "
+"WebDAV)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__notification_emails
+msgid "Comma-separated list of email addresses for notifications"
+msgstr "Bildirimler için virgülle ayrılmış e-posta adresleri"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Configuration"
+msgstr "Yapılandırma"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Configuration Name"
+msgstr "Yapılandırma Adı"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_config
+msgid ""
+"Configure automated database backups with local storage providers,\n"
+"                retention policies, and verification options."
+msgstr ""
+"Veritabanı yedeklemelerini yerel depolama sağlayıcıları,\n"
+"                saklama ilkeleri ve doğrulama seçenekleriyle otomatikleştirin."
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_local
+msgid ""
+"Configure local filesystem locations where your database backups will be stored.\n"
+"                Local providers are fast and reliable for on-premise backup storage."
+msgstr ""
+"Veritabanı yedeklerinizin saklanacağı yerel dosya sistemi konumlarını tanımlayın.\n"
+"                Yerel sağlayıcılar, şirket içi yedekleme depolama için hızlı ve güvenilirdir."
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_sftp
+msgid ""
+"Configure remote SFTP servers where your database backups will be stored.\n"
+"                SFTP providers offer secure, encrypted transfer to remote locations."
+msgstr ""
+"Veritabanı yedeklerinizin saklanacağı uzak SFTP sunucularını tanımlayın.\n"
+"                SFTP sağlayıcıları uzak konumlara güvenli, şifreli aktarım sunar."
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__confirm
+msgid "Confirm Restore"
+msgstr "Geri Yüklemeyi Onayla"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Connection"
+msgstr "Bağlantı"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Connection Settings"
+msgstr "Bağlantı Ayarları"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Connection Test"
+msgstr "Bağlantı Testi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__connection_timeout
+msgid "Connection Timeout (seconds)"
+msgstr "Bağlantı Zaman Aşımı (saniye)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Copy the filename from the list above"
+msgstr "Dosya adını yukarıdaki listeden kopyalayın"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Corrupt entry in ZIP backup: %s"
+msgstr "Yedek ZIP dosyasında bozuk öğe: %s"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Create Backup Now"
+msgstr "Şimdi Yedek Oluştur"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__create_database
+msgid "Create Database"
+msgstr "Veritabanı Oluştur"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__create_remote_dirs
+msgid "Create Remote Directories"
+msgstr "Uzak Dizinleri Oluştur"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__create_subdirectories
+msgid "Create Subdirectories"
+msgstr "Alt Dizin Oluştur"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__create_subdirectories
+msgid "Create subdirectories by date for better organization"
+msgstr "Daha iyi düzen için tarihe göre alt dizin oluştur"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__create_database
+msgid "Create the target database if it does not exist"
+msgstr "Hedef veritabanı yoksa oluştur"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_sftp
+msgid "Create your first SFTP storage provider"
+msgstr "İlk SFTP depolama sağlayıcınızı oluşturun"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_config
+msgid "Create your first backup configuration"
+msgstr "İlk yedekleme yapılandırmanızı oluşturun"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_provider_local
+msgid "Create your first local storage provider"
+msgstr "İlk yerel depolama sağlayıcınızı oluşturun"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__create_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__create_uid
+msgid "Created by"
+msgstr "Tarafından oluşturuldu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__create_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__create_date
+msgid "Created on"
+msgstr "Oluşturuldu"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__retention_policy__custom
+msgid "Custom Retention Policy"
+msgstr "Özel Saklama İlkesi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__endpoint
+msgid ""
+"Custom endpoint for S3-compatible services (e.g. https://s3.eu-"
+"central-1.amazonaws.com, https://fra1.digitaloceanspaces.com)"
+msgstr ""
+"S3 uyumlu servisler için özel uç nokta (örn. https://s3.eu-"
+"central-1.amazonaws.com, https://fra1.digitaloceanspaces.com)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Database"
+msgstr "Veritabanı"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"Database \"%s\" already exists. Check \"Drop Existing Database\" to replace "
+"it after a successful staged restore."
+msgstr ""
+"Veritabanı \"%s\" zaten var. Aşamalı geri yükleme başarılı olduktan sonra "
+"değiştirmek için \"Mevcut Veritabanını Sil\" seçeneğini işaretleyin."
+
+#. module: backup_versatile
+#: model:ir.module.category,name:backup_versatile.module_category_backup
+#: model:res.groups.privilege,name:backup_versatile.privilege_backup
+msgid "Database Backup"
+msgstr "Veritabanı Yedeği"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Database Configuration"
+msgstr "Veritabanı Yapılandırması"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__database_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__database_name
+msgid "Database Name"
+msgstr "Veritabanı Adı"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Database Settings"
+msgstr "Veritabanı Ayarları"
+
+#. module: backup_versatile
+#: model:ir.actions.server,name:backup_versatile.backup_temp_sweep_cron_ir_actions_server
+msgid "Database Versatile Backup - Stale Temp Sweep"
+msgstr "Veritabanı Yedekleme - Bayat Geçici Dosya Temizliği"
+
+#. module: backup_versatile
+#: model:ir.actions.server,name:backup_versatile.backup_cleanup_cron_ir_actions_server
+msgid "Database Versatile Backup Cleanup"
+msgstr "Veritabanı Yedekleme Temizliği"
+
+#. module: backup_versatile
+#: model:ir.actions.server,name:backup_versatile.backup_cron_ir_actions_server
+msgid "Database Versatile Backup Scheduler"
+msgstr "Veritabanı Yedekleme Zamanlayıcısı"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Database cutover failed: %s"
+msgstr "Veritabanı geçişi başarısız oldu: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Database rollback failed: %s"
+msgstr "Veritabanı geri alma başarısız oldu: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__retention_days
+msgid "Days to Keep Backups"
+msgstr "Yedeklerin Saklanacağı Gün Sayısı"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Decrypted backup file is missing or empty."
+msgstr "Şifresi çözülen yedek dosyası eksik veya boş."
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__storage_class__deep_archive
+msgid "Deep Archive"
+msgstr "Derin Arşiv"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__job_retention_days
+msgid ""
+"Delete backup job records (and their logs) older than this many days. The "
+"retention policy above only deletes the stored backup files, so without this"
+" the job history grows forever. 0 = keep all."
+msgstr ""
+"Bu günden eski yedekleme iş kayıtlarını (ve günlüklerini) sil. Yukarıdaki "
+"saklama ilkesi yalnızca saklanan yedek dosyalarını siler; bu ayar olmadan iş"
+" geçmişi sonsuza kadar büyür. 0 = tümünü sakla."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__deleted_date
+msgid "Deleted Date"
+msgstr "Silinme Tarihi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__description
+msgid "Description"
+msgstr "Açıklama"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_details
+msgid "Detailed information about the backup process"
+msgstr "Yedekleme süreciyle ilgili ayrıntılı bilgi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__log_entries
+msgid "Detailed log of backup process"
+msgstr "Yedekleme sürecinin ayrıntılı günlüğü"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+msgid "Directory"
+msgstr "Dizin"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Directory Configuration"
+msgstr "Dizin Yapılandırması"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__directory_pattern
+msgid "Directory Pattern"
+msgstr "Dizin Deseni"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Directory Settings"
+msgstr "Dizin Ayarları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__display_name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__display_name
+msgid "Display Name"
+msgstr "Görünen Ad"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Download did not produce exactly one readable backup file."
+msgstr "İndirme işlemi tam olarak bir okunabilir yedek dosyası üretmedi."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Download failed: %s"
+msgstr "İndirme başarısız: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Downloaded backup file is missing or empty."
+msgstr "İndirilen yedek dosyası eksik veya boş."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__drop_existing
+msgid "Drop Existing Database"
+msgstr "Mevcut Veritabanını Sil"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Duplicate member in backup ZIP: %s"
+msgstr "Yedek ZIP dosyasında yinelenen öğe: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__duration_human
+msgid "Duration"
+msgstr "Süre"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Duration (s)"
+msgstr "Süre (sn)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__duration
+msgid "Duration (seconds)"
+msgstr "Süre (saniye)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Email Notifications"
+msgstr "E-posta Bildirimleri"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__encrypt_backup
+msgid "Encrypt Backup"
+msgstr "Yedeği Şifrele"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_backup
+msgid ""
+"Encrypt the backup file with AES-256-GCM before upload. Requires the "
+"``cryptography`` Python package: pip install cryptography"
+msgstr ""
+"Yedek dosyasını yüklemeden önce AES-256-GCM ile şifrele. ``cryptography`` "
+"Python paketini gerektirir: pip install cryptography"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__backup_is_encrypted
+msgid "Encrypted Backup"
+msgstr "Şifrelenmiş Yedek"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Encryption"
+msgstr "Şifreleme"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__encrypt_key
+msgid "Encryption Key (base64 — 32 bytes)"
+msgstr "Şifreleme Anahtarı (base64 — 32 bayt)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__encryption_key
+msgid "Encryption Key (base64)"
+msgstr "Şifreleme Anahtarı (base64)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__end_time
+msgid "End Time"
+msgstr "Bitiş Zamanı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__endpoint
+msgid "Endpoint URL"
+msgstr "Uç Nokta URL'si"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__last_backup_status__error
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__error
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Error"
+msgstr "Hata"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Error Details"
+msgstr "Hata Ayrıntıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__error_message
+msgid "Error Message"
+msgstr "Hata Mesajı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__error_message
+msgid "Error message if backup failed"
+msgstr "Yedekleme başarısız olursa hata mesajı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_artifact__object_path
+msgid "Exact local path or remote object key returned by the provider."
+msgstr "Sağlayıcının döndürdüğü tam yerel yol veya uzak nesne anahtarı."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"Export the current key before deliberately clearing it and generating a "
+"replacement."
+msgstr ""
+"Mevcut anahtarı kasten temizleyip yerine yenisini üretmeden önce dışa "
+"aktarın."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Extra Flags"
+msgstr "Ek Parametreler"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__rclone_flags
+msgid "Extra rclone Flags"
+msgstr "Ek rclone Parametreleri"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Extracted ZIP member has an unexpected size: %s"
+msgstr "Açılan ZIP öğesinin boyutu beklenenden farklı: %s"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Failed"
+msgstr "Başarısız"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Failed to list backups: %s"
+msgstr "Yedekler listelenemedi: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_artifact__active
+msgid "False after the artifact has been deleted by retention."
+msgstr "Kayıt saklama ilkesiyle silindikten sonra False olur."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore cutover failed and rollback also failed: %s; %s"
+msgstr ""
+"Dosya deposu geçişi başarısız oldu ve geri alma da başarısız oldu: %s; %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore cutover failed; database restore was rolled back: %s"
+msgstr ""
+"Dosya deposu geçişi başarısız oldu; veritabanı geri yüklemesi geri alındı: "
+"%s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore rollback failed: %s"
+msgstr "Dosya deposu geri alma başarısız oldu: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Filestore rollback path already exists."
+msgstr "Dosya deposu geri alma yolu zaten mevcut."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Format"
+msgstr "Biçim"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__backup_format
+msgid "Format of the backup file"
+msgstr "Yedek dosyasının biçimi"
+
+#. module: backup_versatile
+#: model:res.groups,comment:backup_versatile.group_backup_admin
+msgid ""
+"Full access to backup system, including sensitive operations and system "
+"configuration."
+msgstr ""
+"Hassas işlemler ve sistem yapılandırması dahil olmak üzere yedekleme "
+"sistemine tam erişim."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__backup_directory
+msgid "Full path to the directory where backups will be stored"
+msgstr "Yedeklerin saklanacağı dizinin tam yolu"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Generate Encryption Key"
+msgstr "Şifreleme Anahtarı Üret"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__storage_class__glacier
+msgid "Glacier (archive)"
+msgstr "Glacier (arşiv)"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__gcs
+msgid "Google Cloud Storage"
+msgstr "Google Cloud Storage"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__host_key_fingerprint
+msgid "Host Key Fingerprint"
+msgstr "Sunucu Anahtarı Parmak İzi"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Host Key Security"
+msgstr "Sunucu Anahtarı Güvenliği"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Hostname"
+msgstr "Sunucu Adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__hostname
+msgid "Hostname/IP"
+msgstr "Sunucu Adı/IP"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_size_human
+msgid "Human-readable backup file size"
+msgstr "Okunabilir yedek dosyası boyutu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__name
+msgid "Human-readable name for this backup configuration"
+msgstr "Bu yedekleme yapılandırması için okunabilir ad"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_abstract__name
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__name
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__name
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__name
+msgid "Human-readable name for this backup provider"
+msgstr "Bu yedekleme sağlayıcısı için okunabilir ad"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__id
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__id
+msgid "ID"
+msgstr "ID"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Inactive"
+msgstr "Pasif"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Invalid backup filename. Provide a plain file name (no folders)."
+msgstr "Geçersiz yedek dosya adı. Klasör içermeyen düz bir dosya adı girin."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Invalid backup filename: null byte not allowed."
+msgstr "Geçersiz yedek dosya adı: null bayt kullanılamaz."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Invalid backup path"
+msgstr "Geçersiz yedek yolu"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"Invalid database name. Use 1-63 bytes consisting only of letters, numbers, "
+"underscores, hyphens, and dots, starting with a letter, number, or "
+"underscore."
+msgstr ""
+"Geçersiz veritabanı adı. Yalnızca harf, rakam, alt çizgi, tire ve nokta "
+"içeren, harf, rakam veya alt çizgiyle başlayan 1-63 baytlık bir ad kullanın."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Invalid empty or null-containing ZIP member name."
+msgstr "Geçersiz ZIP öğe adı: boş veya null karakter içeriyor."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__provider_results
+msgid "JSON-encoded results from storage providers"
+msgstr "Depolama sağlayıcılarından gelen JSON kodlu sonuçlar"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Job"
+msgstr "İş"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__job_retention_days
+msgid "Job History Retention (Days)"
+msgstr "İş Geçmişi Saklama Süresi (Gün)"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+msgid "Job retention days must be non-negative"
+msgstr "İş saklama gün sayısı negatif olamaz"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__retention_policy__days
+msgid "Keep Backups for N Days"
+msgstr "Yedekleri N Gün Sakla"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__retention_policy__count
+msgid "Keep Last N Backups"
+msgstr "Son N Yedeği Sakla"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__max_concurrent_transfers
+msgid ""
+"Kept for backward compatibility. Transfers are performed sequentially by "
+"Paramiko, so this value has no effect."
+msgstr ""
+"Geriye dönük uyumluluk için tutulmuştur. Aktarımlar Paramiko tarafından "
+"sırayla yapılır, bu değerin etkisi yoktur."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__private_key_passphrase
+msgid "Key Passphrase"
+msgstr "Anahtar Parolası"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__last_backup_date
+msgid "Last Backup Date"
+msgstr "Son Yedek Tarihi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__last_backup_message
+msgid "Last Backup Message"
+msgstr "Son Yedek Mesajı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__last_backup_status
+msgid "Last Backup Status"
+msgstr "Son Yedek Durumu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__test_connection_result
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__test_connection_result
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__test_connection_result
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__test_connection_result
+msgid "Last Connection Test"
+msgstr "Son Bağlantı Testi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__test_connection_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__test_connection_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__test_connection_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__test_connection_date
+msgid "Last Test Date"
+msgstr "Son Test Tarihi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__write_uid
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__write_uid
+msgid "Last Updated by"
+msgstr "Son Güncelleyen"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__write_date
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__write_date
+msgid "Last Updated on"
+msgstr "Son Güncelleme"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "List Available Backups"
+msgstr "Kullanılabilir Yedekleri Listele"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_local
+msgid "Local Backup Provider"
+msgstr "Yerel Yedekleme Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__local_provider_id
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__provider_type__local
+msgid "Local Provider"
+msgstr "Yerel Sağlayıcı"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Local Providers"
+msgstr "Yerel Sağlayıcılar"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__provider_type__local
+#: model:ir.ui.menu,name:backup_versatile.menu_local_providers
+msgid "Local Storage"
+msgstr "Yerel Depolama"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Local Storage Provider"
+msgstr "Yerel Depolama Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_provider_local
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__local_provider_ids
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+msgid "Local Storage Providers"
+msgstr "Yerel Depolama Sağlayıcıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__local_provider_ids
+msgid "Local filesystem storage providers"
+msgstr "Yerel dosya sistemi depolama sağlayıcıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__log_entries
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Log Entries"
+msgstr "Günlük Kayıtları"
+
+#. module: backup_versatile
+#: model:ir.module.category,description:backup_versatile.module_category_backup
+msgid "Manage database backup system access"
+msgstr "Veritabanı yedekleme sistemi erişimini yönet"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__is_manual
+msgid "Manual Backup"
+msgstr "Elle Yedekleme"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__max_concurrent_transfers
+msgid "Max Concurrent Transfers"
+msgstr "En Fazla Eşzamanlı Aktarım"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__max_directory_size_gb
+msgid "Max Directory Size (GB)"
+msgstr "En Fazla Dizin Boyutu (GB)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__max_directory_size_gb
+msgid "Maximum size allowed for the backup directory (0 = unlimited)"
+msgstr "Yedek dizini için izin verilen en büyük boyut (0 = sınırsız)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_list
+msgid "Min Space (GB)"
+msgstr "En Az Alan (GB)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__min_free_space_gb
+msgid "Minimum Free Space (GB)"
+msgstr "En Az Boş Alan (GB)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__min_free_space_gb
+msgid "Minimum free disk space required to create backups"
+msgstr "Yedek oluşturmak için gereken en az boş disk alanı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_abstract__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__name
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__name
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Name"
+msgstr "Ad"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__selected_backup
+msgid "Name of the backup file to restore"
+msgstr "Geri yüklenecek yedek dosyasının adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__database_name
+msgid "Name of the database being backed up"
+msgstr "Yedeklenen veritabanının adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__database_name
+msgid ""
+"Name of the database to backup. Non-system backup administrators can only "
+"back up the database served by this Odoo instance."
+msgstr ""
+"Yedeklenecek veritabanının adı. Sistem dışı yedek yöneticileri yalnızca bu "
+"Odoo sunucusunun hizmet verdiği veritabanını yedekleyebilir."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__target_database
+msgid ""
+"Name of the database to restore into. Will be created if it does not exist."
+msgstr "Geri yüklenecek veritabanının adı. Yoksa oluşturulur."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_filename
+msgid "Name of the generated backup file"
+msgstr "Oluşturulan yedek dosyasının adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__custom_remote_name
+msgid "Name of the pre-configured rclone remote (e.g. ``my-s3-remote``)"
+msgstr ""
+"Önceden tanımlanmış rclone uzak bağlantısının adı (örn. ``my-s3-remote``)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__neutralize_database
+msgid "Neutralize Database"
+msgstr "Veritabanını Etkisizleştir"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+msgid "Never Backed Up"
+msgstr "Hiç Yedeklenmedi"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__none
+msgid "No Subdirectories"
+msgstr "Alt Dizin Yok"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_job
+msgid "No backup jobs found"
+msgstr "Yedekleme işi bulunamadı"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Non-regular file in staged filestore: %s"
+msgstr "Aşamalı dosya deposunda normal olmayan dosya: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__verification_status__not_verified
+msgid "Not Verified"
+msgstr "Doğrulanmadı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__notification_emails
+msgid "Notification Emails"
+msgstr "Bildirim E-postaları"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Notifications"
+msgstr "Bildirimler"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__notify_failure
+msgid "Notify on Failure"
+msgstr "Başarısızlıkta Bildir"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__notify_success
+msgid "Notify on Success"
+msgstr "Başarıda Bildir"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__retention_count
+msgid "Number of Backups to Keep"
+msgstr "Saklanacak Yedek Sayısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__retention_days
+msgid "Number of days to keep backups (for time-based retention)"
+msgstr "Yedeklerin saklanacağı gün sayısı (süre bazlı saklama için)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__retention_count
+msgid "Number of recent backups to keep (for count-based retention)"
+msgstr "Saklanacak son yedek sayısı (adet bazlı saklama için)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid ""
+"Only reset the pinned host key if the SFTP server was legitimately "
+"reinstalled or migrated. If you are not sure why the host key changed, do "
+"NOT reset it and investigate first. Continue?"
+msgstr ""
+"Sabitlenmiş sunucu anahtarını yalnızca SFTP sunucusu gerçekten yeniden "
+"kurulduysa veya taşındıysa sıfırlayın. Sunucu anahtarının neden "
+"değiştiğinden emin değilseniz sıfırlamayın, önce araştırın. Devam edilsin "
+"mi?"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__description
+msgid "Optional description for this backup configuration"
+msgstr "Bu yedekleme yapılandırması için isteğe bağlı açıklama"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__private_key_passphrase
+msgid "Passphrase for the private key (if encrypted)"
+msgstr "Özel anahtar parolası (şifreliyse)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__password
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_sftp__auth_type__password
+msgid "Password"
+msgstr "Parola"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__password
+msgid "Password for password-based authentication"
+msgstr "Parola tabanlı kimlik doğrulama için parola"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__private_key
+msgid ""
+"Paste your private key content (RSA, ECDSA, Ed25519). Leave empty to use "
+"~/.ssh/id_* default keys."
+msgstr ""
+"Özel anahtar içeriğinizi yapıştırın (RSA, ECDSA, Ed25519). ~/.ssh/id_* "
+"varsayılan anahtarlarını kullanmak için boş bırakın."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__custom_remote_path
+msgid "Path inside the remote (e.g. ``backups/odoo``)"
+msgstr "Uzak bağlantı içindeki yol (örn. ``backups/odoo``)"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__pending
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Pending"
+msgstr "Beklemede"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Performance"
+msgstr "Performans"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Performance Metrics"
+msgstr "Performans Ölçütleri"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__verify_host_key
+msgid ""
+"Pin the server host key on the first successful connection and verify it on "
+"every connection after that (trust on first use). Disable only for testing: "
+"without verification, connections are vulnerable to man-in-the-middle "
+"attacks."
+msgstr ""
+"Sunucu anahtarını ilk başarılı bağlantıda sabitleyin ve sonraki her "
+"bağlantıda doğrulayın (ilk kullanımda güven). Yalnızca test için devre dışı "
+"bırakın: doğrulama olmadan bağlantılar araya girme (man-in-the-middle) "
+"saldırılarına açıktır."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__server_host_key
+msgid "Pinned Server Host Key"
+msgstr "Sabitlenmiş Sunucu Anahtarı"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Please enter a target database name."
+msgstr "Lütfen bir hedef veritabanı adı girin."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Please select a backup file to restore."
+msgstr "Lütfen geri yüklenecek bir yedek dosyası seçin."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Please select a provider first."
+msgstr "Lütfen önce bir sağlayıcı seçin."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__port
+msgid "Port"
+msgstr "Bağlantı Noktası"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "PostgreSQL %s failed (exit %s): %s"
+msgstr "PostgreSQL %s başarısız oldu (çıkış %s): %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "PostgreSQL %s failed: %s"
+msgstr "PostgreSQL %s başarısız oldu: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__backup_format__dump
+msgid "PostgreSQL Dump"
+msgstr "PostgreSQL Dökümü"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__backup_format__dump
+msgid "PostgreSQL Dump (SQL only)"
+msgstr "PostgreSQL Dökümü (yalnızca SQL)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Pre-configured rclone Remote"
+msgstr "Önceden Tanımlı rclone Uzak Bağlantısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__preserve_file_permissions
+msgid "Preserve File Permissions"
+msgstr "Dosya İzinlerini Koru"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__acl__private
+msgid "Private"
+msgstr "Özel"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__provider_id
+msgid "Provider ID"
+msgstr "Sağlayıcı Kimliği"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__provider_model
+msgid "Provider Model"
+msgstr "Sağlayıcı Modeli"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Provider Name"
+msgstr "Sağlayıcı Adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__object_path
+msgid "Provider Object Path"
+msgstr "Sağlayıcı Nesne Yolu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__provider_results
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Provider Results"
+msgstr "Sağlayıcı Sonuçları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__provider_type
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_local__provider_type
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__provider_type
+msgid "Provider Type"
+msgstr "Sağlayıcı Türü"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__server_host_key
+msgid ""
+"Public host key of the SFTP server, captured automatically on the first "
+"successful connection. Later connections must present the same key. Use "
+"\"Reset Pinned Host Key\" if the server was legitimately reinstalled or "
+"migrated."
+msgstr ""
+"SFTP sunucusunun ortak anahtarı, ilk başarılı bağlantıda otomatik olarak "
+"alınır. Sonraki bağlantılar aynı anahtarı sunmalıdır. Sunucu gerçekten "
+"yeniden kurulduysa veya taşındıysa \"Sabitlenmiş Sunucu Anahtarını Sıfırla\""
+" kullanın."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Recent Backup Jobs"
+msgstr "Son Yedekleme İşleri"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Refusing non-regular ZIP member: %s"
+msgstr "Normal olmayan ZIP öğesi reddedildi: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Refusing to delete a non-backup file"
+msgstr "Yedek olmayan bir dosya silinmek isteniyor, reddedildi"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_provider_local.py:0
+msgid "Refusing to delete a symbolic link"
+msgstr "Sembolik bağ silinmek isteniyor, reddedildi"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Refusing to extract \"%s\": the path escapes the destination."
+msgstr "\"%s\" çıkarılmıyor: yol hedef dizinin dışına çıkıyor."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Refusing unsafe ZIP member path: %s"
+msgstr "Güvenli olmayan ZIP öğe yolu reddedildi: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__region
+msgid "Region"
+msgstr "Bölge"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__remote_directory
+msgid "Remote Directory"
+msgstr "Uzak Dizin"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__custom_remote_path
+msgid "Remote Path"
+msgstr "Uzak Yol"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__remote_directory
+msgid "Remote directory where backups will be stored"
+msgstr "Yedeklerin saklanacağı uzak dizin"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__drop_existing
+msgid ""
+"Replace an existing target only after a staged restore has succeeded. The "
+"previous database is retained for rollback."
+msgstr ""
+"Mevcut hedefi yalnızca aşamalı geri yükleme başarılı olduktan sonra "
+"değiştir. Önceki veritabanı geri alma için saklanır."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Reset Pinned Host Key"
+msgstr "Sabitlenmiş Sunucu Anahtarını Sıfırla"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Reset Remote"
+msgstr "Uzak Bağlantıyı Sıfırla"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Reset to connection fields mode?"
+msgstr "Bağlantı alanları moduna dönülsün mü?"
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_restore_wizard
+#: model:ir.ui.menu,name:backup_versatile.menu_restore_backup
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Restore Backup"
+msgstr "Yedeği Geri Yükle"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_restore_wizard
+msgid "Restore Backup Wizard"
+msgstr "Yedek Geri Yükleme Sihirbazı"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__done
+msgid "Restore Complete"
+msgstr "Geri Yükleme Tamamlandı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__restore_log
+msgid "Restore Log"
+msgstr "Geri Yükleme Günlüğü"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid "Restore Progress"
+msgstr "Geri Yükleme Durumu"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_restore_wizard
+msgid "Restore a backup from any configured storage provider."
+msgstr "Tanımlı herhangi bir depolama sağlayıcısından yedek geri yükleyin."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Restore failed: %s"
+msgstr "Geri yükleme başarısız: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"Restoring requires \"Create Database\" because the backup is first restored "
+"into a fresh staging database."
+msgstr ""
+"Geri yükleme \"Veritabanı Oluştur\" gerektirir; çünkü yedek önce yeni bir "
+"aşamalı veritabanına geri yüklenir."
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__restoring
+msgid "Restoring..."
+msgstr "Geri yükleniyor..."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_abstract__test_connection_result
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__test_connection_result
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__test_connection_result
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__test_connection_result
+msgid "Result of the last connection test"
+msgstr "Son bağlantı testinin sonucu"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__preserve_file_permissions
+msgid ""
+"Retained for backward compatibility. Uploaded backups are always set to "
+"owner-only permissions (0600)."
+msgstr ""
+"Geriye dönük uyumluluk için tutulmuştur. Yüklenen yedekler her zaman "
+"yalnızca sahibine izinli (0600) olarak ayarlanır."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__retention_policy
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Retention Policy"
+msgstr "Saklama İlkesi"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__running
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Running"
+msgstr "Çalışıyor"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__s3
+msgid "S3 Compatible (MinIO / R2 / DigitalOcean)"
+msgstr "S3 Uyumlu (MinIO / R2 / DigitalOcean)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__storage_class
+msgid "S3 storage class for uploaded objects"
+msgstr "Yüklenen nesneler için S3 depolama sınıfı"
+
+#. module: backup_versatile
+#: model:ir.model,name:backup_versatile.model_backup_provider_sftp
+msgid "SFTP Backup Provider"
+msgstr "SFTP Yedekleme Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__sftp_provider_id
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__provider_type__sftp
+msgid "SFTP Provider"
+msgstr "SFTP Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.menu_sftp_providers
+msgid "SFTP Storage"
+msgstr "SFTP Depolama"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "SFTP Storage Provider"
+msgstr "SFTP Depolama Sağlayıcısı"
+
+#. module: backup_versatile
+#: model:ir.actions.act_window,name:backup_versatile.action_backup_provider_sftp
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__sftp_provider_ids
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_list
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "SFTP Storage Providers"
+msgstr "SFTP Depolama Sağlayıcıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__hostname
+msgid "SFTP server hostname or IP address"
+msgstr "SFTP sunucusunun adı veya IP adresi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__port
+msgid "SFTP server port (default: 22)"
+msgstr "SFTP sunucu bağlantı noktası (varsayılan: 22)"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_sftp__provider_type__sftp
+msgid "SFTP/SSH"
+msgstr "SFTP/SSH"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__sftp_provider_ids
+msgid "SFTP/SSH remote storage providers"
+msgstr "SFTP/SSH uzak depolama sağlayıcıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__host_key_fingerprint
+msgid ""
+"SHA-256 fingerprint of the pinned server host key. Compare it with the "
+"output of \"ssh-keyscan <hostname>\" on a trusted machine to confirm you are"
+" talking to the right server."
+msgstr ""
+"Sabitlenmiş sunucu anahtarının SHA-256 parmak izi. Doğru sunucuyla "
+"konuştuğunuzu teyit etmek için güvenilir bir makinede \"ssh-keyscan "
+"<hostname>\" çıktısıyla karşılaştırın."
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__private_key
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_sftp__auth_type__key
+msgid "SSH Private Key"
+msgstr "SSH Özel Anahtarı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__secret_access_key
+msgid "Secret Access Key"
+msgstr "Gizli Erişim Anahtarı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__secret_access_key
+msgid "Secret key / application secret for the cloud service"
+msgstr "Bulut servisi için gizli anahtar / uygulama sırrı"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_restore_wizard__state__select
+msgid "Select Provider & Backup"
+msgstr "Sağlayıcı ve Yedek Seçin"
+
+#. module: backup_versatile
+#: model_terms:ir.actions.act_window,help:backup_versatile.action_backup_restore_wizard
+msgid ""
+"Select a provider, list available backups, choose a file, and restore it to "
+"a database."
+msgstr ""
+"Bir sağlayıcı seçin, kullanılabilir yedekleri listeleyin, bir dosya seçin ve"
+" bir veritabanına geri yükleyin."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__notify_success
+msgid "Send notification when backup completes successfully"
+msgstr "Yedekleme başarıyla tamamlandığında bildirim gönder"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__notify_failure
+msgid "Send notification when backup fails"
+msgstr "Yedekleme başarısız olduğunda bildirim gönder"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Server Configuration"
+msgstr "Sunucu Yapılandırması"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_artifact__size_bytes
+msgid "Size Bytes"
+msgstr "Boyut (bayt)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__backup_size_mb
+msgid "Size of the backup file in megabytes (with sub-MB precision)"
+msgstr "Yedek dosyasının megabayt cinsinden boyutu (MB altı duyarlıkla)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Space Management"
+msgstr "Alan Yönetimi"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Staged filestore does not match the backup ZIP."
+msgstr "Aşamalı dosya deposu yedek ZIP dosyasıyla eşleşmiyor."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Staged filestore is missing or invalid."
+msgstr "Aşamalı dosya deposu eksik veya geçersiz."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Staging database verification failed: %s"
+msgstr "Aşamalı veritabanı doğrulaması başarısız oldu: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__storage_class__standard
+msgid "Standard"
+msgstr "Standart"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Start Date"
+msgstr "Başlangıç Tarihi"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__start_time
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Start Time"
+msgstr "Başlangıç Zamanı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__state
+msgid "State"
+msgstr "Durum"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Statistics"
+msgstr "İstatistikler"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__status
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Status"
+msgstr "Durum"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__storage_class
+msgid "Storage Class"
+msgstr "Depolama Sınıfı"
+
+#. module: backup_versatile
+#: model:ir.ui.menu,name:backup_versatile.menu_storage_providers
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Storage Providers"
+msgstr "Depolama Sağlayıcıları"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+msgid "Storage Settings"
+msgstr "Depolama Ayarları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__provider_type
+msgid "Storage Type"
+msgstr "Depolama Türü"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__last_backup_status__success
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__success
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_search
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Success"
+msgstr "Başarılı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__backup_success_rate
+msgid "Success Rate (%)"
+msgstr "Başarı Oranı (%)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__backup_success_rate
+msgid "Success rate based on backup job history"
+msgstr "Yedekleme iş geçmişine dayalı başarı oranı"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Symlink found in staged filestore: %s"
+msgstr "Aşamalı dosya deposunda sembolik bağ bulundu: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_restore_wizard__target_database
+msgid "Target Database Name"
+msgstr "Hedef Veritabanı Adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__cloud_service
+msgid "Target cloud storage service type"
+msgstr "Hedef bulut depolama servis türü"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__backup_name_template
+msgid ""
+"Template for backup filenames. Available variables: {database}, {timestamp},"
+" {format}"
+msgstr ""
+"Yedek dosya adları için şablon. Kullanılabilir değişkenler: {database}, "
+"{timestamp}, {format}"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_local_form
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Test Connection"
+msgstr "Bağlantıyı Sına"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Test Providers"
+msgstr "Sağlayıcıları Sına"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "Test Results"
+msgstr "Test Sonuçları"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Test Retention Policy"
+msgstr "Saklama İlkesini Sına"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__encryption_key
+msgid ""
+"The AES-256 key used when the backup was created (base64-encoded, 32 bytes)"
+msgstr ""
+"Yedek oluşturulurken kullanılan AES-256 anahtarı (base64 kodlu, 32 bayt)"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"The target database \"%s\" is reserved by PostgreSQL. Choose a different "
+"target database name."
+msgstr ""
+"Hedef veritabanı \"%s\" PostgreSQL tarafından ayrılmış. Farklı bir hedef "
+"veritabanı adı seçin."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid ""
+"The target database \"%s\" is the database this Odoo instance is currently "
+"running on. Restoring on top of it would destroy the live database. Choose a"
+" different target database name."
+msgstr ""
+"Hedef veritabanı \"%s\", bu Odoo sunucusunun şu anda çalıştığı veritabanı. "
+"Bunun üzerine geri yüklemek canlı veritabanını yok eder. Farklı bir hedef "
+"veritabanı adı seçin."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"This will permanently delete old backups according to your retention policy."
+" Are you sure?"
+msgstr ""
+"Bu işlem, saklama ilkenize göre eski yedekleri kalıcı olarak silecek. Emin "
+"misiniz?"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
+msgid ""
+"This will restore the backup into the target database. Existing data may be "
+"overwritten. Are you sure?"
+msgstr ""
+"Bu işlem yedeği hedef veritabanına geri yükleyecek. Mevcut verilerin üzerine"
+" yazılabilir. Emin misiniz?"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__connection_timeout
+msgid "Timeout for establishing SSH connection"
+msgstr "SSH bağlantısı kurmak için zaman aşımı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__transfer_timeout
+msgid "Timeout for file transfer operations (0 = no timeout)"
+msgstr "Dosya aktarım işlemleri için zaman aşımı (0 = zaman aşımı yok)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Timeouts"
+msgstr "Zaman Aşımları"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Timing"
+msgstr "Zamanlama"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__total_backups_created
+msgid "Total Backups Created"
+msgstr "Oluşturulan Toplam Yedek"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__duration_human
+msgid "Total backup duration in a human-readable format (e.g. \"1h 2m 15s\")"
+msgstr "Okunabilir biçimde toplam yedekleme süresi (örn. \"1sa 2dk 15sn\")"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__duration
+msgid "Total backup duration in seconds"
+msgstr "Saniye cinsinden toplam yedekleme süresi"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_form
+msgid "Transfer Settings"
+msgstr "Aktarım Ayarları"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__transfer_timeout
+msgid "Transfer Timeout (seconds)"
+msgstr "Aktarım Zaman Aşımı (saniye)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_job__is_manual
+msgid "True if this backup was triggered manually by a user"
+msgstr "Bu yedek bir kullanıcı tarafından elle tetiklendiyse True"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_restore_wizard__provider_type
+msgid "Type of storage provider to restore from"
+msgstr "Geri yükleme yapılacak depolama sağlayıcısı türü"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Unexpected member in backup ZIP: %s"
+msgstr "Yedek ZIP dosyasında beklenmeyen öğe: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "Unsafe directory entry in backup ZIP: %s"
+msgstr "Yedek ZIP dosyasında güvenli olmayan dizin girdisi: %s"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__acl
+msgid "Upload ACL"
+msgstr "Yükleme ACL'si"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__use_custom_remote
+msgid "Use Pre-configured rclone Remote"
+msgstr "Önceden Tanımlı rclone Uzak Bağlantısını Kullan"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__use_custom_remote
+msgid ""
+"Use a remote already configured via ``rclone config`` on the server instead "
+"of the connection fields above. Enable this if you have a complex rclone "
+"setup."
+msgstr ""
+"Yukarıdaki bağlantı alanları yerine sunucuda ``rclone config`` ile zaten "
+"yapılandırılmış bir uzak bağlantı kullanın. Karmaşık bir rclone kurulumunuz "
+"varsa bunu etkinleştirin."
+
+#. module: backup_versatile
+#: model:res.groups,name:backup_versatile.group_backup_user
+msgid "User"
+msgstr "Kullanıcı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__username
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_sftp_search
+msgid "Username"
+msgstr "Kullanıcı Adı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__username
+msgid "Username for SFTP authentication"
+msgstr "SFTP kimlik doğrulaması için kullanıcı adı"
+
+#. module: backup_versatile
+#: model:res.groups,comment:backup_versatile.group_backup_user
+msgid ""
+"Users can view backup configurations and jobs, but cannot create or modify "
+"them."
+msgstr ""
+"Kullanıcılar yedekleme yapılandırmalarını ve işlerini görüntüleyebilir ancak"
+" oluşturamaz veya değiştiremez."
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "Verification"
+msgstr "Doğrulama"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__verification_details
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_form
+msgid "Verification Details"
+msgstr "Doğrulama Ayrıntıları"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__verification_status__failed
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Verification Failed"
+msgstr "Doğrulama Başarısız"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__verification_status
+msgid "Verification Status"
+msgstr "Doğrulama Durumu"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__verification_status__verified
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Verified"
+msgstr "Doğrulandı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__verify_backups
+msgid "Verify Backup Integrity"
+msgstr "Yedek Bütünlüğünü Doğrula"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__verify_host_key
+msgid "Verify Server Host Key"
+msgstr "Sunucu Anahtarını Doğrula"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__verify_backups
+msgid "Verify backup integrity after creation and upload"
+msgstr "Oluşturma ve yüklemeden sonra yedek bütünlüğünü doğrula"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__last_backup_status__warning
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__status__warning
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_job_search
+msgid "Warning"
+msgstr "Uyarı"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__webdav
+msgid "WebDAV (Nextcloud / ownCloud / Hetzner Box)"
+msgstr "WebDAV (Nextcloud / ownCloud / Hetzner Box)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__active
+msgid "Whether this backup configuration is active"
+msgstr "Bu yedekleme yapılandırmasının etkin olup olmadığı"
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_abstract__active
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_cloud__active
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_local__active
+#: model:ir.model.fields,help:backup_versatile.field_backup_provider_sftp__active
+msgid "Whether this provider is available for use"
+msgstr "Bu sağlayıcının kullanıma açık olup olmadığı"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__yyyy-mm-dd
+msgid "YYYY-MM-DD"
+msgstr "YYYY-MM-DD"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__yyyy/mm
+msgid "YYYY/MM"
+msgstr "YYYY/AA"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_local__directory_pattern__yyyy/mm/dd
+msgid "YYYY/MM/DD"
+msgstr "YYYY/AA/GG"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_job__backup_format__zip
+msgid "ZIP Archive"
+msgstr "ZIP Arşivi"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__backup_format__zip
+msgid "ZIP Archive (includes filestore)"
+msgstr "ZIP Arşivi (dosya deposu dahil)"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP backup missing %s file."
+msgstr "Yedek ZIP dosyasında %s dosyası eksik."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP manifest.json exceeds the size limit."
+msgstr "ZIP manifest.json dosyası boyut sınırını aşıyor."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP manifest.json is not valid JSON: %s"
+msgstr "ZIP manifest.json geçerli JSON değil: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP manifest.json must contain a JSON object."
+msgstr "ZIP manifest.json bir JSON nesnesi içermelidir."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP member %s exceeds the per-file size limit."
+msgstr "ZIP öğesi %s, dosya başına boyut sınırını aşıyor."
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
+msgid "ZIP member name is too long: %s"
+msgstr "ZIP öğe adı çok uzun: %s"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid "email1@example.com, email2@example.com"
+msgstr "eposta1@ornek.com, eposta2@ornek.com"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "https://s3.eu-central-1.amazonaws.com"
+msgstr "https://s3.eu-central-1.amazonaws.com"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__custom_remote_name
+msgid "rclone Remote Name"
+msgstr "rclone Uzak Bağlantı Adı"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
+msgid "rclone.org/install"
+msgstr "rclone.org/install"
