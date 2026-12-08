@@ -17,3 +17,4 @@ from . import test_backup_integrity
 from . import test_notifications
 from . import test_ui_configuration
 from . import test_key_management
+from . import test_i18n
