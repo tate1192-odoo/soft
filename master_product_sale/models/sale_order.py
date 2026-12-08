@@ -23,6 +23,7 @@ class SaleOrder(models.Model):
         default=_default_sale_bank_id,
     )
     master_order_delivery = fields.Char(string="Delivery Time")
+    master_payment_method = fields.Char(string='Payment Method')
     product_standard_features = fields.Html(
         string="Standard Features", translate=True, sanitize=True
     )
