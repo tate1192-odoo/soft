@@ -7,7 +7,6 @@
                 <div class="oe_structure"/>
                 <div class="d-flex flex-row" style="font-family:'Roboto'; font-size:16px;">
                     <div class="col-7">
-                        <!--                        <h6>MÜŞTERİ FİRMA BİLGİLERİ </h6>-->
                         <ul class="list-unstyled">
                             <li t-if="doc.partner_invoice_id.name">
                                 <span t-out="doc.partner_invoice_id.name"/>
@@ -55,37 +54,44 @@
                     <strong class=" " style="font-size: 30px;">Proforma Fatura:</strong>
                 </div>
                 <br/>
-
                 <div class="oe_structure"/>
-                <table class="o_has_total_table table o_main_table table-borderless">
-                    <thead style="display: table-row-group">
+                 <table class="o_has_total_table table o_main_table table-borderless mb-0" style="font-size: 14px !important;" name="invoice_line_table">
+                    <thead t-attf-style="#{has_long_desc and 'display: table-row-group;' or ''}" >
                         <tr>
-                            <th name="th_description" class="text-start">Ekipmanın Tanımı</th>
-                            <th name="th_quantity" class="text-center text-nowrap">Miktar</th>
-                            <th name="th_priceunit" class="text-end text-nowrap">Menşei</th>
-                            <th name="th_priceunit" class="text-end text-nowrap">GTIP No</th>
+                            <th name="th_description" class="text-start"><span>Ekipmanın Tanımı</span></th>
+                            <th name="th_quantity" class="text-center"><span>Miktar</span></th>
+                            <th name="th_taxes" class="text-center"><span>Birim Fiyat</span></th>
+                            <th name="th_taxes" class="text-center"><span>Menşei</span></th>
+                            <th name="th_taxes" class="text-center"><span>GTIP No</span></th>
                         </tr>
                     </thead>
-
-                    <tbody class="sale_tbody" style="font-size: 14px !important;">
+                    <tbody class="invoice_tbody" >
                         <tr>
                             <td class="text-start">
-                                <t t-if="doc.master_product_id">
+                                <t t-if="doc.master_product_id.proforma_name">
                                     <span t-out="doc.master_product_id.proforma_name"/>
+                                </t>
+                                <t t-else="">
+                                    <span t-out="doc.master_product_id.name"/>
                                 </t>
                             </td>
                             <td class="text-center">
-                                <t t-if="doc.order_line[:1]">
+                                <t t-if="doc.order_line[0].product_uom_qty">
                                     <span t-field="doc.order_line[0].product_uom_qty"/>
                                     <span t-field="doc.order_line[0].product_uom_id" groups="uom.group_uom"/>
                                 </t>
                             </td>
-                            <td class="text-end">
+                            <td class="text-center">
+                                <t t-if="doc.order_line[0].product_uom_qty">
+                                    <span t-field="doc.order_line[0].price_unit"/>
+                                </t>
+                            </td>
+                            <td class="text-center">
                                 <t t-if="doc.master_product_id">
                                     <span t-out="doc.master_product_id.origin_id.name"/>
                                 </t>
                             </td>
-                            <td class="text-end">
+                            <td class="text-center">
                                 <t t-if="doc.master_product_id">
                                     <span t-out="doc.master_product_id.gtip_code"/>
                                 </t>
