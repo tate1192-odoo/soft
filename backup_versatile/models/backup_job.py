@@ -378,7 +378,7 @@ class BackupJob(models.Model):
         if '\x00' in template:
             raise UserError('Backup name template must not contain NUL bytes.')
 
-        timestamp = datetime.datetime.now().strftime('%Y_%m_%d_%H_%M_%S_%f')
+        timestamp = datetime.datetime.now().strftime('%Y_%m_%d_%H_%M_%S')
         job_id = self.id if isinstance(self.id, int) and self.id > 0 else 'new'
         variables = {
             'database': self.database_name,
