@@ -55,61 +55,41 @@
                 </div>
                 <br/>
                 <div class="oe_structure"/>
-                 <table class="o_has_total_table table o_main_table table-borderless mb-0 w-100" style="font-size: 14px !important;" name="invoice_line_table">
+                 <table class="o_has_total_table table o_main_table table-borderless mb-0 w-100" style="font-size: 14px !important; width: 100%;" name="invoice_line_table">
                     <colgroup>
-                        <col style="width: 36%;"/>
+                        <col style="width: 46%;"/>
                         <col style="width: 10%;"/>
-                        <col style="width: 15%;"/>
-                        <col style="width: 15%;"/>
-                        <col style="width: 12%;"/>
-                        <col style="width: 12%;"/>
+                        <col style="width: 18%;"/>
+                        <col style="width: 13%;"/>
+                        <col style="width: 13%;"/>
                     </colgroup>
                     <thead style="display: table-row-group">
                         <tr>
-                            <th name="th_description" class="text-start"><span>Ekipmanın Tanımı</span></th>
-                            <th name="th_quantity" class="text-center"><span>Miktar</span></th>
-                            <th name="th_priceunit" class="text-center"><span>Birim Fiyat</span></th>
-                            <th name="th_subtotal" class="text-center"><span>Tutar</span></th>
-                            <th name="th_origin" class="text-center"><span>Menşei</span></th>
-                            <th name="th_gtip" class="text-center"><span>GTIP No</span></th>
+                            <th name="th_description" class="text-start" style="text-align:left;"><span>Ekipmanın Tanımı</span></th>
+                            <th name="th_quantity" class="text-center" style="text-align:center;"><span>Miktar</span></th>
+                            <th name="th_priceunit" class="text-end" style="text-align:right;"><span>Birim Fiyat</span></th>
+                            <th name="th_origin" class="text-center" style="text-align:center;"><span>Menşei</span></th>
+                            <th name="th_gtip" class="text-center" style="text-align:center;"><span>GTIP No</span></th>
                         </tr>
                     </thead>
                     <tbody class="invoice_tbody" >
-                        <t t-set="line" t-value="doc.order_line[:1]"/>
-                        <tr>
+                        <t t-set="report_lines" t-value="doc.order_line.filtered(lambda l: not l.display_type)"/>
+                        <tr t-foreach="report_lines" t-as="line">
                             <td class="text-start">
-                                <t t-if="doc.master_product_id.proforma_name">
-                                    <span t-out="doc.master_product_id.proforma_name"/>
-                                </t>
-                                <t t-else="">
-                                    <span t-out="doc.master_product_id.name"/>
-                                </t>
+                                <span t-out="line.product_id.product_tmpl_id.proforma_name or line.product_id.product_tmpl_id.name"/>
                             </td>
                             <td class="text-center">
-                                <t t-if="line">
-                                    <span t-field="line.product_uom_qty"/>
-                                    <span t-field="line.product_uom_id" groups="uom.group_uom"/>
-                                </t>
+                                <span t-field="line.product_uom_qty"/>
+                                <span t-field="line.product_uom_id" groups="uom.group_uom"/>
+                            </td>
+                            <td class="text-end">
+                                <span t-field="line.price_reduce_taxexcl" t-options='{"widget": "monetary"}'/>
                             </td>
                             <td class="text-center">
-                                <t t-if="line">
-                                    <span t-field="line.price_unit" t-options='{"widget": "monetary"}'/>
-                                </t>
+                                <span t-out="line.product_id.product_tmpl_id.origin_id.name"/>
                             </td>
                             <td class="text-center">
-                                <t t-if="line">
-                                    <span t-field="line.price_subtotal" t-options='{"widget": "monetary"}'/>
-                                </t>
-                            </td>
-                            <td class="text-center">
-                                <t t-if="doc.master_product_id">
-                                    <span t-out="doc.master_product_id.origin_id.name"/>
-                                </t>
-                            </td>
-                            <td class="text-center">
-                                <t t-if="doc.master_product_id">
-                                    <span t-out="doc.master_product_id.gtip_code"/>
-                                </t>
+                                <span t-out="line.product_id.product_tmpl_id.gtip_code"/>
                             </td>
                         </tr>
                     </tbody>
@@ -119,16 +99,8 @@
                     <t t-set="sellers" t-value="doc.master_product_id.seller_ids"/>
                     <ul class="list-unstyled">
                         <li>
-                            <strong>Toplam Ürün Bedeli:</strong>
+                            <strong>Toplam:</strong>
                             <span t-field="doc.amount_untaxed" t-options='{"widget": "monetary"}'/>
-                        </li>
-                        <li t-if="doc.amount_tax">
-                            <strong>KDV:</strong>
-                            <span t-field="doc.amount_tax" t-options='{"widget": "monetary"}'/>
-                        </li>
-                        <li>
-                            <strong>Genel Toplam:</strong>
-                            <span t-field="doc.amount_total" t-options='{"widget": "monetary"}'/>
                         </li>
                         <t t-foreach="sellers.filtered(lambda x: x.delay == 0)" t-as="s">
                             <li>
