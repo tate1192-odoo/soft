@@ -189,6 +189,7 @@ $ex1-ink: #1F2937;
     }
     .ex1-totals .o_total_table tr.o_total td:first-child { color: #FFFFFF; border-bottom-left-radius: 5px; }
     .ex1-totals .o_total_table tr.o_total td:last-child { border-bottom-right-radius: 5px; }
+    .ex1-totals .o_total_table tr.o_total strong { color: #FFFFFF; }
 
     // ── Terms / QR / signature ────────────────────────────────────────
     .ex1-terms-title {
