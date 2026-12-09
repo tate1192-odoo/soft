@@ -13,6 +13,10 @@
                  ════════════════════════════════════════════════════════ -->
             <div class="page">
                 <div class="oe_structure"/>
+                <div class="ex1-titleblock">
+                        <h1 t-if="doc.state in ('draft', 'sent')">Price Quotation</h1>
+                        <h1 t-else="">Order</h1>
+                    </div>
                 <div class="ex1-cover-top">
                     <div class="ex1-customer">
                         <div class="ex1-customer-name">
@@ -31,12 +35,7 @@
                             <div t-field="doc.sale_terms_up"/>
                         </div>
                     </div>
-                    <div class="ex1-titleblock">
-                        <div class="ex1-titleblock-kicker" t-out="doc.company_id.name"/>
-                        <h1 t-if="doc.state in ('draft', 'sent')">Price Quotation</h1>
-                        <h1 t-else="">Order</h1>
-                        <div class="ex1-titleblock-rule"/>
-                    </div>
+                   
                 </div>
 
                 <div class="ex1-infobar">

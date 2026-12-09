@@ -71,22 +71,14 @@ $ex1-ink: #1F2937;
         p { margin: 0 0 4px 0; }
     }
     .ex1-titleblock { text-align: right; }
-    .ex1-titleblock-kicker {
-        font-size: 7.5pt;
-        letter-spacing: 3px;
-        color: $ex1-gold;
-        font-weight: bold;
-        text-transform: uppercase;
-    }
-    .ex1-titleblock h1 { font-size: 25pt; font-weight: bold; color: $ex1-navy; margin: 3px 0 0 0; }
-    .ex1-titleblock-rule { width: 34mm; border-top: 1.6pt solid $ex1-gold; margin: 7px 0 0 auto; }
+    .ex1-titleblock h1 { font-size: 25pt; font-weight: bold; color: $ex1-navy; margin: 0; }
 
     .ex1-infobar {
         display: flex;
         background: $ex1-bg;
         border-radius: 5px;
         border-top: 2pt solid $ex1-gold;
-        margin-top: 16px;
+        margin-top: 10mm;
         padding: 9px 0;
         > div { width: 25%; padding: 0 14px; border-right: 0.6pt solid #D8DEE9; }
         > div:last-child { border-right: none; }
@@ -101,7 +93,7 @@ $ex1-ink: #1F2937;
         .v { font-size: 10.5pt; font-weight: bold; color: $ex1-navy; }
     }
 
-    .ex1-product-name { font-size: 14pt; font-weight: bold; color: $ex1-navy; margin: 18px 0 8px 0; }
+    .ex1-product-name { font-size: 14pt; font-weight: bold; color: $ex1-navy; margin: 10mm 0 8px 0; }
     .ex1-img-frame { border: 1pt solid $ex1-gold; padding: 6px; }
     .ex1-img-frame img { width: 100%; display: block; }
     .ex1-caption { font-size: 7.5pt; color: #9CA3AF; font-style: italic; margin-top: 5px; }
@@ -124,6 +116,7 @@ $ex1-ink: #1F2937;
 
     // ── Features ──────────────────────────────────────────────────────
     .ex1-sec-title {
+        display: inline-block;
         font-size: 12pt;
         font-weight: bold;
         color: $ex1-navy;
