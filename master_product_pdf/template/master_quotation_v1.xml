@@ -1,162 +1,125 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Master v1 "Executive" (PlutoPrint): navy #1A2B4A + gold #C9A227.
+         Cover: customer on the left, document title on the right, 4-column
+         info bar, then product name directly above the product image. -->
     <template id="master_v1_document">
         <t t-call="master_product_pdf.master_v1_ext">
-
             <t t-set="doc" t-value="doc.with_context(lang=doc.partner_id.lang)"/>
-            <t t-set="layout_document_title">
-                <span t-if="doc.state in ('draft', 'sent')" class="text-dark">Quotation #</span>
-                <span t-else="" class="text-dark">Order #</span>
-                <span class="pl-2"/>
-                <span t-field="doc.name" class="text-end"/>
-            </t>
+            <t t-set="forced_vat" t-value="doc.fiscal_position_id.foreign_vat"/>
 
+            <!-- ════════════════════════════════════════════════════════
+                 PAGE 1 — Cover
+                 ════════════════════════════════════════════════════════ -->
             <div class="page">
                 <div class="oe_structure"/>
-                <div class="row mb-4">
-                    <div class="col-7">
-                        <h5 class="mb-1" t-if="doc.partner_id.parent_id">
-                            <span t-out="doc.partner_id.parent_id.name"/>
-                        </h5>
-                        <h5 class="mb-1" t-else="doc.partner_id">
-                            <span t-out="doc.partner_id.name"/>
-                        </h5>
-                        <div class="text-muted">
-                            <span t-out="doc.partner_id.street"/>
-                            <br/>
-                            <t t-if="doc.partner_id.street2">
-                                <span t-out="doc.partner_id.street2"/>
-                                <br/>
+                <div class="ex1-cover-top">
+                    <div class="ex1-customer">
+                        <div class="ex1-customer-name">
+                            <strong>Dear</strong>
+                            <t t-if="doc.partner_id.parent_id">
+                                <span t-field="doc.partner_id.parent_id.name"/>
                             </t>
-                            <span t-out="doc.partner_id.city"/>
-                            <span class="mx-1">/</span>
-                            <span class="pl-1" t-out="doc.partner_id.state_id.name"/>
-                            <span class="mx-1">/</span>
-                            <span class="pl-1" t-out="doc.partner_id.country_id.name"/>
-                            <br/>
-                            <span t-out="doc.partner_id.phone"/>
-
-                            <span t-out="doc.partner_id.email"/>
+                            <t t-else="">
+                                <span t-field="doc.partner_id.name"/>
+                            </t>
+                        </div>
+                        <div class="ex1-customer-addr">
+                            <t t-if="doc.partner_id.street"><span t-field="doc.partner_id.street"/></t><t t-if="doc.partner_id.street2">, <span t-field="doc.partner_id.street2"/></t><t t-if="doc.partner_id.city">, <span t-field="doc.partner_id.city"/></t><t t-if="doc.partner_id.state_id"> / <span t-field="doc.partner_id.state_id.name"/></t><t t-if="doc.partner_id.country_id"> / <span t-field="doc.partner_id.country_id.name"/></t>
+                        </div>
+                        <div class="ex1-greet" t-if="doc.sale_terms_up and not is_html_empty(doc.sale_terms_up)">
+                            <div t-field="doc.sale_terms_up"/>
                         </div>
                     </div>
-                    <div class="col-5 ">
-                        <div t-if="doc.write_date">
-                            <span class="text-dark">Date:</span>
-                            <span class="pl-2"/>
-                            <span t-field="doc.write_date" t-options='{"format": "dd-MM-yyyy"}' class="text-end "/>
-                        </div>
-                        <div t-if="doc.validity_date">
-                            <span class="text-dark">Validity:</span>
-                            <span class="pl-1"/>
-                            <span t-field="doc.validity_date" class="text-end"/>
-                        </div>
-                        <div t-if="doc.user_id.name">
-                            <span class="text-dark">Your Representative:</span>
-                            <span class="pl-1"/>
-                            <span t-field="doc.user_id.name" class="text-end"/>
-                        </div>
-                        <div t-if="doc.user_id.phone">
-                            <span class="text-dark">Mobile:</span>
-                            <span class="pl-1"/>
-                            <span t-field="doc.user_id.phone" class="text-end"/>
-                        </div>
+                    <div class="ex1-titleblock">
+                        <div class="ex1-titleblock-kicker" t-out="doc.company_id.name"/>
+                        <h1 t-if="doc.state in ('draft', 'sent')">Price Quotation</h1>
+                        <h1 t-else="">Order</h1>
+                        <div class="ex1-titleblock-rule"/>
                     </div>
-
                 </div>
 
-                <div class="align-items-start">
-                    <span class="text-dark">
-                        <strong>Dear</strong>
-                        <t t-if="doc.partner_id.name">
-                            <strong t-field="doc.partner_id.name"/>
-                        </t>
-                        <t t-else="doc.partner_id.parent_id.name">
-                            <strong t-field="doc.partner_id.parent_id.name"/>
-                        </t>
-                    </span>
-                    <span class="text-dark">
-                        <t t-if="doc.sale_terms_up">
-                            <span t-out="doc.sale_terms_up"/>
-                        </t>
-                    </span>
-                </div>
-                <br/>
-                <div class="d-flex">
-                    <h2 class="text-warning" style="font-family: 'Helvetica-Bold', sans-serif;">Price Quotation</h2>
-                </div>
-                <br/>
-                <div class="d-flex text-muted">
-                    <t t-if="doc.master_product_id">
-                        <h5>
-                            <span t-out="doc.master_product_id.name"/>
-                        </h5>
-                    </t>
+                <div class="ex1-infobar">
+                    <div>
+                        <div class="k">Quotation No</div>
+                        <div class="v" t-field="doc.name"/>
+                    </div>
+                    <div>
+                        <div class="k">Date</div>
+                        <div class="v" t-if="doc.date_order" t-field="doc.date_order" t-options='{"format": "dd.MM.yyyy"}'/>
+                    </div>
+                    <div>
+                        <div class="k">Validity</div>
+                        <div class="v" t-if="doc.validity_date" t-field="doc.validity_date" t-options='{"format": "dd.MM.yyyy"}'/>
+                    </div>
+                    <div>
+                        <div class="k">Salesperson</div>
+                        <div class="v" t-if="doc.user_id" t-field="doc.user_id.name"/>
+                    </div>
                 </div>
 
-                <div class="align-items-start">
+                <t t-if="doc.master_product_id">
+                    <div class="ex1-product-name" t-field="doc.master_product_id.name"/>
                     <t t-if="doc.master_product_id.image_1920">
-                        <div class="product-image-container">
-                            <img t-att-src="image_data_uri(doc.master_product_id.image_1920)"
-                                 style="max-height: 450px; max-width: 100%; height: auto; display: block;
-											background-color: white !important; background: transparent;
-											padding: 10px;
-											border: 2px solid white;"
-                            />
+                        <div class="ex1-img-frame">
+                            <img t-att-src="image_data_uri(doc.master_product_id.image_1920)"/>
                         </div>
+                        <div class="ex1-caption">* Representative image. May differ from the product in the quotation.</div>
                     </t>
-                </div>
-                <div class="bank_info" t-if="doc.sale_bank_id">
-                    <span t-out="doc.sale_bank_id.bank"/>
-                </div>
-
-
-                <!-- ════════════════════════════════════════════════════════════
-                     PAGE 2 - STANDARD FEATURES
-                     ════════════════════════════════════════════════════════════ -->
-                <t t-if="doc.product_standard_features">
-                    <div class="page-break"/>
-                    <div class="page">
-                        <h5>STANDARD FEATURES</h5>
-                        <span t-out="doc.product_standard_features"/>
-                    </div>
                 </t>
 
-                <!-- ════════════════════════════════════════════════════════════
-                     PAGE 3 - TECHNICAL FEATURES (only if exists)
-                     ════════════════════════════════════════════════════════════ -->
-                <t t-if="doc.product_capacity_information">
-                    <div class="page-break"/>
-                    <div class="page">
-                        <h5>TECHNICAL FEATURES</h5>
-                        <span t-out="doc.product_capacity_information"/>
-                    </div>
-                </t>
+                <div class="ex1-bank" t-if="doc.sale_bank_id">
+                    <div class="ex1-bank-k">Bank Details</div>
+                    <div t-field="doc.sale_bank_id.bank"/>
+                </div>
+            </div>
 
-
+            <!-- ════════════════════════════════════════════════════════
+                 PAGE 2 — Standard features
+                 ════════════════════════════════════════════════════════ -->
+            <t t-if="doc.product_standard_features">
                 <div class="page-break"/>
+                <div class="page">
+                    <div class="ex1-block">
+                        <h2 class="ex1-sec-title">STANDARD FEATURES</h2>
+                        <div class="ex1-features" t-field="doc.product_standard_features"/>
+                    </div>
+                </div>
+            </t>
 
+            <!-- ════════════════════════════════════════════════════════
+                 PAGE 3 — Technical features
+                 ════════════════════════════════════════════════════════ -->
+            <t t-if="doc.product_capacity_information">
+                <div class="page-break"/>
+                <div class="page">
+                    <div class="ex1-block">
+                        <h2 class="ex1-sec-title">TECHNICAL FEATURES</h2>
+                        <div class="ex1-features" t-field="doc.product_capacity_information"/>
+                    </div>
+                </div>
+            </t>
+
+            <!-- ════════════════════════════════════════════════════════
+                 PAGE 4 — Order lines + totals + terms + QR/sign
+                 ════════════════════════════════════════════════════════ -->
+            <div class="page-break"/>
+            <div class="page">
                 <t t-set="lines_to_report" t-value="doc._get_order_lines_to_report()"/>
-                <t t-set="display_discount" t-value="any(l.discount > 0 for l in lines_to_report)"/>
+                <t t-set="display_discount" t-value="any(l.discount &gt; 0 for l in lines_to_report)"/>
                 <t t-set="hide_taxes_details" t-value="False"/>
                 <t t-set="display_taxes"
-                   t-value="not hide_taxes_details and any(l._has_taxes() for l in lines_to_report)"/>
+                     t-value="not hide_taxes_details and any(l._has_taxes() for l in lines_to_report)"/>
 
-                <div class="oe_structure"/>
-                <table class="master-v2-table table o_main_table table-borderless">
+                <table class="ex1-table table o_main_table table-borderless">
                     <thead style="display: table-row-group">
                         <tr>
                             <th name="th_description" class="text-start">Description</th>
                             <th name="th_quantity" class="text-end text-nowrap">Quantity</th>
                             <th name="th_priceunit" class="text-end text-nowrap">Unit Price</th>
-                            <th name="th_discount" t-if="display_discount" class="text-end">
-                                <span>Disc.%</span>
-                            </th>
-                            <th name="th_taxes" t-if="display_taxes" class="text-end">
-                                <span>Taxes</span>
-                            </th>
-                            <th name="th_subtotal" class="text-end">
-                                <span>Amount</span>
-                            </th>
+                            <th name="th_discount" t-if="display_discount" class="text-end"><span>Disc.%</span></th>
+                            <th name="th_taxes" t-if="display_taxes" class="text-end"><span>Taxes</span></th>
+                            <th name="th_subtotal" class="text-end"><span>Amount</span></th>
                         </tr>
                     </thead>
                     <tbody class="sale_tbody">
@@ -183,7 +146,7 @@
                             </t>
                             <t t-else="">
                                 <t t-set="line_padding"
-                                   t-value="3 if current_subsection else (2 if current_section else 0)"/>
+                                     t-value="3 if current_subsection else (2 if current_section else 0)"/>
                             </t>
 
                             <t t-if="line.combo_item_id">
@@ -192,16 +155,16 @@
 
                             <t t-set="padding_class" t-value="line_padding and ('px-' + str(line_padding)) or ''"/>
                             <t t-set="show_section_total"
-                               t-value="is_section or not line.parent_id.collapse_prices"/>
+                                   t-value="is_section or not line.parent_id.collapse_prices"/>
 
                             <t t-if="not line.collapse_composition">
                                 <tr t-if="is_section or is_subsection"
                                     name="tr_section"
-                                    t-att-class="'fw-bolder o_line_section' if is_section else 'fw-bold o_line_subsection'">
+                                    t-att-class="'sec fw-bolder o_line_section' if is_section else 'subsec fw-bold o_line_subsection'">
                                     <t t-set="show_section_total"
-                                       t-value="(is_section or not line.parent_id.collapse_prices) and not line.is_downpayment"/>
+                                           t-value="(is_section or not line.parent_id.collapse_prices) and not line.is_downpayment"/>
                                     <t t-set="section_name_colspan"
-                                       t-value="3 + (1 if display_discount else 0) + (1 if display_taxes else 0)"/>
+                                           t-value="3 + (1 if display_discount else 0) + (1 if display_taxes else 0)"/>
                                     <t t-if="not show_section_total">
                                         <t t-set="section_name_colspan" t-value="99"/>
                                     </t>
@@ -218,18 +181,16 @@
                                               t-options="{'widget': 'monetary', 'display_currency': doc.currency_id}"/>
                                     </td>
                                 </tr>
-                                <tr t-elif="is_note" name="tr_note" class="fst-italic o_line_note">
+                                <tr t-elif="is_note" name="tr_note" class="note fst-italic o_line_note">
                                     <td name="td_note_name" colspan="99" t-att-class="padding_class">
                                         <span t-field="line.name"/>
                                     </td>
                                 </tr>
-                                <tr t-elif="is_combo" name="tr_combo" class="fw-bold o_line_subsection">
+                                <tr t-elif="is_combo" name="tr_combo" class="subsec fw-bold o_line_subsection">
                                     <td name="td_combo_name"
                                         t-att-colspan="3 + (1 if display_discount else 0) + (1 if display_taxes else 0)"
                                         t-att-class="padding_class">
-                                        <span t-field="line.name"/>
-                                        x
-                                        <span t-field="line.product_uom_qty" t-options="{'widget': 'integer'}"/>
+                                        <span t-field="line.name"/> x <span t-field="line.product_uom_qty" t-options="{'widget': 'integer'}"/>
                                     </td>
                                     <td name="td_combo_price" class="text-end o_price_total">
                                         <span t-if="not collapse_prices"
@@ -264,11 +225,11 @@
                                     </td>
                                     <td t-if="display_discount" name="td_product_discount" class="text-end">
                                         <t t-if="not collapse_prices">
-                                            <span t-if="line.discount > 0" t-field="line.discount"/>
+                                            <span t-if="line.discount &gt; 0" t-field="line.discount"/>
                                         </t>
                                     </td>
                                     <t t-set="taxes"
-                                       t-value="', '.join(tax.tax_label for tax in line.tax_ids if tax.tax_label)"/>
+                                           t-value="', '.join(tax.tax_label for tax in line.tax_ids if tax.tax_label)"/>
                                     <td t-if="display_taxes" name="td_product_taxes"
                                         t-attf-class="text-end {{ 'text-nowrap' if len(taxes) &lt; 10 else '' }}">
                                         <span t-out="taxes"/>
@@ -283,9 +244,7 @@
                             </t>
                             <t t-else="">
                                 <tr t-foreach="line._get_grouped_section_summary(display_taxes)"
-                                    t-as="section_line"
-                                    name="tr_section_group"
-                                    class="o_line_section">
+                                    t-as="section_line" name="tr_section_group" class="sec o_line_section">
                                     <td name="td_section_group_name" t-att-class="padding_class">
                                         <span t-field="line.name"/>
                                     </td>
@@ -317,33 +276,42 @@
                     </tbody>
                 </table>
 
-                <div class="clearfix" name="so_total_summary">
-                    <div id="total" class="row mt-n3" name="total">
-                        <div t-attf-class="#{'col-5' if report_type != 'html' else 'col-sm-6 col-md-5'} ms-auto">
-                            <table class="o_total_table table table-borderless">
-                                <t t-call="sale.document_tax_totals">
-                                    <t t-set="tax_totals" t-value="doc.tax_totals"/>
-                                    <t t-set="currency" t-value="doc.currency_id"/>
-                                </t>
-                            </table>
-                        </div>
+                <!-- Totals -->
+                <div class="ex1-totals-wrap" name="so_total_summary">
+                    <div class="ex1-totals">
+                        <table class="o_total_table table table-borderless">
+                            <t t-call="sale.document_tax_totals">
+                                <t t-set="tax_totals" t-value="doc.tax_totals"/>
+                                <t t-set="currency" t-value="doc.currency_id"/>
+                            </t>
+                        </table>
                     </div>
                 </div>
 
-                <!-- depends sale_terms -->
-                <div class="align-items-start" style=" ">
-                    <t t-if="doc.sale_terms_down">
-                        <ul class="list-unstyled">
-                            <li>
-                                <strong>Terms and Conditions</strong>
-                            </li>
-                            <li>
-                                <span t-out="doc.sale_terms_down"/>
-                            </li>
-                        </ul>
-                    </t>
+                <!-- Terms -->
+                <t t-if="doc.sale_terms_down and not is_html_empty(doc.sale_terms_down)">
+                    <div class="ex1-terms-title">Terms and Conditions</div>
+                    <div class="ex1-terms" t-field="doc.sale_terms_down"/>
+                </t>
+
+                <!-- Portal QR + seller signature -->
+                <div class="ex1-bottom">
+                    <div class="ex1-qr-card" t-if="doc.state in ('draft', 'sent')">
+                        <img t-att-src="'/master_product_pdf/qr?value=%s&amp;size=128' % quote_plus(doc.get_portal_url())" alt="QR"/>
+                        <div>
+                            <div class="ex1-qr-title">Online Approval</div>
+                            <div class="ex1-qr-desc">Scan the QR code to open this quotation on your phone; you can view it and give pre-approval at any time.</div>
+                        </div>
+                    </div>
+                    <div class="ex1-sign">
+                        <div class="ex1-sign-role">Seller Company</div>
+                        <t t-if="doc.company_id.pdf_signature">
+                            <img class="ex1-sign-img" t-att-src="image_data_uri(doc.company_id.pdf_signature)"/>
+                        </t>
+                        <div t-else="" class="ex1-sign-line"/>
+                        <div class="ex1-sign-who" t-field="doc.company_id.name"/>
+                    </div>
                 </div>
-                <div class="oe_structure"/>
             </div>
         </t>
     </template>
