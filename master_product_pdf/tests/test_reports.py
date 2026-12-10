@@ -47,12 +47,13 @@ class TestMasterProductPdfReports(TransactionCase):
             self.assertIn(self.order.name, html.decode())
 
     def test_02_title_follows_order_state(self):
-        # v1 (Executive) and v3 (Editorial) share the cover language: the big
-        # right-side title says "Price Quotation" / "Order" and the number
-        # lives in the info bar instead of the title.
+        # v1 (Executive), v2 (Minimal) and v3 (Editorial) share the cover
+        # language: the big right-side title says "Price Quotation" / "Order"
+        # and the number lives in the info bar instead of the title.
         report_v1 = self.env.ref("master_product_pdf.master_v1_menu")
+        report_v2 = self.env.ref("master_product_pdf.master_v2_menu")
         report_v3 = self.env.ref("master_product_pdf.master_v3_menu")
-        for report in (report_v1, report_v3):
+        for report in (report_v1, report_v2, report_v3):
             html, _ = report._render_qweb_html(report.report_name, self.order.ids)
             html = html.decode()
             self.assertIn("Price Quotation", html)
@@ -60,7 +61,7 @@ class TestMasterProductPdfReports(TransactionCase):
             self.assertIn("Validity", html)
             self.assertNotIn("Order</h1>", html)
         self.order.action_confirm()
-        for report in (report_v1, report_v3):
+        for report in (report_v1, report_v2, report_v3):
             html, _ = report._render_qweb_html(report.report_name, self.order.ids)
             html = html.decode()
             self.assertIn("Order</h1>", html)
@@ -69,11 +70,15 @@ class TestMasterProductPdfReports(TransactionCase):
             self.assertNotIn("Quotation No", html)
             self.assertNotIn("Validity", html)
 
-    def test_03_v1_and_v3_use_plutoprint_engine(self):
+    def test_03_v1_v2_and_v3_use_plutoprint_engine(self):
         for xmlid, paperformat_xmlid in (
             (
                 "master_product_pdf.master_v1_menu",
                 "master_product_pdf.a4_paper_pluto_v1",
+            ),
+            (
+                "master_product_pdf.master_v2_menu",
+                "master_product_pdf.a4_paper_pluto_v2",
             ),
             (
                 "master_product_pdf.master_v3_menu",
@@ -86,16 +91,14 @@ class TestMasterProductPdfReports(TransactionCase):
                 report.paperformat_id, self.env.ref(paperformat_xmlid)
             )
         # The agreement and proforma reports keep the standard wkhtmltopdf
-        # pipeline for now. (master_v2_menu is left out on purpose: its engine
-        # lives in the DB and older databases may still carry a stale value
-        # from when it was switched by hand.)
+        # pipeline for now.
         for xmlid in (
             "master_product_pdf.sale_agreement_menu",
             "master_product_pdf.sale_proforma_menu",
         ):
             self.assertEqual(self.env.ref(xmlid).pluto_pdf_engine, "wkhtmltopdf")
 
-    def test_04_v1_and_v3_render_pdf_via_plutoprint(self):
+    def test_04_v1_v2_and_v3_render_pdf_via_plutoprint(self):
         import io
         from contextlib import nullcontext
         from unittest.mock import patch
@@ -112,6 +115,7 @@ class TestMasterProductPdfReports(TransactionCase):
         with fetch_patch, cookie_patch:
             for xmlid in (
                 "master_product_pdf.master_v1_menu",
+                "master_product_pdf.master_v2_menu",
                 "master_product_pdf.master_v3_menu",
             ):
                 report = self.env.ref(xmlid)
@@ -140,4 +144,18 @@ class TestMasterProductPdfReports(TransactionCase):
         self.assertIn("ed3-table", html)
         self.assertIn("<colgroup>", html)
         self.assertIn("ed3-totals", html)
+        self.assertIn("master_product_pdf/qr", html)
+
+    def test_06_v2_minimal_layout(self):
+        report = self.env.ref("master_product_pdf.master_v2_menu")
+        html, _ = report._render_qweb_html(report.report_name, self.order.ids)
+        html = html.decode()
+        # Cover blocks and the four-column info bar.
+        self.assertIn("master-v2-minimal", html)
+        self.assertIn("ms-cover-top", html)
+        self.assertIn("ms-meta", html)
+        # Order lines (column widths on <col>) and the totals block.
+        self.assertIn("ms-table", html)
+        self.assertIn("<colgroup>", html)
+        self.assertIn("ms-totals", html)
         self.assertIn("master_product_pdf/qr", html)

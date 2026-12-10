@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
+    <!-- Master v2 "Minimal" layout — PlutoPrint paged-media friendly.
+         Emerald #0F766E on white; thin hairlines instead of boxes.
+         The header/footer are plain blocks; pluto_pdf_engine re-injects them as
+         running elements on every page. No absolute positioning, no SVG shapes. -->
     <template id="master_v2_ext">
         <t t-if="not o" t-set="o" t-value="doc"/>
         <t t-if="not company">
@@ -9,57 +13,42 @@
             <t t-elif="o and 'company_id' in o and o.company_id.sudo()">
                 <t t-set="company" t-value="o.company_id.sudo()"/>
             </t>
-            <t t-else="else">
+            <t t-else="">
                 <t t-set="company" t-value="res_company"/>
             </t>
         </t>
 
-        <!-- HEADER -->
-        <div t-attf-class="header o_company_#{company.id}_layout {{report_type == 'pdf' and 'pt-4'}}">
-            <table class="table table-borderless o_ignore_layout_styling master-v2-header-table" style="width:100%; margin-bottom:0;">
-                <tr>
-                    <td class="master-v2-header-logo">
-                        <img t-if="company.logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
-                    </td>
-                    <td class="master-v2-header-info">
-                        <div class="master-v2-company-name" t-out="company.name"/>
-                        <ul class="master-v2-contact-list">
-                            <li t-if="company.street"><span t-field="company.street"/></li>
-                            <li t-if="company.street2"><span t-field="company.street2"/></li>
-                            <li t-if="company.city">
-                                <span t-out="company.city"/> / <span t-out="company.state_id.name"/> / <span t-out="company.country_id.name"/>
-                            </li>
-                            <li t-if="forced_vat">
-                                <t t-out="company.country_id.vat_label or 'Tax ID'"/>:
-                                <span t-out="forced_vat"/>
-                            </li>
-                        </ul>
-                    </td>
-                </tr>
-            </table>
+        <div class="header master-v2-header">
+            <div class="ms-hdr">
+                <img t-if="company.logo" class="ms-logo" t-att-src="image_data_uri(company.logo)" alt="Logo"/>
+                <div class="ms-co">
+                    <div class="ms-co-name" t-out="company.name"/>
+                    <div class="ms-co-line" t-if="company.phone or company.email or company.website">
+                        <t t-if="company.phone"><span t-field="company.phone"/></t><t t-if="company.phone and (company.email or company.website)"> · </t><t t-if="company.email"><span t-field="company.email"/></t><t t-if="company.website and (company.phone or company.email)"> · </t><t t-if="company.website"><t t-out="company.website"/></t>
+                    </div>
+                </div>
+            </div>
+            <div class="ms-accent"/>
         </div>
 
-        <!-- BODY -->
-        <div t-attf-class="article master-v2-body o_company_#{company.id}_layout"
+        <div t-attf-class="article master-v2-minimal o_company_#{company.id}_layout"
              t-att-data-oe-model="o and o._name"
              t-att-data-oe-id="o and o.id"
              t-att-data-oe-lang="o and o.env.context.get('lang')">
+            <div class="oe_structure"/>
             <t t-out="0"/>
         </div>
 
-        <!-- FOOTER -->
-        <div class="clearfix"/>
-        <div t-attf-class="footer master-v2-footer o_company_#{company.id}_layout">
-            <table class="table table-borderless o_ignore_layout_styling master-v2-footer-table" style="width:100%;">
-                <tr>
-                    <td class="master-v2-footer-left">
-                        <span t-field="company.website"/>
-                    </td>
-                    <td t-if="report_type == 'pdf'" class="master-v2-footer-right">
-                        Page: <span class="page"/> / <span class="topage"/>
-                    </td>
-                </tr>
-            </table>
+        <div class="footer master-v2-footer">
+            <div class="ms-ftr">
+                <div class="ms-ftr-co">
+                    <b><t t-out="company.name"/></b>
+                    <t t-if="forced_vat or company.vat">
+                        · <t t-out="company.country_id.vat_label or 'Tax ID'"/>: <t t-out="forced_vat or company.vat"/>
+                    </t>
+                </div>
+                <div t-if="report_type == 'pdf'" class="ms-page"><span class="page"/> / <span class="topage"/></div>
+            </div>
         </div>
     </template>
 </odoo>
