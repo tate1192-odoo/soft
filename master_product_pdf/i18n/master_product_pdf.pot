@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 19.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-09 10:55+0000\n"
-"PO-Revision-Date: 2026-12-09 10:55+0000\n"
+"POT-Creation-Date: 2026-12-09 13:17+0000\n"
+"PO-Revision-Date: 2026-12-09 13:17+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -23,11 +23,6 @@ msgstr ""
 #. module: master_product_pdf
 #: model:ir.actions.report,print_report_name:master_product_pdf.sale_proforma_menu
 msgid "'Pro Forma - %s' % (object.name)"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_ext
-msgid "(document name)"
 msgstr ""
 
 #. module: master_product_pdf
@@ -58,41 +53,9 @@ msgid ""
 msgstr ""
 
 #. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "* Representative image. May differ from the product in the quotation."
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
-msgid "<span class=\"mx-1\">/</span>"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
-msgid ""
-"<span class=\"text-dark\">Date:</span>\n"
-"                            <span class=\"pl-2\"/>"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
-msgid ""
-"<span class=\"text-dark\">Mobile:</span>\n"
-"                            <span class=\"pl-1\"/>"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
-msgid ""
-"<span class=\"text-dark\">Validity:</span>\n"
-"                            <span class=\"pl-1\"/>"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
-msgid ""
-"<span class=\"text-dark\">Your Representative:</span>\n"
-"                            <span class=\"pl-1\"/>"
 msgstr ""
 
 #. module: master_product_pdf
@@ -171,16 +134,6 @@ msgstr ""
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.sale_agreement_layout_document
 msgid "<strong>Buyer Company Stamp and Signature</strong>"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_ext
-msgid "<strong>Company address block</strong>"
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_ext
-msgid "<strong>Company details block</strong>"
 msgstr ""
 
 #. module: master_product_pdf
@@ -272,7 +225,6 @@ msgid "<strong>Signature</strong>"
 msgstr ""
 
 #. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v2_document
 msgid "<strong>Terms and Conditions</strong>"
 msgstr ""
@@ -293,13 +245,13 @@ msgid "<strong>Your Reference</strong>"
 msgstr ""
 
 #. module: master_product_pdf
-#: model:ir.model,name:master_product_pdf.model_res_company
-msgid "Companies"
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Bank Details"
 msgstr ""
 
 #. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_ext
-msgid "Company tagline"
+#: model:ir.model,name:master_product_pdf.model_res_company
+msgid "Companies"
 msgstr ""
 
 #. module: master_product_pdf
@@ -308,16 +260,7 @@ msgid "Connect your software"
 msgstr ""
 
 #. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_ext
-msgid "Contains the company address."
-msgstr ""
-
-#. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_ext
-msgid "Contains the company details."
-msgstr ""
-
-#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
 msgid "Date"
 msgstr ""
@@ -373,9 +316,23 @@ msgstr ""
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Online Approval"
+msgstr ""
+
+#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Order"
+msgstr ""
+
+#. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v2_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Order #"
+msgstr ""
+
+#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Order No"
 msgstr ""
 
 #. module: master_product_pdf
@@ -426,6 +383,7 @@ msgid "Products and Services"
 msgstr ""
 
 #. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "QR"
 msgstr ""
@@ -439,7 +397,6 @@ msgid "Quantity"
 msgstr ""
 
 #. module: master_product_pdf
-#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v2_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Quotation #"
@@ -451,6 +408,7 @@ msgid "Quotation Date"
 msgstr ""
 
 #. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
 msgid "Quotation No"
 msgstr ""
@@ -469,6 +427,23 @@ msgstr ""
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.sale_agreement_layout_document
 msgid "Sales Agreement /"
+msgstr ""
+
+#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Salesperson"
+msgstr ""
+
+#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid ""
+"Scan the QR code to open this quotation on your phone; you can view it and "
+"give pre-approval at any time."
+msgstr ""
+
+#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Seller Company"
 msgstr ""
 
 #. module: master_product_pdf
@@ -498,6 +473,7 @@ msgid "Technical Features"
 msgstr ""
 
 #. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Terms and Conditions"
 msgstr ""
@@ -520,6 +496,7 @@ msgid "Unit Price"
 msgstr ""
 
 #. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
 msgid "Validity"
 msgstr ""
