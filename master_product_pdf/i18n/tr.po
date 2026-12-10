@@ -253,6 +253,7 @@ msgstr "<strong>Referansınız</strong>"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Bank Details"
 msgstr "Banka Bilgileri"
 
@@ -269,6 +270,7 @@ msgstr "Yazılıminiza bağlayın"
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Date"
 msgstr "Tarih"
 
@@ -323,11 +325,13 @@ msgstr "Master v3 - Modern Teklif"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Online Approval"
 msgstr "Online Onay"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Order"
 msgstr "Sipariş"
 
@@ -339,6 +343,7 @@ msgstr "Sipariş #"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Order No"
 msgstr "Sipariş No"
 
@@ -371,6 +376,7 @@ msgstr "Sayfa: <span class=\"page\"/> / <span class=\"topage\"/>"
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v2_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Price Quotation"
 msgstr "Fiyat Teklifi"
 
@@ -417,6 +423,7 @@ msgstr "Teklif Tarihi"
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Quotation No"
 msgstr "Teklif No"
 
@@ -438,11 +445,13 @@ msgstr "Satış Sözleşmesi /"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Salesperson"
 msgstr "Satış Temsilcisi"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid ""
 "Scan the QR code to open this quotation on your phone; you can view it and "
 "give pre-approval at any time."
@@ -452,6 +461,7 @@ msgstr ""
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Seller Company"
 msgstr "Satıcı Firma"
 
@@ -507,6 +517,7 @@ msgstr "Birim Fiyat"
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Validity"
 msgstr "Geçerlilik"
 
