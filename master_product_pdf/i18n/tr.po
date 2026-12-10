@@ -270,7 +270,7 @@ msgstr "Yazılıminiza bağlayın"
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_ext
 msgid "Date"
-msgstr "Düzenleme"
+msgstr "Tarih"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
@@ -336,6 +336,11 @@ msgstr "Sipariş"
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v3_document
 msgid "Order #"
 msgstr "Sipariş #"
+
+#. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Order No"
+msgstr "Sipariş No"
 
 #. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v2_document

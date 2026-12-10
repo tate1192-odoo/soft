@@ -40,16 +40,16 @@
 
                 <div class="ex1-infobar">
                     <div>
-                        <div class="k">Quotation No</div>
+                        <div class="k"><t t-if="doc.state in ('draft', 'sent')">Quotation No</t><t t-else="">Order No</t></div>
                         <div class="v" t-field="doc.name"/>
                     </div>
                     <div>
                         <div class="k">Date</div>
                         <div class="v" t-if="doc.date_order" t-field="doc.date_order" t-options='{"format": "dd.MM.yyyy"}'/>
                     </div>
-                    <div>
+                    <div t-if="doc.validity_date and doc.state in ('draft', 'sent')">
                         <div class="k">Validity</div>
-                        <div class="v" t-if="doc.validity_date" t-field="doc.validity_date" t-options='{"format": "dd.MM.yyyy"}'/>
+                        <div class="v" t-field="doc.validity_date" t-options='{"format": "dd.MM.yyyy"}'/>
                     </div>
                     <div>
                         <div class="k">Salesperson</div>

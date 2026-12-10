@@ -10,7 +10,9 @@ class TestMasterProductPdfReports(TransactionCase):
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
-        cls.partner = cls.env["res.partner"].create({"name": "PDF Test Customer"})
+        cls.partner = cls.env["res.partner"].create(
+            {"name": "PDF Test Customer", "lang": "en_US"}
+        )
         cls.product = cls.env["product.product"].create({"name": "PDF Test Product"})
         cls.order = cls.env["sale.order"].create(
             {
@@ -57,6 +59,7 @@ class TestMasterProductPdfReports(TransactionCase):
         html = html.decode()
         self.assertIn("Price Quotation", html)
         self.assertIn("Quotation No", html)
+        self.assertIn("Validity", html)
         self.order.action_confirm()
         html, _ = report_v3._render_qweb_html(report_v3.report_name, self.order.ids)
         html = html.decode()
@@ -65,7 +68,10 @@ class TestMasterProductPdfReports(TransactionCase):
         html, _ = report_v1._render_qweb_html(report_v1.report_name, self.order.ids)
         html = html.decode()
         self.assertIn("Order</h1>", html)
+        self.assertIn("Order No", html)
         self.assertNotIn("Price Quotation", html)
+        self.assertNotIn("Quotation No", html)
+        self.assertNotIn("Validity", html)
 
     def test_03_v1_uses_plutoprint_engine(self):
         report_v1 = self.env.ref("master_product_pdf.master_v1_menu")

@@ -331,6 +331,11 @@ msgid "Order #"
 msgstr ""
 
 #. module: master_product_pdf
+#: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v1_document
+msgid "Order No"
+msgstr ""
+
+#. module: master_product_pdf
 #: model_terms:ir.ui.view,arch_db:master_product_pdf.master_v2_document
 msgid "Order Date"
 msgstr ""
