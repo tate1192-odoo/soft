@@ -1,258 +1,334 @@
-// Master v2 - Corporate PDF Report Styles
-// S00077.pdf referans alınarak sadeleştirilmiştir
+// ── Master v2 "Minimal" — PlutoPrint-optimized ────────────────────────────
+// Emerald #0F766E on white: hairline rules, uppercase micro-labels and a lot
+// of white space. All rules are scoped under .master-v2-header /
+// .master-v2-footer / .master-v2-minimal (article) so nothing leaks into the
+// other reports sharing report_assets_common. Flexbox and border-radius are
+// used freely: the PlutoPrint engine supports them.
 
-// ── Variables ──────────────────────────────────────────────
-$mv2-dark: $o-gray-900;
-$mv2-muted: $o-gray-600;
-$mv2-light-bg: $gray-100;
-$mv2-border: $gray-300;
+$ms-emerald: #0F766E;
+$ms-ink: #111827;
+$ms-gray-dark: #374151;
+$ms-gray: #6B7280;
+$ms-line: #E5E7EB;
+$ms-stripe: #F3F4F6;
+$ms-zebra: #F7F8FA;
 
-// ── Header ─────────────────────────────────────────────────
+// ── Header ────────────────────────────────────────────────────────────────
 .master-v2-header {
-    border-bottom: 1px solid $mv2-dark;
-}
-
-.master-v2-header-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    td, th {
-        border: none;
-        padding: 0;
+    .ms-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 8px;
+        border-bottom: 0.6pt solid $ms-line;
     }
-}
-
-.master-v2-header-logo {
-    width: 22%;
-    vertical-align: middle;
-    padding: 6px 12px;
-
-    img {
-        max-height: 5rem;
-        max-width: 10rem;
+    .ms-logo { height: 9mm; }
+    .ms-co { text-align: right; }
+    .ms-co-name {
+        font-size: 9pt;
+        font-weight: bold;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: $ms-ink;
     }
+    .ms-co-line { font-size: 7pt; color: $ms-gray; letter-spacing: 1px; margin-top: 2px; }
+    .ms-accent { width: 32mm; border-top: 2pt solid $ms-emerald; margin-top: -1.3pt; }
 }
 
-.master-v2-header-info {
-    width: 78%;
-    vertical-align: middle;
-    text-align: right;
-    padding: 6px 12px;
-}
-
-.master-v2-contact-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    color: $mv2-dark;
-    font-size: 9px;
-    line-height: 1.5;
-}
-
-.master-v2-company-name {
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 1px;
-}
-
-.master-v2-vat-row {
-    font-size: 8px;
-    color: $mv2-muted;
-}
-
-// ── Body ────────────────────────────────────────────────────
-.master-v2-body {
-    padding: 15px 0;
-}
-
-// ── Footer ─────────────────────────────────────────────────
+// ── Footer ────────────────────────────────────────────────────────────────
 .master-v2-footer {
-    border-top: 1px solid $mv2-border;
-}
-
-.master-v2-footer-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    td, th {
-        border: none;
+    .ms-ftr {
+        display: flex;
+        justify-content: space-between;
+        border-top: 0.6pt solid $ms-line;
+        padding-top: 6px;
+        font-size: 7pt;
+        color: $ms-gray;
+        letter-spacing: 1px;
+        b { color: $ms-ink; }
     }
 }
 
-.master-v2-footer-left {
-    width: 50%;
-    text-align: left;
-    color: $mv2-dark;
-    font-size: 9px;
-    font-weight: 600;
-    padding-top: 4px;
-}
+// ── Article ───────────────────────────────────────────────────────────────
+.master-v2-minimal {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 10pt;
+    color: $ms-ink;
 
-.master-v2-footer-right {
-    width: 50%;
-    text-align: right;
-    color: $mv2-muted;
-    font-size: 9px;
-    padding-top: 4px;
-}
+    .page-break { page-break-before: always; }
 
-// ── Partner Block ───────────────────────────────────────────
-.master-v2-partner-block {
-    border-left: 3px solid $mv2-dark;
-    padding-left: 12px;
-}
-
-.master-v2-partner-vat {
-    font-size: 11px;
-    color: $mv2-muted;
-}
-
-// ── Order Badge ─────────────────────────────────────────────
-.master-v2-order-badge {
-    background-color: $mv2-dark;
-    color: $o-white;
-    padding: 10px 16px;
-    display: inline-block;
-    text-align: center;
-}
-
-.master-v2-order-badge-label {
-    font-size: 10px;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    color: $gray-400;
-}
-
-.master-v2-order-badge-number {
-    font-size: 20px;
-    font-weight: 700;
-    margin-top: 2px;
-}
-
-// ── Greeting ────────────────────────────────────────────────
-.master-v2-greeting {
-    font-size: 13px;
-    color: $mv2-dark;
-}
-
-// ── Info Bar ────────────────────────────────────────────────
-.master-v2-info-bar {
-    background-color: $mv2-light-bg;
-    border: 1px solid $mv2-border;
-    padding: 10px 15px;
-    display: block;
-    width: 100%;
-
-    & > .col {
-        float: left;
+    // Cover: customer left, title right
+    .ms-cover-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-top: 10mm;
     }
-}
-
-.master-v2-info-label {
-    color: $mv2-muted;
-    text-transform: uppercase;
-    font-size: 9px;
-    letter-spacing: 0.5px;
-}
-
-.master-v2-info-value {
-    font-weight: 600;
-    color: $mv2-dark;
-    font-size: 12px;
-}
-
-// ── Terms ───────────────────────────────────────────────────
-.master-v2-terms {
-    padding-top: 12px;
-    border-top: 1px solid $mv2-border;
-}
-
-.master-v2-terms-title {
-    font-size: 11px;
-    color: $mv2-dark;
-    font-weight: 700;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-}
-
-.master-v2-terms-body {
-    font-size: 10px;
-    color: $mv2-muted;
-    line-height: 1.5;
-}
-
-// ── Page Break ───────────────────────────────────────────────
-.page-break {
-    page-break-before: always;
-}
-
-.page-break-after {
-    page-break-after: always;
-}
-
-// ── Main Table ───────────────────────────────────────────────
-.master-v2-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    thead tr {
-        background-color: $gray-200;
-        border-bottom: 2px solid $mv2-dark;
+    .ms-customer { width: 60%; }
+    .ms-customer-name { font-size: 11.5pt; font-weight: bold; color: $ms-ink; }
+    .ms-customer-addr {
+        font-size: 8pt;
+        color: $ms-gray;
+        margin-top: 3px;
+        letter-spacing: 0.3px;
+    }
+    .ms-customer-vat {
+        font-size: 8pt;
+        color: $ms-gray;
+        margin-top: 2px;
+        letter-spacing: 0.3px;
+    }
+    .ms-greet {
+        margin-top: 12px;
+        border-left: 2pt solid $ms-emerald;
+        padding-left: 12px;
+        font-size: 9pt;
+        line-height: 1.65;
+        color: $ms-gray-dark;
+        p { margin: 0 0 4px 0; }
+    }
+    .ms-titleblock { text-align: right; }
+    .ms-titleblock h1 {
+        font-size: 16pt;
+        font-weight: normal;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 0;
+        color: $ms-ink;
     }
 
-    thead th {
-        font-size: 14px;
-        font-weight: 700;
-        color: $mv2-dark;
-        padding: 8px 6px;
-        vertical-align: middle;
+    // 4-column info bar
+    .ms-meta {
+        display: flex;
+        margin-top: 10mm;
+        border-top: 0.6pt solid $ms-line;
+        border-bottom: 0.6pt solid $ms-line;
+        padding: 10px 0;
+        page-break-inside: avoid;
+        > div { flex: 1; width: 25%; }
+        .k {
+            font-size: 6.5pt;
+            letter-spacing: 2px;
+            color: $ms-gray;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .v { font-size: 10.5pt; color: $ms-ink; }
+        > div:first-child .v { color: $ms-emerald; font-weight: bold; }
     }
 
-    tbody tr {
-        border-bottom: 1px solid $mv2-border;
-        &:last-child { border-bottom: none; }
+    // Optional second info row: customer reference and delivery date.
+    .ms-meta-secondary {
+        margin-top: 0;
+        border-top: 0;
+        border-bottom: 0;
+        padding-top: 6px;
+        padding-bottom: 0;
+        > div {
+            flex: 0 0 auto;
+            width: auto;
+            margin-right: 14mm;
+        }
+        .v { font-size: 9pt; }
     }
 
-    tbody td {
-        padding: 6px;
-        font-size: 12px;
-        vertical-align: middle;
+    // Product
+    .ms-product-name { font-size: 13pt; font-weight: normal; margin: 10mm 0 8px 0; }
+    .ms-img { text-align: center; }
+    .ms-img img { max-width: 100%; max-height: 105mm; display: inline-block; }
+    .ms-caption {
+        font-size: 7pt;
+        color: $ms-gray;
+        margin-top: 5px;
+        letter-spacing: 0.5px;
+    }
+    .ms-bank {
+        margin-top: 16px;
+        border-top: 0.6pt solid $ms-line;
+        padding-top: 8px;
+        font-size: 8.5pt;
+        color: $ms-gray-dark;
+        page-break-inside: avoid;
+        p { margin: 0; }
+    }
+    .ms-bank-k {
+        font-size: 6.5pt;
+        letter-spacing: 2px;
+        color: $ms-emerald;
+        text-transform: uppercase;
+        font-weight: bold;
+        margin-bottom: 3px;
     }
 
-    tbody tr.o_line_section {
-        border-top: 1px solid $mv2-dark;
+    // Features
+    .ms-sec {
+        display: flex;
+        align-items: center;
+        margin: 0 0 10px 0;
+        .sq { width: 7px; height: 7px; background-color: $ms-emerald; margin-right: 9px; }
+        h2 {
+            font-size: 10pt;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin: 0;
+            color: $ms-ink;
+        }
+    }
+    .ms-features {
+        line-height: 1.8;
+        font-size: 9pt;
+        color: $ms-gray-dark;
+        margin: 0 0 24px 0;
+        padding-left: 16px;
+        ul, ol { margin: 0; padding-left: 16px; }
+        li { margin-bottom: 3px; }
+        p { margin: 0 0 4px 0; }
+    }
+
+    // Order lines
+    .ms-table {
+        // Fixed layout is required: with auto layout PlutoPrint ignores the
+        // <col> widths and squashes the description column.
+        table-layout: fixed;
+        width: auto;
+        border-collapse: separate;
+        border-spacing: 0;
+        font-size: 8.5pt;
+        thead th {
+            font-size: 6.5pt;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: $ms-gray;
+            font-weight: bold;
+            text-align: right;
+            padding: 0 6px 6px 6px;
+            border-bottom: 1pt solid $ms-ink;
+        }
+        thead th:first-child { text-align: left; padding-left: 0; }
+        thead th:last-child { padding-right: 0; }
         td {
-            background-color: $gray-200;
-            font-weight: 700;
+            padding: 7px 6px;
+            border-bottom: 0.5pt solid $ms-stripe;
+            text-align: right;
+            vertical-align: top;
+        }
+        td:nth-child(2) { white-space: nowrap; }
+        td:first-child { text-align: left; padding-left: 0; }
+        td:last-child { padding-right: 0; }
+        tbody tr:nth-child(even) td { background-color: $ms-zebra; }
+        tr.sec td {
+            background-color: #FFFFFF;
+            color: $ms-emerald;
+            font-weight: bold;
+            font-size: 7.5pt;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            border-bottom: 0.5pt solid $ms-line;
+            padding-top: 12px;
+        }
+        tr.subsec td {
+            background-color: #FFFFFF;
+            font-weight: bold;
+            font-size: 8pt;
+            color: $ms-ink;
+        }
+        tr.note td {
+            background-color: #FFFFFF;
+            font-style: italic;
+            color: $ms-gray;
+            font-size: 7.5pt;
         }
     }
 
-    tbody tr.o_line_subsection {
-        td {
-            background-color: $gray-100;
-            font-weight: 600;
+    // Totals (sale.document_tax_totals output)
+    .ms-totals-wrap { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .ms-totals { width: 72mm; }
+    .ms-totals .o_total_table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5pt;
+        margin: 0;
+    }
+    .ms-totals .o_total_table td {
+        padding: 3px 0;
+        text-align: right;
+        color: $ms-gray-dark;
+    }
+    .ms-totals .o_total_table td:first-child {
+        text-align: left;
+        color: $ms-gray;
+        font-size: 7.5pt;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+    .ms-totals .o_total_table tr.o_total td {
+        border-top: 1pt solid $ms-ink;
+        padding-top: 8px;
+    }
+    .ms-totals .o_total_table tr.o_total td:first-child {
+        color: $ms-ink;
+        font-weight: bold;
+    }
+    .ms-totals .o_total_table tr.o_total td:last-child {
+        color: $ms-emerald;
+        font-weight: bold;
+        font-size: 15pt;
+    }
+    .ms-totals .o_total_table tr.o_total strong { color: $ms-emerald; }
+
+    // Terms
+    .ms-terms-title {
+        font-size: 7.5pt;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: $ms-ink;
+        margin: 22px 0 6px 0;
+    }
+    .ms-terms {
+        font-size: 8pt;
+        color: $ms-gray;
+        line-height: 1.7;
+        ul, ol { margin: 0; padding-left: 14px; }
+        p { margin: 0 0 4px 0; }
+    }
+
+    // QR + signature
+    .ms-bottom { display: flex; margin-top: 22px; page-break-inside: avoid; }
+    .ms-qr {
+        border: 0.6pt solid $ms-line;
+        border-radius: 6px;
+        padding: 12px 14px;
+        width: 92mm;
+        display: flex;
+        page-break-inside: avoid;
+        img { width: 19mm; height: 19mm; margin-right: 12px; }
+        .t {
+            font-size: 8pt;
+            font-weight: bold;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            color: $ms-emerald;
+            margin-bottom: 4px;
         }
+        .d { font-size: 7.5pt; color: $ms-gray; line-height: 1.5; }
     }
-}
-
-// ── Zebra rows (visual only — sections keep their own bg) ──────
-.master-v2-table tbody tr:nth-child(even):not(.o_line_section):not(.o_line_subsection) td {
-    background-color: $gray-100;
-}
-
-// ── Totals emphasis ──────────────────────────────────────────
-.master-v2-body .o_total_table {
-    width: 45%;
-    margin-left: auto;
-
-    td {
-        font-size: 12px;
+    .ms-sign {
+        width: 66mm;
+        text-align: center;
+        margin-left: auto;
+        page-break-inside: avoid;
+        .role {
+            font-size: 6.5pt;
+            letter-spacing: 2px;
+            color: $ms-gray;
+            text-transform: uppercase;
+        }
+        .line { border-top: 0.6pt solid $ms-ink; margin: 32px 8px 6px 8px; }
+        .who { font-size: 7.5pt; color: $ms-gray; }
     }
+    .ms-sign-img { max-height: 110px; margin-top: 6px; }
 
-    tr.o_total td {
-        font-weight: 700;
-        font-size: 14px;
-        border-top: 2px solid $mv2-dark;
-    }
+    .ms-note { margin-top: 14px; font-size: 8pt; color: $ms-gray; }
 }
