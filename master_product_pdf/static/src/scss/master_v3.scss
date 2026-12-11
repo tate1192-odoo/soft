@@ -1,422 +1,323 @@
-// ── Master v3 — Modern Elegant Invoice Template ────────────────
-// Inspired by Invoma invoice design — clean header with
-// transparent logo left + accent-shaped company info right.
-//
-// wkhtmltopdf-compatible: no CSS custom properties.
+// ── Master v3 "Editorial" — PlutoPrint-optimized ──────────────────────────
+// Red #D62828 + gunmetal #6E7B8B on a light grey page (#EAECEF, painted by the
+// template so it never leaks into the reports sharing report_assets_common).
+// All rules are scoped under .master-v3-header / .master-v3-footer /
+// .master-v3-editorial (article). Flexbox, border-radius and skewX transforms
+// are used freely: the PlutoPrint engine supports them.
 
-// ── Variables ──────────────────────────────────────────────────
-$mv3-primary: #2c3e50;      // Dark blue-gray (headings, total)
-$mv3-accent: #007aff;        // Bright blue (top bar, shape bg, borders)
-$mv3-accent-bg: rgba(0, 122, 255, 0.08);  // Light blue bg (info panel)
-$mv3-light-bg: #f8f9fa;    // Light gray (table header)
-$mv3-text: #2c3e50;         // Body text
-$mv3-muted: #7f8c8d;       // Secondary text
-$mv3-border: #e5e9f0;      // Subtle borders
+$ed3-red: #D62828;
+$ed3-red-ink: #C11B1B;
+$ed3-red-light: #FF6B4A;
+$ed3-black: #14161A;
+$ed3-gunmetal: #6E7B8B;
+$ed3-silver: #C9CED5;
+$ed3-gray-light: #D8DEE5;
+$ed3-paper: #EAECEF;
+$ed3-stripe: #DCE0E6;
+$ed3-line: #E3E7EB;
+$ed3-ink: #23282F;
 
-// ── Base Font ──────────────────────────────────────────────────
-.mv3-body,
-.mv3-header,
-.mv3-footer {
-    font-family: 'Helvetica', 'Inter', 'Lato', sans-serif;
-}
+// The report bundle paints the body white; the grey page comes from the
+// template's @page rule, so the body has to stay transparent.
+body.o_body_pdf, body.o_body_html { background-color: transparent; }
 
-.mv3-company-name,
-.mv3-title,
-.mv3-badge-number,
-strong, b, .fw-bold {
-    font-family: 'Helvetica', 'Inter', 'Lato', sans-serif;
-    font-weight: 700;
-}
-
-// ── HEADER ──────────────────────────────────────────────────────
-.mv3-header {
-    border-top: 4px solid $mv3-accent;
-    padding-top: 18px;
-    margin-bottom: 15px;
-}
-
-.mv3-header-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    td, th { border: none; padding: 0; }
-}
-
-// Logo — sol taraf, şeffaf
-.mv3-header-logo {
-    width: 25%;
-    vertical-align: middle;
-
-    img {
-        max-height: 5rem;
-        max-width: 12rem;
-        background: transparent !important;
+// ── Header ────────────────────────────────────────────────────────────────
+.master-v3-header {
+    .ed3-hdr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background-color: #F5F7FA;
+        border-radius: 6px;
+        border-bottom: 3pt solid $ed3-red;
+        padding: 9px 14px;
     }
-}
-
-// Firma bilgileri — sağ taraf, açık renk zeminli
-.mv3-header-info {
-    width: 75%;
-    vertical-align: middle;
-    padding-left: 20px;
-}
-
-.mv3-header-shape {
-    display: inline-block;
-    background-color: $mv3-accent-bg;
-    border: 1px solid rgba($mv3-accent, 0.15);
-    border-radius: 8px;
-    padding: 12px 20px;
-    width: 100%;
-}
-
-.mv3-header-shape-inner {
-    width: 100%;
-}
-
-.mv3-company-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: $mv3-primary;
-    margin-bottom: 4px;
-}
-
-// Contact info grid (table-based for wkhtmltopdf)
-.mv3-contact-grid {
-    width: 100%;
-    border-collapse: collapse;
-
-    td, th { border: none; padding: 0; }
-}
-
-.mv3-contact-icon {
-    width: 20px;
-    vertical-align: middle;
-    color: $mv3-accent;
-
-    svg {
-        display: block;
-        width: 14px;
-        height: 14px;
-    }
-}
-
-.mv3-contact-value {
-    font-size: 12px;
-    color: $mv3-muted;
-    vertical-align: middle;
-    padding-right: 15px;
-    line-height: 1.6;
-}
-
-// ── ADDRESS BLOCK ──────────────────────────────────────────────
-.mv3-address-block {
-    border-left: 3px solid $mv3-accent;
-    padding-left: 12px;
-    margin-bottom: 15px;
-
-    address p { margin-bottom: 0; }
-}
-
-// ── INFO BAR (Invoice #, Date, Due Date) ──────────────────────
-.mv3-info-bar {
-    width: 100%;
-    border-collapse: collapse;
-    background-color: $mv3-light-bg;
-    border: 1px solid $mv3-border;
-    border-radius: 6px;
-    margin-bottom: 15px;
-
-    td { padding: 0; }
-}
-
-.mv3-info-item {
-    padding: 10px 15px !important;
-    border: none;
-    width: 33.33%;
-}
-
-.mv3-info-label {
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    color: $mv3-muted;
-    display: block;
-    margin-bottom: 1px;
-}
-
-.mv3-info-value {
-    font-size: 16px;
-    color: $mv3-primary;
-    font-weight: 600;
-}
-
-// ── MAIN TABLE ─────────────────────────────────────────────────
-.mv3-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-bottom: 15px;
-
-    thead tr {
-        background-color: $mv3-accent-bg;
-    }
-
-    thead th {
-        font-size: 12px;
-        text-transform: uppercase;
+    .ed3-logo { height: 10mm; }
+    .ed3-co { text-align: right; }
+    .ed3-co-name {
+        color: $ed3-black;
+        font-weight: bold;
+        font-size: 11pt;
         letter-spacing: 0.5px;
-        color: $mv3-primary;
-        padding: 8px 6px;
-        font-weight: 700;
-        border-bottom: 2px solid $mv3-accent;
     }
+    .ed3-co-line { color: #4A515A; font-size: 7pt; margin-top: 2px; }
+}
 
-    tbody td {
-        padding: 6px;
-        font-size: 13px;
-        color: $mv3-text;
-        border-bottom: 1px solid $mv3-border;
-        vertical-align: middle;
+// ── Footer ────────────────────────────────────────────────────────────────
+.master-v3-footer {
+    .ed3-ftr {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-size: 7.5pt;
+        color: $ed3-gunmetal;
+        b { color: $ed3-black; }
     }
-
-    tbody tr:last-child td {
-        border-bottom: none;
-    }
-
-    tbody tr.o_line_section td {
-        background-color: $mv3-light-bg;
-        font-weight: 700;
-        border-top: 2px solid $mv3-accent;
-        border-bottom: 2px solid $mv3-accent;
-    }
-
-    tbody tr.o_line_subsection td {
-        background-color: #f4f5f7;
-        font-weight: 600;
-    }
-
-    tbody tr.o_line_note td {
-        font-style: italic;
+    .ed3-page {
+        background-color: $ed3-red;
+        color: #FFFFFF;
+        font-weight: bold;
+        border-radius: 4px;
+        padding: 3px 9px;
+        font-size: 8pt;
     }
 }
 
-// ── TOTALS ──────────────────────────────────────────────────────
-.mv3-totals-wrapper {
-    display: flex;
-    -webkit-box-pack: end;
-    justify-content: flex-end;
-    margin-bottom: 20px;
-}
+// ── Article ───────────────────────────────────────────────────────────────
+.master-v3-editorial {
+    font-family: 'Helvetica', sans-serif;
+    font-size: 10pt;
+    color: $ed3-black;
 
-.mv3-totals {
-    width: 45%;
-    border-collapse: collapse;
+    .page-break { page-break-before: always; }
 
-    td {
-        border: none;
-        padding: 4px 6px;
-        font-size: 12px;
-        color: $mv3-muted;
+    // Cover: customer left, title right under the greeting
+    .ed3-cover-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-top: 7mm;
+    }
+    .ed3-customer { width: 60%; }
+    .ed3-customer-name { font-size: 12pt; font-weight: bold; color: $ed3-black; }
+    .ed3-customer-addr { font-size: 8.5pt; color: $ed3-gunmetal; margin-top: 3px; }
+    .ed3-greet {
+        margin-top: 11px;
+        font-size: 9pt;
+        line-height: 1.6;
+        color: #3D4450;
+        border-left: 3pt solid $ed3-red;
+        padding-left: 11px;
+        p { margin: 0 0 4px 0; }
+    }
+    .ed3-titleblock { text-align: right; }
+    .ed3-titleblock h1 {
+        font-size: 24pt;
+        font-weight: bold;
+        margin: 0;
+        letter-spacing: -0.3px;
+        color: $ed3-red;
     }
 
-    td:first-child {
-        text-align: left;
+    // 4-column metallic info bar
+    .ed3-infobar {
+        display: flex;
+        background-color: $ed3-silver;
+        border-top: 1pt solid #EDEFF2;
+        border-bottom: 1pt solid #A3AAB3;
+        border-radius: 6px;
+        margin-top: 10mm;
+        padding: 10px 0;
+        page-break-inside: avoid;
+        > div { flex: 1; width: 25%; padding: 0 12px; border-right: 0.6pt solid #99A1AB; }
+        > div:last-child { border-right: none; }
+        .k {
+            font-size: 6.5pt;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: $ed3-ink;
+            margin-bottom: 3px;
+        }
+        .v { color: $ed3-red-ink; font-weight: bold; font-size: 10.5pt; }
     }
 
-    td:last-child {
-        text-align: right;
-        width: 40%;
+    // Product
+    .ed3-product-name { font-size: 14pt; font-weight: bold; color: $ed3-black; margin: 10mm 0 8px 0; }
+    .ed3-img { border-radius: 6px; overflow: hidden; font-size: 0; line-height: 0; }
+    .ed3-img img { width: 100%; display: block; }
+    .ed3-imgcap {
+        background-color: $ed3-black;
+        color: $ed3-gray-light;
+        font-size: 7pt;
+        line-height: normal;
+        padding: 5px 12px;
+        border-bottom-left-radius: 6px;
+        border-bottom-right-radius: 6px;
+        margin-top: 0;
+    }
+    .ed3-bank {
+        background-color: $ed3-paper;
+        border-left: 3pt solid $ed3-red;
+        border-radius: 4px;
+        padding: 9px 13px;
+        margin-top: 9mm;
+        font-size: 8.5pt;
+        page-break-inside: avoid;
+        p { margin: 0; }
+    }
+    .ed3-bank-k {
+        font-size: 6.5pt;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: $ed3-red;
+        margin-bottom: 3px;
     }
 
-    .mv3-totals-grand {
-        td {
-            border-top: 2px solid $mv3-accent;
-            font-weight: 700;
-            font-size: 14px;
-            color: $mv3-primary;
-            padding-top: 6px;
+    // Features: editorial numbering
+    .ed3-sec {
+        display: flex;
+        align-items: baseline;
+        margin: 0 0 10px 0;
+        .num { font-size: 17pt; font-weight: bold; color: $ed3-red; margin-right: 10px; }
+        h2 {
+            font-size: 12pt;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin: 0;
+            color: $ed3-black;
         }
     }
-}
-
-// ── TERMS ──────────────────────────────────────────────────────
-.mv3-terms {
-    border-top: 1px solid $mv3-border;
-    padding-top: 10px;
-    margin-bottom: 15px;
-
-    .mv3-terms-title {
-        font-size: 12px;
-        font-weight: 700;
-        color: $mv3-primary;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-bottom: 4px;
+    .ed3-features {
+        line-height: 1.75;
+        font-size: 10pt;
+        color: #3D4450;
+        margin: 0 0 24px 0;
+        ul, ol { margin: 0; padding-left: 16px; }
+        li { margin-bottom: 3px; }
+        p { margin: 0 0 4px 0; }
     }
 
-    .mv3-terms-body {
-        font-size: 12px;
-        color: $mv3-text;
-        line-height: 1.6;
+    // Order lines
+    .ed3-table {
+        // Fixed layout is required: with auto layout PlutoPrint ignores the
+        // <col> widths and squashes the description column.
+        table-layout: fixed;
+        width: auto;
+        border-collapse: separate;
+        border-spacing: 1.2mm 0;
+        font-size: 8.5pt;
+        thead tr { background-color: $ed3-red; }
+        thead th {
+            background-color: $ed3-silver;
+            color: $ed3-red-ink;
+            font-size: 7pt;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            padding: 8px 12px;
+            text-align: right;
+            transform: skewX(-14deg);
+        }
+        thead th span { display: block; transform: skewX(14deg); }
+        thead th:first-child { background-color: $ed3-red; color: $ed3-gray-light; text-align: left; }
+        td {
+            padding: 6px 8px;
+            text-align: right;
+            vertical-align: top;
+            background-color: $ed3-paper;
+            border-bottom: 0.5pt solid $ed3-line;
+        }
+        td:nth-child(2) { white-space: nowrap; }
+        td:first-child { text-align: left; }
+        tbody tr:nth-child(even) td { background-color: $ed3-stripe; }
+        tr.sec td {
+            background-color: $ed3-paper;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 8pt;
+            border-bottom: 1pt solid $ed3-black;
+        }
+        tr.subsec td {
+            background-color: $ed3-paper;
+            font-weight: bold;
+            font-size: 8pt;
+        }
+        tr.note td {
+            background-color: $ed3-paper;
+            font-style: italic;
+            color: $ed3-gunmetal;
+            font-size: 7.5pt;
+        }
     }
-}
 
-// ── BADGE ───────────────────────────────────────────────────────
-.mv3-badge {
-    text-align: right;
-
-    .mv3-badge-label {
-        font-size: 12px;
-        text-transform: uppercase;
+    // Totals (sale.document_tax_totals output) — light panel
+    .ed3-totals-wrap { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .ed3-totals { width: 80mm; }
+    .ed3-totals .o_total_table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 8.5pt;
+        background-color: $ed3-paper;
+        margin: 0;
+    }
+    .ed3-totals .o_total_table td { padding: 5px 14px; text-align: right; color: $ed3-ink; }
+    .ed3-totals .o_total_table td:first-child {
+        text-align: left;
+        color: #4A515A;
+        font-size: 7.5pt;
         letter-spacing: 1px;
-        color: $mv3-muted;
-        display: block;
-    }
-
-    .mv3-badge-number {
-        font-size: 18px;
-        font-weight: 700;
-        color: $mv3-primary;
-    }
-}
-
-// ── FOOTER ─────────────────────────────────────────────────────
-.mv3-footer {
-    border-top: 1px solid $mv3-border;
-    padding-top: 6px;
-}
-
-.mv3-footer-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    td, th { border: none; }
-}
-
-.mv3-footer-left {
-    width: 60%;
-    text-align: left;
-    font-size: 12px;
-    color: $mv3-muted;
-}
-
-.mv3-footer-right {
-    width: 40%;
-    text-align: right;
-    font-size: 12px;
-    color: $mv3-muted;
-}
-
-// ── UTILITIES ──────────────────────────────────────────────────
-.page-break {
-    page-break-before: always;
-}
-
-.mv3-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: $mv3-primary;
-    margin-bottom: 15px;
-}
-
-.mv3-greeting {
-    font-size: 12px;
-    color: $mv3-text;
-    margin-bottom: 10px;
-}
-
-// ── COVER ──────────────────────────────────────────────────────
-.mv3-cover-product-name {
-    font-size: 15px;
-    font-weight: 700;
-    color: $mv3-primary;
-    margin-bottom: 10px;
-}
-
-.mv3-cover-image {
-    display: inline-block;
-    padding: 12px;
-    border: 1px solid $mv3-border;
-    border-radius: 8px;
-    background-color: #fff;
-
-    img {
-        max-height: 330px;
-        max-width: 100%;
-        display: block;
-        background-color: transparent !important;
-    }
-}
-
-.mv3-cover-image-caption {
-    font-size: 10px;
-    color: $mv3-muted;
-    font-style: italic;
-    margin-top: 6px;
-}
-
-// ── FEATURES PANEL (standard / technical pages) ────────────────
-.mv3-features {
-    border: 1px solid $mv3-border;
-    border-left: 4px solid $mv3-accent;
-    border-radius: 6px;
-
-    .mv3-features-title {
-        background-color: $mv3-light-bg;
-        border-bottom: 1px solid $mv3-border;
-        padding: 8px 14px;
-        font-size: 12px;
-        font-weight: 700;
         text-transform: uppercase;
-        letter-spacing: 0.5px;
-        color: $mv3-primary;
+    }
+    .ed3-totals .o_total_table tr.o_total td {
+        border-top: 1.6pt solid $ed3-red;
+        padding: 9px 14px;
+        color: $ed3-red;
+        font-weight: bold;
+    }
+    .ed3-totals .o_total_table tr.o_total td:first-child {
+        color: $ed3-black;
+        font-size: 8.5pt;
+        font-weight: bold;
+    }
+    .ed3-totals .o_total_table tr.o_total td:last-child { font-size: 14pt; }
+    .ed3-totals .o_total_table tr.o_total strong { color: $ed3-red; }
+
+    // Terms
+    .ed3-terms-title {
+        font-size: 8.5pt;
+        font-weight: bold;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        margin: 20px 0 6px 0;
+        color: $ed3-black;
+    }
+    .ed3-terms {
+        font-size: 8pt;
+        color: #3D4450;
+        line-height: 1.65;
+        ul, ol { margin: 0; padding-left: 14px; }
+        p { margin: 0 0 4px 0; }
     }
 
-    .mv3-features-body {
+    // QR + signature
+    .ed3-bottom { display: flex; margin-top: 18px; page-break-inside: avoid; }
+    .ed3-qr {
+        background-color: $ed3-black;
+        border-radius: 6px;
         padding: 12px 14px;
-        font-size: 12px;
-        color: $mv3-text;
-        line-height: 1.6;
+        width: 94mm;
+        display: flex;
+        page-break-inside: avoid;
+        img { width: 19mm; height: 19mm; margin-right: 12px; border-radius: 3px; }
+        .t {
+            color: $ed3-red-light;
+            font-weight: bold;
+            font-size: 8.5pt;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+        .d { color: $ed3-gray-light; font-size: 7.5pt; line-height: 1.5; }
     }
-}
-
-// ── Zebra rows (visual only — sections keep their own bg) ──────
-.mv3-table tbody tr:nth-child(even):not(.o_line_section):not(.o_line_subsection) td {
-    background-color: #fafbfc;
-}
-
-// ── PORTAL QR ──────────────────────────────────────────────────
-.mv3-portal {
-    border: 1px solid $mv3-border;
-    border-left: 4px solid $mv3-accent;
-    border-radius: 6px;
-    background-color: $mv3-accent-bg;
-    padding: 8px 12px;
-    margin-top: 4px;
-}
-
-.mv3-portal-table {
-    width: 100%;
-    border-collapse: collapse;
-
-    td, th { border: none; }
-}
-
-.mv3-portal-qr img {
-    width: 64px;
-    height: 64px;
-}
-
-.mv3-portal-text {
-    font-size: 11px;
-    color: $mv3-text;
-    padding-left: 12px;
-    line-height: 1.5;
-
-    strong {
-        font-size: 12px;
-        color: $mv3-primary;
-        display: block;
-        margin-bottom: 2px;
+    .ed3-sign {
+        width: 66mm;
+        text-align: center;
+        margin-left: auto;
+        page-break-inside: avoid;
+        .role {
+            font-size: 7pt;
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: $ed3-black;
+        }
+        .line { border-top: 1pt solid $ed3-black; margin: 32px 8px 6px 8px; }
+        .who { font-size: 7.5pt; color: $ed3-gunmetal; }
     }
+    .ed3-sign-img { max-height: 110px; margin-top: 6px; }
+
+    .ed3-note { margin-top: 14px; font-size: 8pt; color: $ed3-gunmetal; }
 }

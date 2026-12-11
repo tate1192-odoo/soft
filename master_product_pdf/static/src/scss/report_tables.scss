@@ -1,6 +1,14 @@
  //   odoo/addons/web/static/src/webclient/actions/reports/
 // This file regroups the fixes and styling related to table inside reports
 
+// Forced page break shared by every layout: templates separate their sections
+// with <div class="page-break"/>. The rule lives here, outside the layout
+// partials, so that porting a layout to another engine (plutoprint) cannot drop
+// the break for the layouts that keep using it.
+.page-break {
+    page-break-before: always;
+}
+
 table.table {
     // Fix alignment in PDF (default bs inheritance doesn't seem to apply)
     td {

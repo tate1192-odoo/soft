@@ -32,7 +32,8 @@
         <field name="report_type">qweb-pdf</field>
         <field name="report_name">master_product_pdf.master_v3_quotation</field>
         <field name="report_file">master_product_pdf.master_v3_quotation</field>
-        <field name="paperformat_id" ref="master_product_pdf.a4_paper_pdf"/>
+        <field name="paperformat_id" ref="master_product_pdf.a4_paper_pluto_v3"/>
+        <field name="pluto_pdf_engine">pluto</field>
         <field name="print_report_name">(object.state in ('draft', 'sent') and 'Quotation_v3 - %s' % (object.name)) or 'Order_v3 - %s' % (object.name)</field>
         <field name="binding_model_id" ref="sale.model_sale_order"/>
         <field name="binding_type">report</field>
