@@ -6,7 +6,7 @@
     'author': 'Softteknik Bilişim',
     'website': 'https://softteknik.com',
     'license': 'AGPL-3',
-    'version': '19.0.1.5.0',
+    'version': '19.0.1.6.0',
     'depends': [
         'sale',
         'master_product',

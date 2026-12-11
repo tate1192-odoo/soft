@@ -146,6 +146,50 @@ class TestMasterProductPdfReports(TransactionCase):
         self.assertIn("ed3-totals", html)
         self.assertIn("master_product_pdf/qr", html)
 
+    def test_07_v2_keeps_commercial_fields(self):
+        """The v2 layout must keep printing the fields the 19.0 template printed."""
+        from odoo import fields
+
+        self.partner.write(
+            {"vat": "1234567890", "street": "Test Street 1", "city": "Istanbul"}
+        )
+        self.env.company.write({"street": "Company Street 9", "city": "Ankara"})
+        payment_term = self.env["account.payment.term"].create(
+            {"name": "Probe Payment Term", "note": "Pay within 10 days."}
+        )
+        fiscal_position = self.env["account.fiscal.position"].create(
+            {"name": "Probe Fiscal Position", "note": "Fiscal note text."}
+        )
+        self.order.write(
+            {
+                "client_order_ref": "REF-42",
+                "commitment_date": fields.Datetime.now(),
+                "payment_term_id": payment_term.id,
+                "fiscal_position_id": fiscal_position.id,
+                # 1x1 transparent PNG, base64 encoded: Image validates the payload.
+                "signature": (
+                    "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4"
+                    "2mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+                ),
+                "signed_by": "Signed Customer",
+            }
+        )
+        report = self.env.ref("master_product_pdf.master_v2_menu")
+        html, _ = report._render_qweb_html(report.report_name, self.order.ids)
+        html = html.decode()
+        for needle in (
+            "REF-42",  # client_order_ref
+            "Test Street 1",  # customer address
+            "1234567890",  # customer VAT number
+            "Pay within 10 days.",  # payment term note
+            "Fiscal note text.",  # fiscal position note
+            "Signed Customer",  # buyer signature
+            "Company Street 9",  # seller address in the header
+            "Your Reference",
+            "Delivery Date",
+        ):
+            self.assertIn(needle, html)
+
     def test_06_v2_minimal_layout(self):
         report = self.env.ref("master_product_pdf.master_v2_menu")
         html, _ = report._render_qweb_html(report.report_name, self.order.ids)

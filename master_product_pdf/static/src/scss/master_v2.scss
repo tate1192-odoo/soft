@@ -72,6 +72,12 @@ $ms-zebra: #F7F8FA;
         margin-top: 3px;
         letter-spacing: 0.3px;
     }
+    .ms-customer-vat {
+        font-size: 8pt;
+        color: $ms-gray;
+        margin-top: 2px;
+        letter-spacing: 0.3px;
+    }
     .ms-greet {
         margin-top: 12px;
         border-left: 2pt solid $ms-emerald;
@@ -109,6 +115,21 @@ $ms-zebra: #F7F8FA;
         }
         .v { font-size: 10.5pt; color: $ms-ink; }
         > div:first-child .v { color: $ms-emerald; font-weight: bold; }
+    }
+
+    // Optional second info row: customer reference and delivery date.
+    .ms-meta-secondary {
+        margin-top: 0;
+        border-top: 0;
+        border-bottom: 0;
+        padding-top: 6px;
+        padding-bottom: 0;
+        > div {
+            flex: 0 0 auto;
+            width: auto;
+            margin-right: 14mm;
+        }
+        .v { font-size: 9pt; }
     }
 
     // Product

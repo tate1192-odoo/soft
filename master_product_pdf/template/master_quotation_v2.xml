@@ -28,6 +28,11 @@
                         <div class="ms-customer-addr">
                             <t t-if="doc.partner_id.street"><span t-field="doc.partner_id.street"/></t><t t-if="doc.partner_id.street2">, <span t-field="doc.partner_id.street2"/></t><t t-if="doc.partner_id.city">, <span t-field="doc.partner_id.city"/></t><t t-if="doc.partner_id.state_id"> / <span t-field="doc.partner_id.state_id.name"/></t><t t-if="doc.partner_id.country_id"> / <span t-field="doc.partner_id.country_id.name"/></t>
                         </div>
+                        <div class="ms-customer-vat" t-if="doc.partner_id.vat">
+                            <t t-if="doc.company_id.account_fiscal_country_id.vat_label" t-out="doc.company_id.account_fiscal_country_id.vat_label"/>
+                            <t t-else="">Tax ID</t>:
+                            <span t-field="doc.partner_id.vat"/>
+                        </div>
                         <div class="ms-greet" t-if="doc.sale_terms_up and not is_html_empty(doc.sale_terms_up)">
                             <div t-field="doc.sale_terms_up"/>
                         </div>
@@ -54,6 +59,17 @@
                     <div>
                         <div class="k">Salesperson</div>
                         <div class="v" t-if="doc.user_id" t-field="doc.user_id.name"/>
+                    </div>
+                </div>
+
+                <div class="ms-meta ms-meta-secondary" t-if="doc.client_order_ref or doc.commitment_date">
+                    <div t-if="doc.client_order_ref" name="informations_reference">
+                        <div class="k">Your Reference</div>
+                        <div class="v" t-field="doc.client_order_ref"/>
+                    </div>
+                    <div t-if="doc.commitment_date" name="delivery_date">
+                        <div class="k">Delivery Date</div>
+                        <div class="v" t-field="doc.commitment_date" t-options='{"format": "dd.MM.yyyy"}'/>
                     </div>
                 </div>
 
@@ -341,10 +357,25 @@
                         <div t-else="" class="line"/>
                         <div class="who" t-field="doc.company_id.name"/>
                     </div>
+                    <div class="ms-sign" t-if="doc.signature" name="signature">
+                        <div class="role">Signature</div>
+                        <img class="ms-sign-img" t-att-src="image_data_uri(doc.signature)" style="max-height: 4cm; max-width: 8cm;"/>
+                        <div class="who" t-field="doc.signed_by"/>
+                    </div>
                 </div>
 
                 <div class="ms-note" t-if="doc.note">
                     <span t-field="doc.note" name="order_note"/>
+                </div>
+
+                <div class="ms-note" t-if="not is_html_empty(doc.payment_term_id.note)">
+                    <span t-field="doc.payment_term_id.note" name="payment_term_note"/>
+                </div>
+
+                <div class="ms-note" t-if="doc.fiscal_position_id and not is_html_empty(doc.fiscal_position_id.sudo().note)"
+                     id="fiscal_position_remark">
+                    <strong>Fiscal Position Note:</strong>
+                    <span t-field="doc.fiscal_position_id.sudo().note" name="fiscal_position_note"/>
                 </div>
             </div>
         </t>
