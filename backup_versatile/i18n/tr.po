@@ -2344,12 +2344,17 @@ msgstr "Ana anahtar yok"
 #. module: backup_versatile
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
 msgid ""
-"No master key is available, so provider credentials\n"
-"                        cannot be stored or read. Set\n"
-"                        <code>ODOO_BACKUP_SECRET_KEY</code> (base64 of 32 random\n"
-"                        bytes) in the environment of the Odoo service, or\n"
-"                        configure <code>admin_passwd</code>."
-msgstr "Ana anahtar yok"
+"No usable master key, so provider credentials cannot be\n"
+"                        stored or read. Set <code>ODOO_BACKUP_SECRET_KEY</code>\n"
+"                        (base64 of 32 random bytes) in the environment of the\n"
+"                        Odoo service. If it is already set, its value is\n"
+"                        invalid -- an invalid value is never replaced by the\n"
+"                        <code>admin_passwd</code> fallback."
+msgstr ""
+"Kullanılabilir ana anahtar yok; sağlayıcı kimlik bilgileri saklanamaz veya "
+"okunamaz. ODOO_BACKUP_SECRET_KEY'i (32 rastgele baytın base64'ü) Odoo "
+"servisinin ortamına tanımlayın. Değişken zaten tanımlıysa değeri geçersizdir "
+"-- geçersiz bir değer asla admin_passwd yedeğine düşmez."
 
 #. module: backup_versatile
 #: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__password_enc

@@ -130,6 +130,12 @@ database:
     ``admin_passwd``. The backup configuration form shows a warning while this
     fallback is the active source.
 
+    An ``ODOO_BACKUP_SECRET_KEY`` that is defined but unusable (not base64, or
+    not 32 bytes) is **not** a fallback trigger: the variable states the
+    intent, so an invalid value fails loudly (credentials cannot be written,
+    the form shows the error state) instead of quietly switching to the
+    derived key and putting two different keys in one database.
+
 The form fields are masked and only readable by the *Administrator* group. On
 upgrade, the plain-text columns of earlier versions are encrypted and dropped
 (``migrations/19.0.1.0.9``). If no master key can be built the upgrade **stops**
@@ -154,7 +160,7 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 232 test methods in twenty-one files: file filtering, encryption,
+``tests/`` holds 234 test methods in twenty-one files: file filtering, encryption,
 credential encryption at rest, key management, path safety, provider preflight,
 database preflight, the rclone
 command line, RPC security, the restore guard, restore safety, atomic uploads,

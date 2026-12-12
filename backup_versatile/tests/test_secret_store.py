@@ -199,6 +199,30 @@ class TestSecretStore(TransactionCase):
             with patch.object(backup_secret.config, 'get', return_value=''):
                 self.assertIsNone(backup_secret.key_source())
 
+    def test_invalid_env_key_never_falls_back_to_admin_passwd(self):
+        # A defined-but-broken variable states the intent: falling back to the
+        # derived key would mix two keys in one database without a word.
+        with patch.dict(
+            os.environ, {backup_secret.ENV_VAR: 'not-base64!!'}, clear=True,
+        ):
+            backup_secret.reset_cache()
+            self.assertIsNone(backup_secret.get_master_key())
+            self.assertIsNone(backup_secret.key_source())
+            with self.assertRaises(UserError):
+                self._sftp(name='broken env', password='x')
+
+    def test_invalid_env_key_is_reported_as_no_key_on_the_config(self):
+        config = self.Config.create({
+            'name': 'broken env config', 'database_name': 'test_db',
+            'backup_format': 'zip', 'active': False,
+        })
+        with patch.dict(
+            os.environ, {backup_secret.ENV_VAR: 'not-base64!!'}, clear=True,
+        ):
+            backup_secret.reset_cache()
+            config.invalidate_recordset(['secret_key_source'])
+            self.assertEqual(config.secret_key_source, 'none')
+
     def test_config_shows_the_active_key_source(self):
         config = self.Config.create({
             'name': 'key source', 'database_name': 'test_db',

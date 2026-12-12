@@ -79,14 +79,21 @@ def _key_from_env():
 
 
 def get_master_key():
-    """Return the 32-byte master key, or ``None`` when none can be built."""
+    """Return the 32-byte master key, or ``None`` when none can be built.
+
+    A defined but unusable ``ODOO_BACKUP_SECRET_KEY`` does **not** fall back to
+    ``admin_passwd``: that would silently put two different keys in one
+    database (credentials written before the typo become unreadable, the ones
+    after it are encrypted with another key) while the operator believes the
+    environment variable is in charge. The variable is the administrator's
+    statement of intent -- when it is set, it is the only source.
+    """
     global _cached_key
     if _cached_key is not None:
         return _cached_key
-    key = _key_from_env()
-    if key is not None:
-        _cached_key = key
-        return key
+    if os.environ.get(ENV_VAR):
+        _cached_key = _key_from_env()
+        return _cached_key
     admin_password = config.get('admin_passwd') or ''
     if not admin_password:
         return None
@@ -125,9 +132,12 @@ def encrypt_value(value, associated_data, key=None):
     key = key or get_master_key()
     if key is None:
         raise UserError(
-            'No key is available to encrypt the provider credentials. Set '
-            f'{ENV_VAR} (base64 of 32 random bytes) in the environment of the '
-            'Odoo service, then save the credentials again.'
+            'No usable key is available to encrypt the provider credentials. '
+            f'Set {ENV_VAR} (base64 of 32 random bytes) in the environment of '
+            'the Odoo service; if it is already set, it is not valid base64 or '
+            'does not decode to 32 bytes, and an invalid value is never '
+            'replaced by the admin_passwd fallback. Check the service '
+            'environment, then save the credentials again.'
         )
     nonce = os.urandom(NONCE_SIZE)
     sealed = AESGCM(key).encrypt(nonce, value.encode(), associated_data)

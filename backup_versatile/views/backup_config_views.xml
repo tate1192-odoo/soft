@@ -42,11 +42,12 @@
                     </div>
                     <div class="alert alert-danger" role="alert"
                          invisible="secret_key_source != 'none'">
-                        No master key is available, so provider credentials
-                        cannot be stored or read. Set
-                        <code>ODOO_BACKUP_SECRET_KEY</code> (base64 of 32 random
-                        bytes) in the environment of the Odoo service, or
-                        configure <code>admin_passwd</code>.
+                        No usable master key, so provider credentials cannot be
+                        stored or read. Set <code>ODOO_BACKUP_SECRET_KEY</code>
+                        (base64 of 32 random bytes) in the environment of the
+                        Odoo service. If it is already set, its value is
+                        invalid -- an invalid value is never replaced by the
+                        <code>admin_passwd</code> fallback.
                     </div>
                     <div class="oe_title">
                         <label for="name" class="oe_edit_only"/>
