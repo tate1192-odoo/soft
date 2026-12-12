@@ -171,6 +171,27 @@ class BackupConfig(models.Model):
                     value, backup_secret.aad(record._name, 'encrypt_key'),
                 ) if value else False
             )
+
+    secret_key_source = fields.Selection(
+        selection=[
+            ('env', 'Environment variable'),
+            ('admin_passwd', 'Derived from admin_passwd'),
+            ('none', 'No master key'),
+        ],
+        string='Credential master key',
+        compute='_compute_secret_key_source',
+        groups='backup_versatile.group_backup_admin',
+        help='Where the key that encrypts the provider credentials comes from. '
+             'ODOO_BACKUP_SECRET_KEY is the production setting; the '
+             'admin_passwd fallback is only there so a stock installation '
+             'works out of the box.',
+    )
+
+    @api.depends()
+    def _compute_secret_key_source(self):
+        source = backup_secret.key_source() or 'none'
+        for record in self:
+            record.secret_key_source = source
     
     # Statistics and monitoring
     last_backup_date = fields.Datetime(

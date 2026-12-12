@@ -7,6 +7,7 @@ plain-text column.
 """
 
 import base64
+import importlib.util
 import os
 from unittest.mock import patch
 
@@ -179,3 +180,63 @@ class TestSecretStore(TransactionCase):
             ),
             0,
         )
+
+    # ------------------------------------------------------- key source + gate
+    def test_key_source_reports_the_environment_variable(self):
+        env_key = base64.b64encode(os.urandom(32)).decode()
+        with patch.dict(os.environ, {backup_secret.ENV_VAR: env_key}):
+            backup_secret.reset_cache()
+            self.assertEqual(backup_secret.key_source(), 'env')
+
+    def test_key_source_falls_back_to_admin_passwd(self):
+        with patch.dict(os.environ, {}, clear=True):
+            backup_secret.reset_cache()
+            self.assertEqual(backup_secret.key_source(), 'admin_passwd')
+
+    def test_key_source_is_none_without_any_source(self):
+        with patch.dict(os.environ, {}, clear=True):
+            backup_secret.reset_cache()
+            with patch.object(backup_secret.config, 'get', return_value=''):
+                self.assertIsNone(backup_secret.key_source())
+
+    def test_config_shows_the_active_key_source(self):
+        config = self.Config.create({
+            'name': 'key source', 'database_name': 'test_db',
+            'backup_format': 'zip', 'active': False,
+        })
+        env_key = base64.b64encode(os.urandom(32)).decode()
+        with patch.dict(os.environ, {backup_secret.ENV_VAR: env_key}):
+            backup_secret.reset_cache()
+            config.invalidate_recordset(['secret_key_source'])
+            self.assertEqual(config.secret_key_source, 'env')
+        backup_secret.reset_cache()
+        config.invalidate_recordset(['secret_key_source'])
+        self.assertNotEqual(config.secret_key_source, 'env')
+
+    def _migration_module(self):
+        path = os.path.join(
+            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+            'migrations', '19.0.1.0.9', 'post-migration.py',
+        )
+        spec = importlib.util.spec_from_file_location('bv_migration_109', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        return module
+
+    def test_migration_stops_instead_of_leaving_plaintext_behind(self):
+        cr = self.env.cr
+        cr.execute(
+            'CREATE TABLE bv_legacy_gate '
+            '(id serial primary key, password varchar, password_enc text)'
+        )
+        cr.execute("INSERT INTO bv_legacy_gate (password) VALUES ('still-here')")
+        migration = self._migration_module()
+        with patch.object(migration, 'get_master_key', return_value=None):
+            with self.assertRaises(UserError):
+                migration.migrate(cr, '19.0.1.0.8')
+        # Fail-closed: the plaintext column and value are untouched.
+        self.assertTrue(
+            backup_secret.column_exists(cr, 'bv_legacy_gate', 'password')
+        )
+        cr.execute('SELECT password FROM bv_legacy_gate')
+        self.assertEqual(cr.fetchone()[0], 'still-here')

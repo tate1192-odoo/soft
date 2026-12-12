@@ -2310,3 +2310,89 @@ msgstr "rclone Uzak Bağlantı Adı"
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
 msgid "rclone.org/install"
 msgstr "rclone.org/install"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_job__attempt
+msgid "Attempt"
+msgstr "Deneme"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__secret_key_source
+msgid "Credential master key"
+msgstr "Kimlik bilgisi ana anahtarı"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__secret_key_source__admin_passwd
+msgid "Derived from admin_passwd"
+msgstr "admin_passwd'den türetilir"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_config__encrypt_key_enc
+msgid "Encrypt Key Enc"
+msgstr "Şifreleme Anahtarı (şifreli)"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__secret_key_source__env
+msgid "Environment variable"
+msgstr "Ortam değişkeni"
+
+#. module: backup_versatile
+#: model:ir.model.fields.selection,name:backup_versatile.selection__backup_config__secret_key_source__none
+msgid "No master key"
+msgstr "Ana anahtar yok"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"No master key is available, so provider credentials\n"
+"                        cannot be stored or read. Set\n"
+"                        <code>ODOO_BACKUP_SECRET_KEY</code> (base64 of 32 random\n"
+"                        bytes) in the environment of the Odoo service, or\n"
+"                        configure <code>admin_passwd</code>."
+msgstr "Ana anahtar yok"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__password_enc
+msgid "Password Enc"
+msgstr "Parola (şifreli)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__private_key_enc
+msgid "Private Key Enc"
+msgstr "Özel Anahtar (şifreli)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_sftp__private_key_passphrase_enc
+msgid "Private Key Passphrase Enc"
+msgstr "Anahtar Parolası (şifreli)"
+
+#. module: backup_versatile
+#: model:ir.model.fields,field_description:backup_versatile.field_backup_provider_cloud__secret_access_key_enc
+msgid "Secret Access Key Enc"
+msgstr "Gizli Erişim Anahtarı (şifreli)"
+
+#. module: backup_versatile
+#: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
+msgid ""
+"The provider credentials are encrypted with a key\n"
+"                        derived from <code>admin_passwd</code>. That password\n"
+"                        sits in plain text in <code>odoo.conf</code>, and\n"
+"                        rotating it makes every stored credential unreadable:\n"
+"                        set <code>ODOO_BACKUP_SECRET_KEY</code> and save the\n"
+"                        credentials again before rotating it."
+msgstr ""
+"Sağlayıcı kimlik bilgileri admin_passwd'den türetilen bir anahtarla "
+"şifrelenir. Bu parola odoo.conf içinde düz metin durur ve değiştirilmesi "
+"saklanan tüm kimlik bilgilerini okunamaz hale getirir: döndürmeden önce "
+"ODOO_BACKUP_SECRET_KEY ayarlayın ve kimlik bilgilerini yeniden kaydedin."
+
+#. module: backup_versatile
+#: model:ir.model.fields,help:backup_versatile.field_backup_config__secret_key_source
+msgid ""
+"Where the key that encrypts the provider credentials comes from. "
+"ODOO_BACKUP_SECRET_KEY is the production setting; the admin_passwd fallback "
+"is only there so a stock installation works out of the box."
+msgstr ""
+"Sağlayıcı kimlik bilgilerini şifreleyen anahtarın kaynağı. Üretim ayarı "
+"ODOO_BACKUP_SECRET_KEY; admin_passwd yedeği yalnızca standart bir kurulumun "
+"ek ayar olmadan çalışması için vardır."

@@ -134,6 +134,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: addons/soft
+          fetch-depth: 0
       - name: Odoo 19 kaynagi
         run: git clone --depth 1 --branch 19.0 https://github.com/odoo/odoo.git odoo-src
       - name: Python bagimliliklari
@@ -162,6 +163,35 @@ jobs:
           line=$(grep -E "of [0-9]+ tests when loading" "$RUNNER_TEMP/odoo-test.log" 2>/dev/null | tail -1)
           echo "${line:-test sonucu satiri bulunamadi}"
           echo "$line" | grep -qE "of [1-9][0-9]* tests" || { echo "::error::Hic test kosmadi - addons-path veya test-tags hatali"; exit 1; }
+
+      - name: Sifreleme upgrade tatbikati (taban surum -> bu dal)
+        if: github.event_name == 'pull_request'
+        env:
+          # Fixed 32-byte key: the drill only checks the migration path, and
+          # the CI runner has no admin_passwd to derive one from.
+          ODOO_BACKUP_SECRET_KEY: YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=
+        shell: bash
+        run: |
+          set -euo pipefail
+          base_sha="${{ github.event.pull_request.base.sha }}"
+          base_ref="${{ github.event.pull_request.base.ref }}"
+          if ! git -C addons/soft cat-file -e "${base_sha}^{commit}" 2>/dev/null; then
+            git -C addons/soft fetch --no-tags --quiet origin \
+              "+refs/heads/$base_ref:refs/remotes/origin/$base_ref"
+            base_sha="origin/$base_ref"
+          fi
+          git -C addons/soft worktree add "$RUNNER_TEMP/bv-base" "$base_sha"
+          python3 addons/soft/backup_versatile/tools/upgrade_drill.py \
+            --odoo-bin odoo-src/odoo-bin \
+            --old-dir "$RUNNER_TEMP/bv-base" \
+            --new-dir addons/soft \
+            --database bv_upgrade_drill \
+            --data-dir "$RUNNER_TEMP/bv-drill-data" \
+            --extra-arg=--db_host=localhost \
+            --extra-arg=--db_port=5432 \
+            --extra-arg=--db_user=odoo \
+            --extra-arg=--db_password=odoo
+          git -C addons/soft worktree remove --force "$RUNNER_TEMP/bv-base"
 
       - name: Hoot birim testleri (bilgi amacli, bloklamaz)
         continue-on-error: true
