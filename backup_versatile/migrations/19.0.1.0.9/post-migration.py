@@ -1,5 +1,7 @@
 import logging
 
+from odoo.exceptions import UserError
+
 from odoo.addons.backup_versatile.models.backup_secret import (
     encrypt_legacy_column,
     get_master_key,
@@ -26,15 +28,23 @@ def migrate(cr, version):
     schema update), so the plain-text column is copied over and then dropped:
     leaving it in place would keep the secret readable in the database and in
     every dump taken from it.
+
+    Without a master key the upgrade stops instead of proceeding: carrying on
+    would keep the plain-text columns behind (the exact hole this release
+    closes) while the new fields read ``*_enc`` and show every credential as
+    empty, so the only trace would be one log line.
     """
     key = get_master_key()
     if key is None:
-        _logger.warning(
-            'backup_versatile: no master key (set ODOO_BACKUP_SECRET_KEY, or '
-            'keep admin_passwd configured), so provider credentials stay in '
-            'plain text until they are saved again from the UI'
+        raise UserError(
+            'backup_versatile: the provider credentials cannot be encrypted '
+            'because no master key is available. Set ODOO_BACKUP_SECRET_KEY '
+            '(base64 of 32 random bytes) in the environment of the Odoo '
+            'service, or configure admin_passwd, then run the upgrade again. '
+            'The upgrade stops here on purpose: leaving the plain-text '
+            'credential columns in place would keep every secret readable in '
+            'the database and in every dump of it.'
         )
-        return
     converted = 0
     for model_name, table, columns in LEGACY_COLUMNS:
         for column in columns:

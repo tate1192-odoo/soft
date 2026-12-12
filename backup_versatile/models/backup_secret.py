@@ -57,26 +57,34 @@ def _derive_from_admin_password(password):
     )
 
 
+def _key_from_env():
+    """Return the master key configured in the environment, or ``None``."""
+    raw = os.environ.get(ENV_VAR)
+    if not raw:
+        return None
+    try:
+        key = base64.b64decode(raw.strip(), validate=True)
+    except (ValueError, TypeError):
+        _logger.error(
+            '%s is not valid base64: stored credentials cannot be '
+            'decrypted until it is fixed', ENV_VAR,
+        )
+        return None
+    if len(key) != 32:
+        _logger.error(
+            '%s must decode to 32 bytes, got %d', ENV_VAR, len(key),
+        )
+        return None
+    return key
+
+
 def get_master_key():
     """Return the 32-byte master key, or ``None`` when none can be built."""
     global _cached_key
     if _cached_key is not None:
         return _cached_key
-    raw = os.environ.get(ENV_VAR)
-    if raw:
-        try:
-            key = base64.b64decode(raw.strip(), validate=True)
-        except (ValueError, TypeError):
-            _logger.error(
-                '%s is not valid base64: stored credentials cannot be '
-                'decrypted until it is fixed', ENV_VAR,
-            )
-            return None
-        if len(key) != 32:
-            _logger.error(
-                '%s must decode to 32 bytes, got %d', ENV_VAR, len(key),
-            )
-            return None
+    key = _key_from_env()
+    if key is not None:
         _cached_key = key
         return key
     admin_password = config.get('admin_passwd') or ''
@@ -84,6 +92,20 @@ def get_master_key():
         return None
     _cached_key = _derive_from_admin_password(admin_password)
     return _cached_key
+
+
+def key_source():
+    """Where the master key comes from: ``'env'``, ``'admin_passwd'`` or None.
+
+    The UI turns this into a warning: the ``admin_passwd`` fallback keeps a
+    stock installation working, but that password is stored in plain text in
+    ``odoo.conf`` and rotating it makes every stored credential unreadable.
+    """
+    if os.environ.get(ENV_VAR):
+        return 'env' if _key_from_env() is not None else None
+    if config.get('admin_passwd'):
+        return 'admin_passwd'
+    return None
 
 
 def aad(model_name, field_name):
