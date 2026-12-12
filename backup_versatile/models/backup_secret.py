@@ -57,33 +57,62 @@ def _derive_from_admin_password(password):
     )
 
 
+def _key_from_env():
+    """Return the master key configured in the environment, or ``None``."""
+    raw = os.environ.get(ENV_VAR)
+    if not raw:
+        return None
+    try:
+        key = base64.b64decode(raw.strip(), validate=True)
+    except (ValueError, TypeError):
+        _logger.error(
+            '%s is not valid base64: stored credentials cannot be '
+            'decrypted until it is fixed', ENV_VAR,
+        )
+        return None
+    if len(key) != 32:
+        _logger.error(
+            '%s must decode to 32 bytes, got %d', ENV_VAR, len(key),
+        )
+        return None
+    return key
+
+
 def get_master_key():
-    """Return the 32-byte master key, or ``None`` when none can be built."""
+    """Return the 32-byte master key, or ``None`` when none can be built.
+
+    A defined but unusable ``ODOO_BACKUP_SECRET_KEY`` does **not** fall back to
+    ``admin_passwd``: that would silently put two different keys in one
+    database (credentials written before the typo become unreadable, the ones
+    after it are encrypted with another key) while the operator believes the
+    environment variable is in charge. The variable is the administrator's
+    statement of intent -- when it is set, it is the only source.
+    """
     global _cached_key
     if _cached_key is not None:
         return _cached_key
-    raw = os.environ.get(ENV_VAR)
-    if raw:
-        try:
-            key = base64.b64decode(raw.strip(), validate=True)
-        except (ValueError, TypeError):
-            _logger.error(
-                '%s is not valid base64: stored credentials cannot be '
-                'decrypted until it is fixed', ENV_VAR,
-            )
-            return None
-        if len(key) != 32:
-            _logger.error(
-                '%s must decode to 32 bytes, got %d', ENV_VAR, len(key),
-            )
-            return None
-        _cached_key = key
-        return key
+    if os.environ.get(ENV_VAR):
+        _cached_key = _key_from_env()
+        return _cached_key
     admin_password = config.get('admin_passwd') or ''
     if not admin_password:
         return None
     _cached_key = _derive_from_admin_password(admin_password)
     return _cached_key
+
+
+def key_source():
+    """Where the master key comes from: ``'env'``, ``'admin_passwd'`` or None.
+
+    The UI turns this into a warning: the ``admin_passwd`` fallback keeps a
+    stock installation working, but that password is stored in plain text in
+    ``odoo.conf`` and rotating it makes every stored credential unreadable.
+    """
+    if os.environ.get(ENV_VAR):
+        return 'env' if _key_from_env() is not None else None
+    if config.get('admin_passwd'):
+        return 'admin_passwd'
+    return None
 
 
 def aad(model_name, field_name):
@@ -103,9 +132,12 @@ def encrypt_value(value, associated_data, key=None):
     key = key or get_master_key()
     if key is None:
         raise UserError(
-            'No key is available to encrypt the provider credentials. Set '
-            f'{ENV_VAR} (base64 of 32 random bytes) in the environment of the '
-            'Odoo service, then save the credentials again.'
+            'No usable key is available to encrypt the provider credentials. '
+            f'Set {ENV_VAR} (base64 of 32 random bytes) in the environment of '
+            'the Odoo service; if it is already set, it is not valid base64 or '
+            'does not decode to 32 bytes, and an invalid value is never '
+            'replaced by the admin_passwd fallback. Check the service '
+            'environment, then save the credentials again.'
         )
     nonce = os.urandom(NONCE_SIZE)
     sealed = AESGCM(key).encrypt(nonce, value.encode(), associated_data)
