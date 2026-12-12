@@ -61,7 +61,8 @@ msgstr ""
 #: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_key
 msgid ""
 "AES-256 key encoded as base64 (exactly 32 bytes = 44 base64 chars). Use "
-"\"Generate Encryption Key\" to create one."
+"\"Generate Encryption Key\" to create one. Stored encrypted with the master "
+"key (ODOO_BACKUP_SECRET_KEY, else admin_passwd)."
 msgstr ""
 
 #. module: backup_versatile

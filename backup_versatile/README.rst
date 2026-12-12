@@ -104,10 +104,29 @@ Security
 Two groups. *User* reads schedules, providers and jobs (read-only ACL on every
 model, no wizard). *Administrator* configures schedules and providers. Restore and
 cross-database backup operations additionally require ``base.group_system``
-because they use server-wide PostgreSQL privileges. Credentials live on the
-provider record and are rendered as password fields; the encryption key is stored
-base64 encoded on the configuration and is masked in the form. Use database encryption and an external key escrow for
-production deployments.
+because they use server-wide PostgreSQL privileges.
+
+Credentials (SFTP password, SSH key and passphrase, S3 secret, and the archive
+encryption key) are encrypted at rest with AES-256-GCM before they reach the
+database, so neither the database nor a dump of it -- nor an archive this module
+produced -- carries them in plain text. The master key never lives in the
+database:
+
+``ODOO_BACKUP_SECRET_KEY``
+    Environment variable of the Odoo service: base64 of 32 random bytes
+    (``python -c "import base64,os;print(base64.b64encode(os.urandom(32)).decode())"``).
+    Recommended; rotating it means saving every credential again.
+``admin_passwd`` fallback
+    When the variable is unset, the key is derived (scrypt) from
+    ``admin_passwd`` in ``odoo.conf``, so a stock installation is protected
+    without extra configuration. Changing ``admin_passwd`` invalidates the
+    stored credentials: set ``ODOO_BACKUP_SECRET_KEY`` before rotating it, or
+    save the credentials again.
+
+The form fields are masked and only readable by the *Administrator* group. On
+upgrade, the plain-text columns of earlier versions are encrypted and dropped
+(``migrations/19.0.1.0.9``); if no master key can be built the migration leaves
+them alone and logs a warning instead of blocking the upgrade.
 
 Installation
 ============
@@ -126,8 +145,9 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 218 test methods in twenty files: file filtering, encryption,
-key management, path safety, provider preflight, database preflight, the rclone
+``tests/`` holds 227 test methods in twenty-one files: file filtering, encryption,
+credential encryption at rest, key management, path safety, provider preflight,
+database preflight, the rclone
 command line, RPC security, the restore guard, restore safety, atomic uploads,
 backup integrity, retention policy, retention/artifact ownership, the paramiko
 SFTP session, ZIP verification, notifications, UI configuration and

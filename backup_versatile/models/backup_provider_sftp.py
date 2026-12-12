@@ -15,6 +15,8 @@ import uuid
 from odoo import models, fields, api
 from odoo.exceptions import UserError, ValidationError
 
+from .backup_secret import secret_field, secret_storage_field
+
 _logger = logging.getLogger(__name__)
 
 try:
@@ -91,21 +93,22 @@ class BackupProviderSftp(models.Model):
         required=True,
         help='Authentication method for SFTP connection'
     )
-    password = fields.Char(
-        string='Password',
-        groups='backup_versatile.group_backup_admin',
-        help='Password for password-based authentication'
+    password_enc = secret_storage_field()
+    password = secret_field(
+        'password', 'password_enc', 'Password',
+        help_text='Password for password-based authentication',
     )
-    private_key = fields.Text(
-        string='SSH Private Key',
-        groups='backup_versatile.group_backup_admin',
-        help='Paste your private key content (RSA, ECDSA, Ed25519). '
-             'Leave empty to use ~/.ssh/id_* default keys.',
+    private_key_enc = secret_storage_field()
+    private_key = secret_field(
+        'private_key', 'private_key_enc', 'SSH Private Key', field_type='text',
+        help_text='Paste your private key content (RSA, ECDSA, Ed25519). '
+                  'Leave empty to use ~/.ssh/id_* default keys.',
     )
-    private_key_passphrase = fields.Char(
-        string='Key Passphrase',
-        groups='backup_versatile.group_backup_admin',
-        help='Passphrase for the private key (if encrypted)',
+    private_key_passphrase_enc = secret_storage_field()
+    private_key_passphrase = secret_field(
+        'private_key_passphrase', 'private_key_passphrase_enc',
+        'Key Passphrase',
+        help_text='Passphrase for the private key (if encrypted)',
     )
     remote_directory = fields.Char(
         string='Remote Directory',

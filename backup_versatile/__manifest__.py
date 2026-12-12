@@ -43,7 +43,7 @@
     'author': "Softteknik Bilişim",
     'website': "https://softteknik.com",
     'category': 'Administration',
-    'version': '19.0.1.0.8',
+    'version': '19.0.1.0.9',
 
     # Module dependencies
     'depends': ['base'],

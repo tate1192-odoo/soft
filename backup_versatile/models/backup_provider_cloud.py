@@ -14,6 +14,8 @@ from datetime import datetime
 from odoo import models, fields, api
 from odoo.exceptions import UserError
 
+from .backup_secret import secret_field, secret_storage_field
+
 _logger = logging.getLogger(__name__)
 
 try:
@@ -85,10 +87,10 @@ class BackupProviderCloud(models.Model):
         help='Access key / application key for the cloud service',
     )
 
-    secret_access_key = fields.Char(
-        string='Secret Access Key',
-        groups='backup_versatile.group_backup_admin',
-        help='Secret key / application secret for the cloud service',
+    secret_access_key_enc = secret_storage_field()
+    secret_access_key = secret_field(
+        'secret_access_key', 'secret_access_key_enc', 'Secret Access Key',
+        help_text='Secret key / application secret for the cloud service',
     )
 
     acl = fields.Selection(
