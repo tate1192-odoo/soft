@@ -9,6 +9,8 @@ from odoo import _, models, fields, api
 from odoo.exceptions import AccessDenied, UserError, ValidationError
 from odoo.tools import SQL
 
+from . import backup_secret
+
 _logger = logging.getLogger(__name__)
 
 
@@ -137,12 +139,38 @@ class BackupConfig(models.Model):
         help='Encrypt the backup file with AES-256-GCM before upload. '
              'Requires the ``cryptography`` Python package: pip install cryptography',
     )
+    encrypt_key_enc = fields.Text(
+        groups='backup_versatile.group_backup_admin',
+    )
     encrypt_key = fields.Char(
         string='Encryption Key (base64 — 32 bytes)',
         groups='backup_versatile.group_backup_admin',
+        compute='_compute_encrypt_key',
+        inverse='_inverse_encrypt_key',
+        store=False,
         help='AES-256 key encoded as base64 (exactly 32 bytes = 44 base64 chars). '
-             'Use "Generate Encryption Key" to create one.',
+             'Use "Generate Encryption Key" to create one. Stored encrypted with '
+             'the master key (ODOO_BACKUP_SECRET_KEY, else admin_passwd).',
     )
+
+    @api.depends('encrypt_key_enc')
+    def _compute_encrypt_key(self):
+        for record in self:
+            token = record.encrypt_key_enc
+            record.encrypt_key = (
+                backup_secret.decrypt_value(
+                    token, backup_secret.aad(record._name, 'encrypt_key'),
+                ) if token else False
+            )
+
+    def _inverse_encrypt_key(self):
+        for record in self:
+            value = record.encrypt_key or ''
+            record.encrypt_key_enc = (
+                backup_secret.encrypt_value(
+                    value, backup_secret.aad(record._name, 'encrypt_key'),
+                ) if value else False
+            )
     
     # Statistics and monitoring
     last_backup_date = fields.Datetime(

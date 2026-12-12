@@ -66,10 +66,12 @@ msgstr ""
 #: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_key
 msgid ""
 "AES-256 key encoded as base64 (exactly 32 bytes = 44 base64 chars). Use "
-"\"Generate Encryption Key\" to create one."
+"\"Generate Encryption Key\" to create one. Stored encrypted with the master "
+"key (ODOO_BACKUP_SECRET_KEY, else admin_passwd)."
 msgstr ""
 "Base64 olarak kodlanmış AES-256 anahtarı (tam 32 bayt = 44 base64 karakter)."
-" Oluşturmak için \"Şifreleme Anahtarı Üret\" düğmesini kullanın."
+" Oluşturmak için \"Şifreleme Anahtarı Üret\" düğmesini kullanın. Ana anahtarla "
+"(ODOO_BACKUP_SECRET_KEY, yoksa admin_passwd) şifrelenmiş olarak saklanır."
 
 #. module: backup_versatile
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
