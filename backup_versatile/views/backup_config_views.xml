@@ -30,6 +30,24 @@
                     <button name="cleanup_old_backups" type="object" string="Cleanup Old Backups" class="btn-secondary" groups="backup_versatile.group_backup_admin" confirm="This will permanently delete old backups according to your retention policy. Are you sure?"/>
                 </header>
                 <sheet>
+                    <field name="secret_key_source" invisible="1"/>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="secret_key_source != 'admin_passwd'">
+                        The provider credentials are encrypted with a key
+                        derived from <code>admin_passwd</code>. That password
+                        sits in plain text in <code>odoo.conf</code>, and
+                        rotating it makes every stored credential unreadable:
+                        set <code>ODOO_BACKUP_SECRET_KEY</code> and save the
+                        credentials again before rotating it.
+                    </div>
+                    <div class="alert alert-danger" role="alert"
+                         invisible="secret_key_source != 'none'">
+                        No master key is available, so provider credentials
+                        cannot be stored or read. Set
+                        <code>ODOO_BACKUP_SECRET_KEY</code> (base64 of 32 random
+                        bytes) in the environment of the Odoo service, or
+                        configure <code>admin_passwd</code>.
+                    </div>
                     <div class="oe_title">
                         <label for="name" class="oe_edit_only"/>
                         <h1>

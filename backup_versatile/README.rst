@@ -115,18 +115,27 @@ database:
 ``ODOO_BACKUP_SECRET_KEY``
     Environment variable of the Odoo service: base64 of 32 random bytes
     (``python -c "import base64,os;print(base64.b64encode(os.urandom(32)).decode())"``).
-    Recommended; rotating it means saving every credential again.
+    **Required in production.** Rotating it means saving every credential
+    again; it must travel with the database when the instance moves to another
+    server, otherwise the stored secrets become unreadable.
 ``admin_passwd`` fallback
-    When the variable is unset, the key is derived (scrypt) from
-    ``admin_passwd`` in ``odoo.conf``, so a stock installation is protected
-    without extra configuration. Changing ``admin_passwd`` invalidates the
-    stored credentials: set ``ODOO_BACKUP_SECRET_KEY`` before rotating it, or
-    save the credentials again.
+    Only for a stock installation or a transition. With the variable unset the
+    key is derived (scrypt) from ``admin_passwd``, which is itself stored in
+    plain text in ``odoo.conf`` -- so the key is only as protected as that
+    file. The value is not stable: changing ``admin_passwd`` invalidates every
+    stored credential, and so does setting the *same* password again (Odoo
+    keeps a salted hash there and re-hashes it when the scheme is upgraded).
+    The fields then read empty and a warning is logged; set
+    ``ODOO_BACKUP_SECRET_KEY`` and save the credentials again before touching
+    ``admin_passwd``. The backup configuration form shows a warning while this
+    fallback is the active source.
 
 The form fields are masked and only readable by the *Administrator* group. On
 upgrade, the plain-text columns of earlier versions are encrypted and dropped
-(``migrations/19.0.1.0.9``); if no master key can be built the migration leaves
-them alone and logs a warning instead of blocking the upgrade.
+(``migrations/19.0.1.0.9``). If no master key can be built the upgrade **stops**
+with an explicit error: continuing would leave the plain-text columns in place
+-- the hole this release closes -- while the new fields read the encrypted
+columns and show every credential as empty.
 
 Installation
 ============
@@ -145,7 +154,7 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 227 test methods in twenty-one files: file filtering, encryption,
+``tests/`` holds 232 test methods in twenty-one files: file filtering, encryption,
 credential encryption at rest, key management, path safety, provider preflight,
 database preflight, the rclone
 command line, RPC security, the restore guard, restore safety, atomic uploads,
@@ -153,6 +162,18 @@ backup integrity, retention policy, retention/artifact ownership, the paramiko
 SFTP session, ZIP verification, notifications, UI configuration and
 authorization scope. They run without a network or a remote server: the SFTP
 session and rclone are stubbed.
+
+The credential migration has its own end-to-end drill, because the unit tests
+can only exercise the migration helper against a synthetic table:
+``tools/upgrade_drill.py`` installs the base version into a throwaway database,
+writes credentials as plain text, upgrades the same database with the working
+tree and then asserts that the plain-text columns are gone, that the columns
+hold ``bvs1:`` tokens and that the ORM returns the same values. CI runs it on
+every pull request::
+
+    python3 backup_versatile/tools/upgrade_drill.py \
+        --odoo-bin /path/odoo-bin --conf /path/odoo.conf \
+        --old-dir <checkout of the base branch> --new-dir <this checkout>
 
 License
 =======
