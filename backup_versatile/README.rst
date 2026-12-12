@@ -165,15 +165,16 @@ session and rclone are stubbed.
 
 The credential migration has its own end-to-end drill, because the unit tests
 can only exercise the migration helper against a synthetic table:
-``tools/upgrade_drill.py`` installs the base version into a throwaway database,
-writes credentials as plain text, upgrades the same database with the working
-tree and then asserts that the plain-text columns are gone, that the columns
-hold ``bvs1:`` tokens and that the ORM returns the same values. CI runs it on
-every pull request::
+``tools/upgrade_drill.py`` installs a **pre-encryption release** into a
+throwaway database (19.0.1.0.8 or earlier; newer code already encrypts and the
+drill refuses to run), writes credentials as plain text, upgrades the same
+database with the working tree and then asserts that the plain-text columns are
+gone, that the columns hold ``bvs1:`` tokens and that the ORM returns the same
+values. CI runs it on every pull request, pinned to 1.0.8::
 
     python3 backup_versatile/tools/upgrade_drill.py \
         --odoo-bin /path/odoo-bin --conf /path/odoo.conf \
-        --old-dir <checkout of the base branch> --new-dir <this checkout>
+        --old-dir <checkout of 19.0.1.0.8> --new-dir <this checkout>
 
 License
 =======

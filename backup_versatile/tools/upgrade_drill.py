@@ -9,7 +9,9 @@ compute/inverse pairs whose behaviour changes with the upgrade.
 
 This script plays that path end to end against a throwaway database:
 
-1. install the module from ``--old-dir`` (the base branch / previous release),
+1. install the module from ``--old-dir``, which must be a checkout of the
+   release *before* the encryption (19.0.1.0.8 or earlier -- the drill stops
+   with an explanation when the plain-text columns are already gone),
 2. write credentials through the ORM, so they land as plain text,
 3. upgrade the same database with the code from ``--new-dir`` (this branch),
 4. assert that the plain-text columns are gone, that ``*_enc`` holds ``bvs1:``
@@ -48,6 +50,12 @@ LEGACY_COLUMNS = {
 }
 
 SEED_SCRIPT = f"""\
+from odoo.tools.sql import column_exists
+if not column_exists(env.cr, 'backup_provider_sftp', 'password'):
+    raise SystemExit(
+        '--old-dir is not a pre-encryption version: the plain-text password '
+        'column does not exist, so there is nothing for the migration to do'
+    )
 sftp = env['backup.provider.sftp'].create({{
     'name': 'drill sftp', 'hostname': 'sftp.drill.invalid', 'username': 'drill',
     'password': {SFTP_SECRET!r}, 'private_key': {KEY_SECRET!r},
@@ -122,7 +130,8 @@ def build_parser():
     )
     parser.add_argument('--odoo-bin', required=True, help='path to odoo-bin')
     parser.add_argument('--old-dir', required=True,
-                        help='addons directory holding the base module version')
+                        help='addons directory holding a pre-encryption version '
+                             '(19.0.1.0.8 or earlier)')
     parser.add_argument('--new-dir', required=True,
                         help='addons directory holding the version to test')
     parser.add_argument('--database', default='bv_upgrade_drill')

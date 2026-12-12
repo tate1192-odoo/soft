@@ -167,26 +167,31 @@ jobs:
           echo "${line:-test sonucu satiri bulunamadi}"
           echo "$line" | grep -qE "of [1-9][0-9]* tests" || { echo "::error::Hic test kosmadi - addons-path veya test-tags hatali"; exit 1; }
 
-      - name: Sifreleme upgrade tatbikati (taban surum -> bu dal)
+      - name: Sifreleme upgrade tatbikati (1.0.8 -> bu dal)
         if: github.event_name == 'pull_request'
         env:
           # Fixed 32-byte key: the drill only checks the migration path, and
           # the CI runner has no admin_passwd to derive one from.
           ODOO_BACKUP_SECRET_KEY: YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE=
+          # 1.0.8 (squash of #121): the last release that kept credentials in
+          # plain text. Pinned on purpose -- the drill must always upgrade
+          # FROM the pre-encryption release, never from the latest base which
+          # already encrypts.
+          BV_PLAINTEXT_REF: f1f6262a41f73f32083aed3119026254fb1d936a
         shell: bash
         run: |
           set -euo pipefail
-          base_sha="${{ github.event.pull_request.base.sha }}"
-          base_ref="${{ github.event.pull_request.base.ref }}"
-          if ! git -C addons/soft cat-file -e "${base_sha}^{commit}" 2>/dev/null; then
-            git -C addons/soft fetch --no-tags --quiet origin \
-              "+refs/heads/$base_ref:refs/remotes/origin/$base_ref"
-            base_sha="origin/$base_ref"
+          if ! git -C addons/soft cat-file -e "${BV_PLAINTEXT_REF}^{commit}" 2>/dev/null; then
+            git -C addons/soft fetch --no-tags --quiet origin "$BV_PLAINTEXT_REF" || true
           fi
-          git -C addons/soft worktree add "$RUNNER_TEMP/bv-base" "$base_sha"
+          if ! git -C addons/soft cat-file -e "${BV_PLAINTEXT_REF}^{commit}" 2>/dev/null; then
+            echo "::error::history is missing the pre-encryption commit $BV_PLAINTEXT_REF"
+            exit 1
+          fi
+          git -C addons/soft worktree add "$RUNNER_TEMP/bv-old" "$BV_PLAINTEXT_REF"
           python3 addons/soft/backup_versatile/tools/upgrade_drill.py \
             --odoo-bin odoo-src/odoo-bin \
-            --old-dir "$RUNNER_TEMP/bv-base" \
+            --old-dir "$RUNNER_TEMP/bv-old" \
             --new-dir addons/soft \
             --database bv_upgrade_drill \
             --data-dir "$RUNNER_TEMP/bv-drill-data" \
@@ -194,7 +199,7 @@ jobs:
             --extra-arg=--db_port=5432 \
             --extra-arg=--db_user=odoo \
             --extra-arg=--db_password=odoo
-          git -C addons/soft worktree remove --force "$RUNNER_TEMP/bv-base"
+          git -C addons/soft worktree remove --force "$RUNNER_TEMP/bv-old"
 
       - name: Hoot birim testleri (bilgi amacli, bloklamaz)
         continue-on-error: true
