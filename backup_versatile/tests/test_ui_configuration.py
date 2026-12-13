@@ -22,3 +22,14 @@ class TestBackupUiConfiguration(TransactionCase):
     def test_restore_menu_is_restricted(self):
         menu = self.env.ref('backup_versatile.menu_restore_backup')
         self.assertTrue(menu.group_ids)
+
+    def test_attempt_is_visible_in_the_backup_job_list(self):
+        arch = self.env.ref('backup_versatile.view_backup_job_list').arch
+        self.assertIn('<field name="attempt"/>', arch)
+
+    def test_retried_filter_and_attempt_grouping_are_available(self):
+        arch = self.env.ref('backup_versatile.view_backup_job_search').arch
+        self.assertIn('name="retried"', arch)
+        self.assertIn("[('attempt',", arch)
+        self.assertIn(", 1)]", arch)
+        self.assertIn("'group_by': 'attempt'", arch)
