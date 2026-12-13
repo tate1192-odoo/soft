@@ -41,6 +41,16 @@ other's file::
 The stamp is UTC like every other timestamp on the record, so a filename can be
 matched against the job list without applying the server's UTC offset.
 
+If a generated name is already taken — an artifact recorded for one of the
+configured providers, or a file the local directory already holds from a run
+that died before recording one — ``_2``, ``_3``… is appended, so the suffix
+never has to absorb the attempt counter's meaning.
+
+Retrying is claimed atomically: the job is moved from ``error``/``warning`` to
+``running`` and the attempt bumped in one conditional statement, so a second
+click (or a second worker) is rejected instead of running the same dump twice
+under the same name.
+
 Providers
 =========
 
