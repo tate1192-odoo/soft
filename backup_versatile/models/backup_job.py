@@ -49,6 +49,8 @@ _ENCRYPTION_CHUNK_INDEX = struct.Struct('<Q')
 _ENCRYPTION_AAD = struct.Struct('<IQII')
 _PG_STDERR_LIMIT = 64 * 1024
 _FILENAME_MAX_BYTES = 255
+# Upper bound for the ``_2``, ``_3``… suffixes added when a name is taken.
+_FILENAME_SUFFIX_LIMIT = 100
 
 
 class BackupJob(models.Model):
@@ -454,7 +456,60 @@ class BackupJob(models.Model):
             stem, extension = os.path.splitext(filename)
             filename = '%s_%s%s' % (stem, '_'.join(suffix), extension)
 
-        return self._sanitize_filename(filename)
+        return self._unique_backup_filename(self._sanitize_filename(filename))
+
+    def _unique_backup_filename(self, filename):
+        """Return ``filename``, suffixed ``_2``, ``_3``… in case it is taken.
+
+        Second belt next to the atomic retry claim. The claim stops two runs of
+        the same job row, but a generated name can still be in use: an artifact
+        recorded by an earlier run, or a file the local provider already holds
+        from a run that died before recording one. The suffix keeps the attempt
+        counter clean, so ``{attempt}`` in the template keeps meaning what it
+        says.
+        """
+        if not self._filename_is_taken(filename):
+            return filename
+
+        stem, extension = os.path.splitext(filename)
+        for index in range(2, _FILENAME_SUFFIX_LIMIT):
+            candidate = f'{stem}_{index}{extension}'
+            if not self._filename_is_taken(candidate):
+                return candidate
+
+        raise UserError(self.env._(
+            'Could not find a free backup filename for %s.', filename,
+        ))
+
+    def _filename_is_taken(self, filename):
+        """True when one of this configuration's targets already holds ``name``.
+
+        Providers expose no common "object exists" call, so only what the
+        module itself records is checked: the durable ``backup.artifact`` rows
+        and, for the local provider, the target directory on disk.
+        """
+        if not filename:
+            return False
+        providers = self.config_id.all_providers
+        for provider in providers:
+            if self._artifact_holds_filename(provider, filename):
+                return True
+            if provider._name == 'backup.provider.local':
+                target_dir = provider._get_target_directory()
+                if target_dir and os.path.exists(
+                    os.path.join(target_dir, filename)
+                ):
+                    return True
+        return False
+
+    def _artifact_holds_filename(self, provider, filename):
+        """Check the durable artifact registry for this provider and name."""
+        return bool(self.env['backup.artifact'].sudo().search_count([
+            ('active', '=', True),
+            ('provider_model', '=', provider._name),
+            ('provider_id', '=', provider.id),
+            ('filename', '=', filename),
+        ], limit=1))
 
     def _sanitize_filename(self, filename):
         """Sanitize and validate a single backup filename."""
@@ -1628,28 +1683,69 @@ class BackupJob(models.Model):
             ))
 
     def retry_backup(self):
-        """Retry a failed backup job."""
+        """Retry a failed backup job.
+
+        Ownership is taken with one conditional ``UPDATE`` (``_claim_for_retry``)
+        instead of "read the status, then write it". Two requests that both see
+        ``error`` — a double click, two workers — used to reset the row to
+        ``pending``/``attempt + 1`` independently and then generate the same
+        ``_r2`` filename inside the same second, so the second run overwrote
+        the first one's upload.
+        """
         self._assert_backup_admin()
         self.ensure_one()
-        
-        if self.status not in ['error', 'warning']:
-            raise UserError("Can only retry failed or warning backups")
-        
-        # Reset job status. The attempt counter goes up so the regenerated
-        # filename differs from the previous attempt's file.
-        self.write({
-            'status': 'pending',
-            'attempt': (self.attempt or 1) + 1,
-            'end_time': False,
-            'error_message': False,
-            'log_entries': False,
-            'provider_results': False,
-            'verification_status': 'not_verified',
-            'verification_details': False,
-        })
-        
+
+        if not self._claim_for_retry():
+            if self.status in ('pending', 'running'):
+                raise UserError(self.env._(
+                    'This backup job is already running or was retried '
+                    'moments ago. Refresh the view and check its status '
+                    'before retrying.'
+                ))
+            raise UserError(self.env._(
+                'Can only retry failed or warning backups.'
+            ))
+
         # Process the backup
         return self._process_backup()
+
+    def _claim_for_retry(self):
+        """Atomically move a failed job to ``running`` and bump ``attempt``.
+
+        Returns ``True`` when this transaction won the claim and ``False`` when
+        the row was no longer ``error``/``warning``. The ``UPDATE`` is the only
+        decision point: a concurrent retry blocks on the row lock until the
+        winner's first ``_commit_progress()`` releases it, then re-evaluates the
+        ``WHERE`` clause against ``status = 'running'`` and matches no row.
+
+        A caller whose ORM cache still shows ``error`` therefore cannot win:
+        the status read in ``retry_backup`` only picks the error message, the
+        database decides whether the claim is granted.
+        """
+        self.ensure_one()
+        # Any pending ORM write in this transaction (a test setting the status,
+        # an RPC that just failed the job) must be visible to the raw UPDATE.
+        self.env.flush_all()
+        self.env.cr.execute(
+            """
+            UPDATE backup_job
+               SET status = 'running',
+                   attempt = attempt + 1,
+                   end_time = NULL,
+                   error_message = NULL,
+                   log_entries = NULL,
+                   provider_results = NULL,
+                   verification_status = 'not_verified',
+                   verification_details = NULL
+             WHERE id = %s
+               AND status IN ('error', 'warning')
+            RETURNING attempt
+            """,
+            (self.id,),
+        )
+        claimed = self.env.cr.fetchone() is not None
+        self.invalidate_recordset()
+        return claimed
     
     def view_provider_results(self):
         """View detailed provider results."""

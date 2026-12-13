@@ -365,6 +365,12 @@ msgid "Bucket name (S3) or container (Azure) or remote path"
 msgstr "Bucket adı (S3) veya kapsayıcı (Azure) ya da uzak yol"
 
 #. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_job.py:0
+msgid "Can only retry failed or warning backups."
+msgstr "Yalnızca başarısız veya uyarı durumundaki yedekler yeniden denenebilir."
+
+#. module: backup_versatile
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_restore_wizard_form
 msgid "Cancel"
 msgstr "İptal"
@@ -519,6 +525,12 @@ msgstr "Dosya adını yukarıdaki listeden kopyalayın"
 #: code:addons/backup_versatile/wizard/backup_restore_wizard.py:0
 msgid "Corrupt entry in ZIP backup: %s"
 msgstr "Yedek ZIP dosyasında bozuk öğe: %s"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_job.py:0
+msgid "Could not find a free backup filename for %s."
+msgstr "Şu dosya için boş bir yedek adı bulunamadı: %s"
 
 #. module: backup_versatile
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form
@@ -1996,6 +2008,12 @@ msgstr "Sağlayıcıları Sına"
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_provider_cloud_form
 msgid "Test Results"
 msgstr "Test Sonuçları"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_job.py:0
+msgid "This backup job is already running or was retried moments ago. Refresh the view and check its status before retrying."
+msgstr "Bu yedek işi zaten çalışıyor veya az önce yeniden denendi. Görünümü yenileyip durumunu kontrol edin, sonra tekrar deneyin."
 
 #. module: backup_versatile
 #: model_terms:ir.ui.view,arch_db:backup_versatile.view_backup_config_form

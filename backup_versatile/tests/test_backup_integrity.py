@@ -3,6 +3,7 @@ import datetime
 import io
 import json
 import os
+import shutil
 import struct
 import tempfile
 import time
@@ -571,6 +572,61 @@ class TestBackupIntegrity(TransactionCase):
             job.retry_backup()
         self.assertEqual(job.attempt, 2)
 
+    def test_second_retry_is_refused_while_the_first_is_running(self):
+        job = self._persisted_job()
+        job.write({'status': 'error'})
+        runs = []
+        with patch.object(
+            type(job), '_process_backup', lambda *a, **k: runs.append(1),
+        ):
+            job.retry_backup()
+            with self.assertRaises(UserError):
+                job.retry_backup()
+        # The refused click must not start a second dump/upload.
+        self.assertEqual(len(runs), 1)
+        self.assertEqual(job.attempt, 2)
+        self.assertEqual(job.status, 'running')
+
+    def test_stale_cache_loses_the_claim_to_the_database(self):
+        job = self._persisted_job()
+        job.write({'status': 'error'})
+        self.env.flush_all()
+        # Another worker already claimed the row and committed. This request's
+        # cache still reads 'error', exactly like the double-click race.
+        self.env.cr.execute(
+            "UPDATE backup_job SET status = 'running', attempt = 2 WHERE id = %s",
+            (job.id,),
+        )
+        self.assertEqual(job.status, 'error')
+        self.assertFalse(job._claim_for_retry())
+        self.assertEqual(job.status, 'running')
+        self.assertEqual(job.attempt, 2)
+
+    def test_claim_refuses_a_job_that_is_not_failed(self):
+        job = self._persisted_job()
+        job.write({'status': 'success'})
+        self.assertFalse(job._claim_for_retry())
+        self.assertEqual(job.status, 'success')
+        self.assertEqual(job.attempt, 1)
+
+    def test_claim_clears_the_previous_attempt_output(self):
+        job = self._persisted_job()
+        job.write({
+            'status': 'error',
+            'error_message': 'disk full',
+            'log_entries': 'old log',
+            'provider_results': '{"old": true}',
+            'verification_status': 'failed',
+            'verification_details': 'old details',
+        })
+        self.assertTrue(job._claim_for_retry())
+        self.assertEqual(job.status, 'running')
+        self.assertFalse(job.error_message)
+        self.assertFalse(job.log_entries)
+        self.assertFalse(job.provider_results)
+        self.assertEqual(job.verification_status, 'not_verified')
+        self.assertFalse(job.verification_details)
+
     def test_attempt_variable_is_usable_in_the_template(self):
         job = self._persisted_job('{database}-a{attempt}.{format}')
         fixed = datetime.datetime(2026, 11, 28, 12, 13, 14)
@@ -585,6 +641,66 @@ class TestBackupIntegrity(TransactionCase):
         filename = job._generate_backup_filename()
         self.assertIn('test_db_%d_' % job.id, filename)
         self.assertTrue(filename.endswith('.zip'))
+
+    def _job_with_local_provider(self, directory):
+        provider = self.env['backup.provider.local'].create({
+            'name': 'collision provider',
+            'backup_directory': directory,
+            'create_subdirectories': False,
+            'check_disk_space': False,
+        })
+        config = self.env['backup.config'].create({
+            'name': 'collision config',
+            'database_name': 'test_db',
+            'backup_format': 'zip',
+            'backup_name_template': '{database}_{timestamp}_{job}.{format}',
+            'active': False,
+            'local_provider_ids': [(6, 0, provider.ids)],
+        })
+        job = self.env['backup.job'].create({
+            'config_id': config.id,
+            'database_name': 'test_db',
+            'backup_format': 'zip',
+        })
+        return job, config, provider
+
+    def test_filename_held_by_an_artifact_gets_a_numeric_suffix(self):
+        directory = tempfile.mkdtemp(prefix='bv_collision_')
+        self.addCleanup(shutil.rmtree, directory, ignore_errors=True)
+        job, config, provider = self._job_with_local_provider(directory)
+
+        fixed = datetime.datetime(2026, 11, 28, 12, 13, 14)
+        fake_module, _seen = self._frozen_clock(fixed)
+        with patch.object(backup_job_module, 'datetime', fake_module):
+            base_name = job._generate_backup_filename()
+            self.env['backup.artifact'].create({
+                'config_id': config.id,
+                'provider_model': provider._name,
+                'provider_id': provider.id,
+                'filename': base_name,
+            })
+            suffixed = job._generate_backup_filename()
+
+        stem, extension = os.path.splitext(base_name)
+        self.assertEqual(suffixed, f'{stem}_2{extension}')
+
+    def test_file_already_in_the_local_directory_gets_a_numeric_suffix(self):
+        directory = tempfile.mkdtemp(prefix='bv_collision_')
+        self.addCleanup(shutil.rmtree, directory, ignore_errors=True)
+        job, _config, _provider = self._job_with_local_provider(directory)
+
+        fixed = datetime.datetime(2026, 11, 28, 12, 13, 14)
+        fake_module, _seen = self._frozen_clock(fixed)
+        with patch.object(backup_job_module, 'datetime', fake_module):
+            base_name = job._generate_backup_filename()
+            # A run that died after publishing but before recording the
+            # artifact leaves the file behind; the next attempt must not
+            # overwrite it.
+            open(os.path.join(directory, base_name), 'wb').close()
+            suffixed = job._generate_backup_filename()
+
+        stem, extension = os.path.splitext(base_name)
+        self.assertEqual(suffixed, f'{stem}_2{extension}')
 
     def test_invalid_filename_templates_are_rejected(self):
         job = self._persisted_job()
