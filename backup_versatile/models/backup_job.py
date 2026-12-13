@@ -477,9 +477,9 @@ class BackupJob(models.Model):
             if not self._filename_is_taken(candidate):
                 return candidate
 
-        raise UserError(
-            f'Could not find a free backup filename for {filename}.'
-        )
+        raise UserError(self.env._(
+            'Could not find a free backup filename for %s.', filename,
+        ))
 
     def _filename_is_taken(self, filename):
         """True when one of this configuration's targets already holds ``name``.
