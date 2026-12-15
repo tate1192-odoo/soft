@@ -32,7 +32,7 @@
                     <button name="action_won" type="object" string="Won" invisible="state != 'submitted'"/>
                     <button name="action_lost" type="object" string="Lost" invisible="state != 'submitted'"/>
                     <button name="action_cancel" type="object" string="Cancelled" invisible="state in ('won', 'lost', 'cancelled')"/>
-                    <button name="action_reset_draft" type="object" string="Back to Draft" invisible="state == 'draft'"/>
+                    <button name="action_reset_draft" type="object" string="Back to Draft" invisible="state != 'submitted'"/>
                     <field name="state" widget="statusbar" statusbar_visible="draft,ready,submitted,won"/>
                 </header>
                 <sheet>
@@ -59,6 +59,8 @@
                         <group>
                             <field name="authority_total"/>
                             <field name="bid_total"/>
+                            <field name="vat_amount"/>
+                            <field name="total_with_vat"/>
                             <field name="limit_value"/>
                             <field name="approximate_cost"/>
                             <field name="company_id" groups="base.group_multi_company"/>
@@ -91,7 +93,8 @@
                                 </list>
                             </field>
                             <button name="action_copy_prices_to_tender" type="object"
-                                    string="Write the prices on the tender" class="btn-secondary mt-2"/>
+                                    string="Write the prices on the tender" class="btn-secondary mt-2"
+                                    invisible="state not in ('draft', 'ready')"/>
                         </page>
                         <page string="Notes" name="notes">
                             <field name="note"/>

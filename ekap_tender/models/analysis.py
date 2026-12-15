@@ -38,13 +38,14 @@ class EkapAnalysis(models.Model):
         string="Profit and overhead",
         digits=(6, 4),
         default=lambda self: self.env["ekap.parameter"].get_value_or_false("ANALYSIS_PROFIT_OVERHEAD") or 0.0,
-        help="Rate added on top of the total of a public analysis (default: parameter "
-        "ANALYSIS_PROFIT_OVERHEAD = 25%). New unit prices use the caps of YİGŞ art.22 "
-        "instead.",
+        help="Rate added on top of the total of a public or company analysis "
+        "(default: parameter ANALYSIS_PROFIT_OVERHEAD = 25%). Not used for new "
+        "unit prices: those read NEW_UNIT_PRICE_PROFIT and "
+        "NEW_UNIT_PRICE_OVERHEAD (YİGŞ art.22).",
     )
     line_ids = fields.One2many("ekap.analysis.line", "analysis_id", string="Inputs")
-    total_without_profit = fields.Monetary(compute="_compute_totals", store=True, string="Total without profit")
-    total_amount = fields.Monetary(compute="_compute_totals", store=True, string="Analysis amount")
+    total_without_profit = fields.Monetary(compute="_compute_totals", string="Total without profit")
+    total_amount = fields.Monetary(compute="_compute_totals", string="Analysis amount")
     currency_id = fields.Many2one(
         "res.currency", related="company_id.currency_id", string="Currency"
     )
@@ -59,12 +60,23 @@ class EkapAnalysis(models.Model):
         "The same analysis code cannot be defined twice.",
     )
 
-    @api.depends("line_ids.price_subtotal", "profit_overhead_rate")
+    @api.depends("kind", "company_id", "line_ids.price_subtotal", "profit_overhead_rate")
     def _compute_totals(self):
+        Params = self.env["ekap.parameter"]
         for analysis in self:
             without_profit = sum(analysis.line_ids.mapped("price_subtotal"))
             analysis.total_without_profit = without_profit
-            analysis.total_amount = without_profit * (1.0 + analysis.profit_overhead_rate)
+            if analysis.kind == "new_unit_price":
+                profit = Params.get_value_or_false(
+                    "NEW_UNIT_PRICE_PROFIT", company=analysis.company_id
+                )
+                overhead = Params.get_value_or_false(
+                    "NEW_UNIT_PRICE_OVERHEAD", company=analysis.company_id
+                )
+                rate = (profit or 0.0) + (overhead or 0.0)
+            else:
+                rate = analysis.profit_overhead_rate
+            analysis.total_amount = without_profit * (1.0 + rate)
 
 
 class EkapAnalysisLine(models.Model):
@@ -86,6 +98,15 @@ class EkapAnalysisLine(models.Model):
     currency_id = fields.Many2one(related="analysis_id.currency_id", string="Currency")
     company_id = fields.Many2one(related="analysis_id.company_id", store=True, index=True)
     note = fields.Char()
+
+    _quantity_non_negative = models.Constraint(
+        "CHECK(quantity >= 0)",
+        "The quantity cannot be negative.",
+    )
+    _unit_price_non_negative = models.Constraint(
+        "CHECK(unit_price >= 0)",
+        "The unit price cannot be negative.",
+    )
 
     @api.depends("quantity", "unit_price")
     def _compute_subtotal(self):
