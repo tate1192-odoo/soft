@@ -33,7 +33,7 @@
                 <field name="master_product_id"/>
                 <field name="master_order_delivery"/>
             </xpath>
-            <xpath expr="//field[@name='payment_term_id']" position="after">
+            <xpath expr="//field[@name='payment_term_id']" position="replace">
                 <field name="master_payment_method"/>
                 <field name="incoterm" options="{'no_open': True, 'no_create': True}"/>
                 <field name="sale_bank_id"/>
