@@ -1,7 +1,4 @@
 {
-  "backup_versatile/models/backup_config.py": 1,
-  "backup_versatile/models/backup_provider_cloud.py": 1,
-  "backup_versatile/wizard/backup_restore_wizard.py": 1,
   "ekap_tender/models/analysis.py": 11,
   "ekap_tender/models/bid.py": 16,
   "ekap_tender/models/calculation/labor.py": 2,

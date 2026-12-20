@@ -816,67 +816,18 @@ class BackupRestoreWizard(models.TransientModel):
         tmp_dir = None
         staging_database = None
         staged_filestore = None
-        restore = None
-        database_state = None
-        filestore_state = None
 
         try:
             tmp_dir = tempfile.mkdtemp(prefix="backup_restore_")
             self.env["backup.job"]._mark_temp_dir_owner(tmp_dir)
             self._log(f"Created temp dir: {tmp_dir}")
 
-            dl_path = os.path.join(tmp_dir, selected_backup)
-            self._log(f"Downloading {selected_backup} from {provider.name}...")
-            result = provider.download_backup(selected_backup, dl_path)
-            if not result.get("success"):
-                raise UserError(
-                    _("Download failed: %s") % (result.get("message", "Unknown error"))
-                )
-
-            if not os.path.isfile(dl_path):
-                # rclone's "copy" may not preserve the filename.  Ignore the
-                # owner marker and require one unambiguous downloaded file.
-                candidates = [
-                    os.path.join(tmp_dir, name)
-                    for name in os.listdir(tmp_dir)
-                    if name != self.env["backup.job"]._TEMP_OWNER_MARKER
-                    and os.path.isfile(os.path.join(tmp_dir, name))
-                ]
-                if len(candidates) != 1:
-                    raise UserError(
-                        _("Download did not produce exactly one readable backup file.")
-                    )
-                dl_path = candidates[0]
-            if not os.path.isfile(dl_path) or os.path.getsize(dl_path) == 0:
-                raise UserError(_("Downloaded backup file is missing or empty."))
-            self._log(f"Downloaded: {dl_path}")
-
-            if self.backup_is_encrypted:
-                if not self.encryption_key:
-                    raise UserError(
-                        _(
-                            "Backup is marked as encrypted but no encryption "
-                            "key provided."
-                        )
-                    )
-                self._log("Decrypting...")
-                from odoo.addons.backup_versatile.models.backup_job import BackupJob
-
-                dec_path = os.path.join(
-                    tmp_dir,
-                    "decrypted_{}".format(selected_backup.replace(".enc", "")),
-                )
-                BackupJob.decrypt_backup_file(dl_path, dec_path, self.encryption_key)
-                dl_path = dec_path
-                if not os.path.isfile(dl_path) or os.path.getsize(dl_path) == 0:
-                    raise UserError(_("Decrypted backup file is missing or empty."))
-                self._log("Decrypted successfully")
-
+            dl_path = self._download_restore_archive(provider, selected_backup, tmp_dir)
             # This includes CRC/testzip, manifest validation, safe extraction
             # and pg_restore --list.  No target operation may precede it.
             restore = self._prepare_restore(dl_path, tmp_dir)
             staged_filestore = restore["filestore"]
-            self._log("Backup format validated: {}".format(restore["method"].upper()))
+            self._log(f"Backup format validated: {restore['method'].upper()}")
 
             target_exists = self._database_exists(self.target_database)
             if target_exists and not self.drop_existing:
@@ -889,79 +840,16 @@ class BackupRestoreWizard(models.TransientModel):
                 )
 
             staging_database = self._scratch_database_name("restore")
-            self._log(f"Creating fresh staging database: {staging_database}")
-            self._create_database(staging_database)
-            self._restore_staging_database(staging_database, restore)
-            self._log("Staging restore succeeded; verifying database...")
-            self._verify_staging_database(staging_database)
-
-            if self.neutralize_database:
-                self._log("Neutralizing staging database with Odoo helper...")
-                self._neutralize_staging_database(staging_database)
-                self._log("Staging database neutralized")
-
-            target_filestore = config.filestore(self.target_database)
-            os.makedirs(os.path.dirname(target_filestore), mode=0o700, exist_ok=True)
-
-            self._log(f"Cutting over to target database: {self.target_database}")
-            database_state = self._database_cutover(
-                staging_database,
-                self.target_database,
-                target_exists,
+            self._restore_staging_copy(staging_database, restore)
+            database_state, filestore_state = self._cut_over_to_target(
+                staging_database, staged_filestore, target_exists
             )
-
-            try:
-                filestore_state = self._swap_filestore(
-                    staged_filestore,
-                    target_filestore,
-                )
-            except Exception as filestore_exc:
-                # _swap_filestore first restores the filesystem itself.  The
-                # database names must then be restored as well.
-                self._rollback_database_cutover(
-                    database_state,
-                    staging_database,
-                    self.target_database,
-                )
-                raise UserError(
-                    _("Filestore cutover failed; database restore was rolled back: %s")
-                    % filestore_exc
-                ) from filestore_exc
-
-            staged_filestore = None
+            # The staging names now belong to the target (or its rollback);
+            # only the rollback copies are left to remove.
             staging_database = None
-            self._log("Filestore cutover completed")
+            staged_filestore = None
 
-            # The old target is no longer needed.  Cleanup failures are logged
-            # but cannot turn a successful cutover into a reported failure.
-            if database_state["old_moved"]:
-                try:
-                    self._drop_database(database_state["rollback_database"])
-                except Exception as exc:
-                    _logger.warning(
-                        "Could not remove rollback database %s: %s",
-                        database_state["rollback_database"],
-                        exc,
-                    )
-                    self._log(
-                        "WARNING: rollback database was retained: {}".format(
-                            database_state["rollback_database"]
-                        )
-                    )
-            if filestore_state["old_moved"]:
-                try:
-                    shutil.rmtree(filestore_state["rollback_filestore"])
-                except Exception as exc:
-                    _logger.warning(
-                        "Could not remove rollback filestore %s: %s",
-                        filestore_state["rollback_filestore"],
-                        exc,
-                    )
-                    self._log(
-                        "WARNING: rollback filestore was retained: {}".format(
-                            filestore_state["rollback_filestore"]
-                        )
-                    )
+            self._remove_replaced_target(database_state, filestore_state)
 
             self.state = "done"
             self._log("Restore completed successfully!")
@@ -971,8 +859,7 @@ class BackupRestoreWizard(models.TransientModel):
                 "params": {
                     "title": "Restore Successful",
                     "message": (
-                        f'Database "{self.target_database}" restored '
-                        "successfully."
+                        f'Database "{self.target_database}" restored successfully.'
                     ),
                     "type": "success",
                     "sticky": True,
@@ -987,28 +874,157 @@ class BackupRestoreWizard(models.TransientModel):
             raise UserError(_("Restore failed: %s") % exc) from exc
 
         finally:
-            # A failed cutover may have moved the new DB back to its staging
-            # name.  A successful one set staging_database to None above.
-            if staging_database:
-                try:
-                    self._drop_database(staging_database)
-                except Exception as exc:
-                    _logger.warning(
-                        "Could not remove staging database %s: %s",
-                        staging_database,
-                        exc,
-                    )
-            if staged_filestore and os.path.lexists(staged_filestore):
-                try:
-                    shutil.rmtree(staged_filestore, ignore_errors=True)
-                except Exception as exc:
-                    _logger.warning(
-                        "Could not remove staged filestore %s: %s",
-                        staged_filestore,
-                        exc,
-                    )
-            if tmp_dir and os.path.exists(tmp_dir):
-                shutil.rmtree(tmp_dir, ignore_errors=True)
+            self._discard_restore_leftovers(staging_database, staged_filestore, tmp_dir)
+
+    def _download_restore_archive(self, provider, selected_backup, tmp_dir):
+        """Download the archive into ``tmp_dir`` and decrypt it when marked."""
+        dl_path = os.path.join(tmp_dir, selected_backup)
+        self._log(f"Downloading {selected_backup} from {provider.name}...")
+        result = provider.download_backup(selected_backup, dl_path)
+        if not result.get("success"):
+            raise UserError(
+                _("Download failed: %s") % (result.get("message", "Unknown error"))
+            )
+
+        if not os.path.isfile(dl_path):
+            # rclone's "copy" may not preserve the filename.  Ignore the
+            # owner marker and require one unambiguous downloaded file.
+            candidates = [
+                os.path.join(tmp_dir, name)
+                for name in os.listdir(tmp_dir)
+                if name != self.env["backup.job"]._TEMP_OWNER_MARKER
+                and os.path.isfile(os.path.join(tmp_dir, name))
+            ]
+            if len(candidates) != 1:
+                raise UserError(
+                    _("Download did not produce exactly one readable backup file.")
+                )
+            dl_path = candidates[0]
+        if not os.path.isfile(dl_path) or os.path.getsize(dl_path) == 0:
+            raise UserError(_("Downloaded backup file is missing or empty."))
+        self._log(f"Downloaded: {dl_path}")
+
+        if not self.backup_is_encrypted:
+            return dl_path
+        if not self.encryption_key:
+            raise UserError(
+                _("Backup is marked as encrypted but no encryption key provided.")
+            )
+        self._log("Decrypting...")
+        from odoo.addons.backup_versatile.models.backup_job import BackupJob
+
+        dec_path = os.path.join(
+            tmp_dir,
+            "decrypted_{}".format(selected_backup.replace(".enc", "")),
+        )
+        BackupJob.decrypt_backup_file(dl_path, dec_path, self.encryption_key)
+        if not os.path.isfile(dec_path) or os.path.getsize(dec_path) == 0:
+            raise UserError(_("Decrypted backup file is missing or empty."))
+        self._log("Decrypted successfully")
+        return dec_path
+
+    def _restore_staging_copy(self, staging_database, restore):
+        """Create the staging database, restore into it, verify and neutralize."""
+        self._log(f"Creating fresh staging database: {staging_database}")
+        self._create_database(staging_database)
+        self._restore_staging_database(staging_database, restore)
+        self._log("Staging restore succeeded; verifying database...")
+        self._verify_staging_database(staging_database)
+
+        if self.neutralize_database:
+            self._log("Neutralizing staging database with Odoo helper...")
+            self._neutralize_staging_database(staging_database)
+            self._log("Staging database neutralized")
+
+    def _cut_over_to_target(self, staging_database, staged_filestore, target_exists):
+        """Rename the verified staging copy to target and swap its filestore.
+
+        When the filestore swap fails the database cutover is rolled back, so
+        the caller's ``finally`` can clean up the staging copy again.
+        """
+        target_filestore = config.filestore(self.target_database)
+        os.makedirs(os.path.dirname(target_filestore), mode=0o700, exist_ok=True)
+
+        self._log(f"Cutting over to target database: {self.target_database}")
+        database_state = self._database_cutover(
+            staging_database,
+            self.target_database,
+            target_exists,
+        )
+        try:
+            filestore_state = self._swap_filestore(staged_filestore, target_filestore)
+        except Exception as filestore_exc:
+            # _swap_filestore first restores the filesystem itself.  The
+            # database names must then be restored as well.
+            self._rollback_database_cutover(
+                database_state,
+                staging_database,
+                self.target_database,
+            )
+            raise UserError(
+                _("Filestore cutover failed; database restore was rolled back: %s")
+                % filestore_exc
+            ) from filestore_exc
+
+        self._log("Filestore cutover completed")
+        return database_state, filestore_state
+
+    def _remove_replaced_target(self, database_state, filestore_state):
+        """Remove the replaced target; cleanup failures are logged, not raised.
+
+        The old target is no longer needed after a successful cutover, so a
+        failure here cannot turn the restore into a reported error.
+        """
+        if database_state["old_moved"]:
+            rollback_database = database_state["rollback_database"]
+            try:
+                self._drop_database(rollback_database)
+            except Exception as exc:
+                _logger.warning(
+                    "Could not remove rollback database %s: %s",
+                    rollback_database,
+                    exc,
+                )
+                self._log(
+                    f"WARNING: rollback database was retained: {rollback_database}"
+                )
+        if filestore_state["old_moved"]:
+            rollback_filestore = filestore_state["rollback_filestore"]
+            try:
+                shutil.rmtree(rollback_filestore)
+            except Exception as exc:
+                _logger.warning(
+                    "Could not remove rollback filestore %s: %s",
+                    rollback_filestore,
+                    exc,
+                )
+                self._log(
+                    f"WARNING: rollback filestore was retained: {rollback_filestore}"
+                )
+
+    def _discard_restore_leftovers(self, staging_database, staged_filestore, tmp_dir):
+        """Drop/remove whatever a failed or interrupted restore left behind."""
+        # A failed cutover may have moved the new DB back to its staging name.
+        if staging_database:
+            try:
+                self._drop_database(staging_database)
+            except Exception as exc:
+                _logger.warning(
+                    "Could not remove staging database %s: %s",
+                    staging_database,
+                    exc,
+                )
+        if staged_filestore and os.path.lexists(staged_filestore):
+            try:
+                shutil.rmtree(staged_filestore, ignore_errors=True)
+            except Exception as exc:
+                _logger.warning(
+                    "Could not remove staged filestore %s: %s",
+                    staged_filestore,
+                    exc,
+                )
+        if tmp_dir and os.path.exists(tmp_dir):
+            shutil.rmtree(tmp_dir, ignore_errors=True)
 
     # ── Helpers ─────────────────────────────────────────────────────────
 
