@@ -16,6 +16,17 @@ from .backup_secret import secret_field, secret_storage_field
 
 _logger = logging.getLogger(__name__)
 
+# rclone reads backend credentials from RCLONE_<BACKEND>_<OPTION> environment
+# variables; map each cloud service to its (user, secret) variable names.
+RCLONE_SECRET_ENV_VARS = {
+    "s3": ("RCLONE_S3_ACCESS_KEY_ID", "RCLONE_S3_SECRET_ACCESS_KEY"),
+    "aws_s3": ("RCLONE_S3_ACCESS_KEY_ID", "RCLONE_S3_SECRET_ACCESS_KEY"),
+    "b2": ("RCLONE_B2_ACCOUNT", "RCLONE_B2_KEY"),
+    "gcs": ("RCLONE_GCS_CLIENT_ID", "RCLONE_GCS_CLIENT_SECRET"),
+    "azure": ("RCLONE_AZUREBLOB_ACCOUNT", "RCLONE_AZUREBLOB_KEY"),
+    "webdav": ("RCLONE_WEBDAV_USER", "RCLONE_WEBDAV_PASS"),
+}
+
 try:
     import boto3  # noqa: F401  (probe only: the calls import boto3 as b3)
 
@@ -227,39 +238,20 @@ class BackupProviderCloud(models.Model):
         Secrets are passed through the environment rather than CLI flags so
         they are not exposed in the process table (``/proc/<pid>/cmdline`` is
         world-readable on Linux). rclone reads backend options from
-        ``RCLONE_<BACKEND>_<OPTION>`` env vars.
+        ``RCLONE_<BACKEND>_<OPTION>`` env vars, mapped per service in
+        ``RCLONE_SECRET_ENV_VARS``.
         """
-        env = {}
         if self.use_custom_remote and self.custom_remote_name:
-            return env  # auth lives in the pre-configured remote (rclone.conf)
-        service = self.cloud_service
-        user = self.access_key_id or ""
-        secret = self.secret_access_key or ""
-        if service in ("s3", "aws_s3"):
-            if user:
-                env["RCLONE_S3_ACCESS_KEY_ID"] = user
-            if secret:
-                env["RCLONE_S3_SECRET_ACCESS_KEY"] = secret
-        elif service == "b2":
-            if user:
-                env["RCLONE_B2_ACCOUNT"] = user
-            if secret:
-                env["RCLONE_B2_KEY"] = secret
-        elif service == "gcs":
-            if user:
-                env["RCLONE_GCS_CLIENT_ID"] = user
-            if secret:
-                env["RCLONE_GCS_CLIENT_SECRET"] = secret
-        elif service == "azure":
-            if user:
-                env["RCLONE_AZUREBLOB_ACCOUNT"] = user
-            if secret:
-                env["RCLONE_AZUREBLOB_KEY"] = secret
-        elif service == "webdav":
-            if user:
-                env["RCLONE_WEBDAV_USER"] = user
-            if secret:
-                env["RCLONE_WEBDAV_PASS"] = secret
+            return {}  # auth lives in the pre-configured remote (rclone.conf)
+        env = {}
+        variable_names = RCLONE_SECRET_ENV_VARS.get(self.cloud_service)
+        if not variable_names:
+            return env
+        user_var, secret_var = variable_names
+        if self.access_key_id:
+            env[user_var] = self.access_key_id
+        if self.secret_access_key:
+            env[secret_var] = self.secret_access_key
         return env
 
     def _run_rclone(self, cmd):
