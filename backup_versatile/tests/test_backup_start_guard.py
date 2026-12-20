@@ -85,7 +85,8 @@ class TestBackupStartGuard(TransactionCase):
             job = config.with_context(manual_execution=False).create_backup()
 
         process.assert_not_called()
-        self.assertEqual(job, running)
+        self.assertEqual(job.id, running.id)
+        self.assertEqual(job.status, "running")
         self.assertEqual(self.Job.search_count([("config_id", "=", config.id)]), 1)
 
     def test_start_takes_the_config_advisory_lock(self):

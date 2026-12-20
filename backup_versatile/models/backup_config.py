@@ -2,8 +2,9 @@ import datetime
 import json
 import logging
 import re
+import types
 
-from odoo import api, fields, models
+from odoo import api, fields, models, sql_db
 from odoo.exceptions import AccessDenied, UserError, ValidationError
 from odoo.tools import SQL
 
@@ -278,7 +279,8 @@ class BackupConfig(models.Model):
         tabs, the scheduled action racing a manual run) until the winner's
         transaction commits. ``backup.job._commit_progress`` commits the new
         job row at the start of ``_process_backup``, before any dump begins,
-        so the loser's ``_get_running_backup_job`` check always sees the row.
+        so the loser is released only after the winner's row is visible to a
+        fresh transaction (see ``_find_running_backup_job_id``).
         """
         self.ensure_one()
         # Pending ORM writes of this transaction must be visible to SQL.
@@ -288,24 +290,50 @@ class BackupConfig(models.Model):
             (f"backup_config:{self.id}",),
         )
 
-    def _get_running_backup_job(self):
-        """Return the job already in progress for this configuration, if any."""
-        return self.env["backup.job"].search(
+    def _find_running_backup_job_id(self):
+        """Return the id of the job in progress for this configuration, if any.
+
+        Odoo cursors run at REPEATABLE READ, so a request whose first query
+        ran before the winner committed its job row keeps reading a snapshot
+        without it even after the advisory lock is handed over. The ORM search
+        below covers uncommitted rows of this transaction (tests, a job just
+        claimed here); when it finds nothing, a fresh pooled connection reads
+        the committed state before the request is allowed to dump.
+        """
+        running_job = self.env["backup.job"].search(
             [
                 ("config_id", "=", self.id),
                 ("status", "in", ("pending", "running")),
             ],
             limit=1,
         )
+        if running_job:
+            return running_job.id
+        conn = sql_db.db_connect(self.env.cr.dbname)
+        with conn.cursor() as fresh_cr:
+            fresh_cr.execute(
+                SQL(
+                    "SELECT id FROM %s "
+                    "WHERE config_id = %s AND status IN ('pending', 'running') "
+                    "ORDER BY id LIMIT 1",
+                    SQL.identifier(self.env["backup.job"]._table),
+                    self.id,
+                )
+            )
+            row = fresh_cr.fetchone()
+        return row[0] if row else None
 
-    def _backup_already_running_response(self, running_job):
-        """Report ``running_job`` instead of starting a second dump.
+    def _backup_already_running_response(self, job_id):
+        """Report job ``job_id`` instead of starting a second dump.
 
         Manual callers get a warning notification; programmatic callers (the
-        scheduled action) get the job back and skip this cycle there.
+        scheduled action) get a small reference with the id and a ``running``
+        status and skip this cycle there. A full record is not handed back:
+        a job found only through the fresh connection is not visible in this
+        transaction's snapshot and would raise on first field read.
         """
         if not self.env.context.get("manual_execution", True):
-            return running_job
+            return types.SimpleNamespace(id=job_id, status="running")
         return {
             "type": "ir.actions.client",
             "tag": "display_notification",
@@ -315,7 +343,7 @@ class BackupConfig(models.Model):
                     "A backup is already running for this configuration "
                     "(job #%(job_id)s). Wait for it to finish before "
                     "starting another.",
-                    job_id=running_job.id,
+                    job_id=job_id,
                 ),
                 "type": "warning",
                 "sticky": False,
@@ -357,9 +385,9 @@ class BackupConfig(models.Model):
         # racing a manual run must not start a second pg_dump on the same DB.
         self._lock_backup_start()
         self.env["backup.job"]._cleanup_stuck_jobs()
-        running_job = self._get_running_backup_job()
-        if running_job:
-            return self._backup_already_running_response(running_job)
+        running_job_id = self._find_running_backup_job_id()
+        if running_job_id:
+            return self._backup_already_running_response(running_job_id)
 
         # Create backup job
         is_manual = self.env.context.get("manual_execution", True)

@@ -675,6 +675,28 @@ class TestBackupIntegrity(TransactionCase):
         self.assertEqual(job.attempt, 2)
         self.assertEqual(job.status, "running")
 
+    def test_retry_is_refused_while_another_job_runs_for_the_config(self):
+        job = self._persisted_job()
+        job.write({"status": "error"})
+        other = self.env["backup.job"].create(
+            {
+                "config_id": job.config_id.id,
+                "database_name": "test_db",
+                "backup_format": "zip",
+                "status": "running",
+            }
+        )
+        runs = []
+        with (
+            patch.object(type(job), "_process_backup", lambda *a, **k: runs.append(1)),
+            self.assertRaises(UserError),
+        ):
+            job.retry_backup()
+        # The retry must not start a second dump next to the running job.
+        self.assertEqual(runs, [])
+        self.assertEqual(job.status, "error")
+        self.assertEqual(other.status, "running")
+
     def test_stale_cache_loses_the_claim_to_the_database(self):
         job = self._persisted_job()
         job.write({"status": "error"})

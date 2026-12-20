@@ -51,6 +51,13 @@ _FILENAME_MAX_BYTES = 255
 # Upper bound for the ``_2``, ``_3``… suffixes added when a name is taken.
 _FILENAME_SUFFIX_LIMIT = 100
 
+# Namespace (first key) of the two-int advisory lock a live worker holds for
+# its job while the backup runs. Session-scoped on purpose: it survives the
+# mid-run commits of ``_commit_progress`` and PostgreSQL drops it when the
+# worker's connection dies, so the interrupted-job sweep can tell a slow but
+# live backup from a dead worker's leftover row.
+JOB_RUN_LOCK_NAMESPACE = 0x42564A42  # "BVJB"
+
 
 def _truncate_utf8(text, max_bytes):
     """Trim ``text`` to at most ``max_bytes`` UTF-8 bytes.
@@ -248,6 +255,56 @@ class BackupJob(models.Model):
     # alive) from the leftover of a killed worker (owner process gone).
     _TEMP_OWNER_MARKER = ".odoo_backup_owner"
 
+    def _acquire_run_lock(self):
+        """Mark this job as owned by a live worker for the whole run.
+
+        Session-scoped advisory lock: unlike the transaction lock in
+        ``backup.config._lock_backup_start`` it is not dropped by the
+        ``_commit_progress`` commits that happen during a backup, and
+        PostgreSQL releases it when the worker's connection dies. The
+        interrupted-job sweep (``_cleanup_stuck_jobs``) checks it, so a backup
+        that legitimately runs for many hours is not turned into an error (and
+        started a second time) by a second click or the daily cleanup.
+        """
+        self.ensure_one()
+        self.env.cr.execute(
+            "SELECT pg_advisory_lock(%s, %s)",
+            (JOB_RUN_LOCK_NAMESPACE, self.id),
+        )
+
+    def _release_run_lock(self):
+        """Release the liveness lock taken by ``_acquire_run_lock``."""
+        try:
+            self.env.cr.execute(
+                "SELECT pg_advisory_unlock(%s, %s)",
+                (JOB_RUN_LOCK_NAMESPACE, self.id),
+            )
+        except Exception as exc:
+            # An aborted transaction cannot send the unlock; never mask the
+            # original error that aborted it.
+            _logger.warning("Could not release backup run lock: %s", exc)
+
+    @api.model
+    def _live_run_lock_job_ids(self, job_ids):
+        """Return the job ids in ``job_ids`` whose run lock is still held."""
+        if not job_ids:
+            return set()
+        self.env.cr.execute(
+            """
+            SELECT objid::bigint
+              FROM pg_locks
+             WHERE locktype = 'advisory'
+               AND objsubid = 2
+               AND classid::bigint = %s
+               AND granted
+               AND objid::bigint = ANY(%s)
+               AND database = (SELECT oid FROM pg_database
+                                WHERE datname = current_database())
+            """,
+            (JOB_RUN_LOCK_NAMESPACE, list(job_ids)),
+        )
+        return {int(row[0]) for row in self.env.cr.fetchall()}
+
     def _process_backup(self):
         """
         Process the backup job.
@@ -256,7 +313,19 @@ class BackupJob(models.Model):
         Owns the lifecycle of the temporary directory end-to-end so the outer
         finally block can always clean it up, no matter where (or how) a
         nested step fails.
+
+        Holds the run lock for the whole call so the stuck-job sweep can tell
+        this live worker from a killed one.
         """
+        self.ensure_one()
+        self._acquire_run_lock()
+        try:
+            return self._process_backup_body()
+        finally:
+            self._release_run_lock()
+
+    def _process_backup_body(self):
+        """Run the backup; ``_process_backup`` owns the run lock around it."""
         self.ensure_one()
 
         # Safety net: remove leftover temp dirs from previous runs that were
@@ -913,9 +982,7 @@ class BackupJob(models.Model):
         if returncode:
             detail = stderr.decode("utf-8", errors="replace").strip()
             if detail:
-                raise UserError(
-                    f"pg_dump failed with exit code {returncode}: {detail}"
-                )
+                raise UserError(f"pg_dump failed with exit code {returncode}: {detail}")
             raise UserError(f"pg_dump failed with exit code {returncode}.")
 
     def _write_backup_zip(self, stream, dump_dir, db_name):
@@ -1773,21 +1840,30 @@ class BackupJob(models.Model):
 
     @api.model
     def _cleanup_stuck_jobs(self, max_age_hours=6, batch_limit=500):
-        """Mark backups left 'running'/'pending' long past their start as errors.
+        """Mark backups left 'running'/'pending' with no live worker as errors.
 
         ``_commit_progress`` makes an in-flight job visible even when the
         worker is killed, but nothing ever closes such a row: the UI would show
         a backup that never ends and the failure would never be reported.
-        Called from the daily cleanup cron (backup.config.cleanup_old_backups).
+        Called from the daily cleanup cron (backup.config.cleanup_old_backups)
+        and before a new start is decided.
+
+        A job whose worker still holds its run lock (``_acquire_run_lock``) is
+        alive however old its ``start_time`` is: it is skipped and closed by
+        its own worker. Only when no connection holds the lock — the worker
+        died and PostgreSQL dropped it — does the age cutoff turn the row into
+        an error that a new start may replace.
         """
         cutoff = fields.Datetime.now() - datetime.timedelta(hours=max_age_hours)
-        stuck = self.search(
+        candidates = self.search(
             [
                 ("status", "in", ("running", "pending")),
                 ("start_time", "<", cutoff),
             ],
             limit=batch_limit,
         )
+        live = self._live_run_lock_job_ids(candidates.ids)
+        stuck = candidates.filtered(lambda job: job.id not in live)
         for job in stuck:
             job.write(
                 {
@@ -1798,11 +1874,14 @@ class BackupJob(models.Model):
                     "system log and retry.",
                 }
             )
-            job._log(
-                f"Marked as failed: no completion within {max_age_hours} hour(s)."
-            )
+            job._log(f"Marked as failed: no completion within {max_age_hours} hour(s).")
         if stuck:
             _logger.warning("Marked %d interrupted backup job(s) as failed", len(stuck))
+        if live:
+            _logger.info(
+                "Kept %d backup job(s) open: their worker still holds the run lock",
+                len(live),
+            )
         return len(stuck)
 
     def _assert_backup_admin(self):
@@ -1826,6 +1905,25 @@ class BackupJob(models.Model):
         """
         self._assert_backup_admin()
         self.ensure_one()
+
+        # Same serialization as ``backup.config.create_backup``: without it a
+        # retry of an old failed job could start dumping the same database
+        # while another job of the configuration is still running. The lock is
+        # released by the retry's own first ``_commit_progress`` commit, after
+        # which the claimed row is visible to the next request.
+        config = self.config_id
+        config._lock_backup_start()
+        self.env["backup.job"]._cleanup_stuck_jobs()
+        running_job_id = config._find_running_backup_job_id()
+        if running_job_id and running_job_id != self.id:
+            raise UserError(
+                self.env._(
+                    "Another backup job (#%(job_id)s) is already running for "
+                    "this configuration. Wait for it to finish before "
+                    "retrying this one.",
+                    job_id=running_job_id,
+                )
+            )
 
         if not self._claim_for_retry():
             if self.status in ("pending", "running"):

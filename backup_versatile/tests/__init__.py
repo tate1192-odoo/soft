@@ -20,3 +20,4 @@ from . import test_key_management
 from . import test_secret_store
 from . import test_i18n
 from . import test_backup_start_guard
+from . import test_backup_start_concurrency

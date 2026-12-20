@@ -52,13 +52,21 @@ click (or a second worker) is rejected instead of running the same dump twice
 under the same name.
 
 Starts are serialized per configuration: a transaction advisory lock makes a
-double click, a second tab or the scheduled action racing a manual run wait for
-the first job's row to commit, then return that running job instead of starting
-a second ``pg_dump`` of the same database. A manual click gets a warning
-notification naming the job; the daily scheduled action skips the configuration
-for that cycle (and its retention waits for the running job to finish). A
-``running`` row older than six hours is closed as interrupted first, so a dead
-worker cannot block new backups.
+double click, a second tab, the scheduled action racing a manual run or a retry
+of an old failed job wait for the first decision to commit, then return (or
+refuse with) the running job instead of starting a second ``pg_dump`` of the
+same database. A manual click gets a warning notification naming the job; the
+daily scheduled action skips the configuration for that cycle (and its retention
+waits for the running job to finish).
+
+A running job holds a session advisory lock for as long as its worker is alive.
+The interrupted-job sweep (every six hours of age) skips jobs whose run lock is
+still held, so a genuinely long backup is not marked failed and duplicated by a
+second click; when the worker dies PostgreSQL drops the lock with its
+connection and the next sweep closes the row, letting a new start proceed.
+The "is a job already running?" check is also made against a fresh connection:
+Odoo cursors run at REPEATABLE READ, so a request whose snapshot predates the
+winner's commit would otherwise not see the row the lock was protecting.
 
 Providers
 =========
@@ -179,11 +187,12 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 256 test methods in twenty-two files: file filtering, encryption,
+``tests/`` holds 259 test methods in twenty-three files: file filtering, encryption,
 credential encryption at rest, key management, path safety, provider preflight,
 database preflight, the rclone
 command line, RPC security, the restore guard, restore safety, atomic uploads,
-backup integrity, backup start serialization, retention policy,
+backup integrity, backup start serialization (including two-connection
+concurrency on the start and run locks), retention policy,
 retention/artifact ownership, the paramiko SFTP session, ZIP verification,
 notifications, UI configuration and authorization scope. They run without a
 network or a remote server: the SFTP session and rclone are stubbed.
