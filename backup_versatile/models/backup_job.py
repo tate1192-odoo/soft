@@ -273,16 +273,34 @@ class BackupJob(models.Model):
         )
 
     def _release_run_lock(self):
-        """Release the liveness lock taken by ``_acquire_run_lock``."""
-        try:
-            self.env.cr.execute(
-                "SELECT pg_advisory_unlock(%s, %s)",
-                (JOB_RUN_LOCK_NAMESPACE, self.id),
-            )
-        except Exception as exc:
-            # An aborted transaction cannot send the unlock; never mask the
-            # original error that aborted it.
-            _logger.warning("Could not release backup run lock: %s", exc)
+        """Release the liveness lock taken by ``_acquire_run_lock``.
+
+        An aborted transaction cannot send the unlock (psycopg2 raises
+        ``InFailedSqlTransaction``), and a session advisory lock survives the
+        rollback; on Odoo's pooled connections it would stay held by the
+        connection and keep the job "alive" forever. When the first attempt
+        fails, roll back to a usable transaction state and unlock again.
+        """
+        for attempt in (1, 2):
+            try:
+                self.env.cr.execute(
+                    "SELECT pg_advisory_unlock(%s, %s)",
+                    (JOB_RUN_LOCK_NAMESPACE, self.id),
+                )
+                return
+            except Exception as exc:
+                if attempt == 1:
+                    _logger.warning(
+                        "Backup run lock release failed (%s); rolling back to retry",
+                        exc,
+                    )
+                    try:
+                        self.env.cr.rollback()
+                    except Exception:
+                        _logger.error("Backup run lock could not be released")
+                        return
+                else:
+                    _logger.error("Backup run lock could not be released: %s", exc)
 
     @api.model
     def _live_run_lock_job_ids(self, job_ids):

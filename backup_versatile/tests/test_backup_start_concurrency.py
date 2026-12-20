@@ -10,11 +10,16 @@ import datetime
 import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
+from unittest.mock import patch
+
+import psycopg2
 
 from odoo import api, fields
 from odoo.modules.registry import Registry
 from odoo.orm.environments import Transaction
 from odoo.tests.common import BaseCase, get_db_name, tagged
+
+from odoo.addons.backup_versatile.models.backup_job import JOB_RUN_LOCK_NAMESPACE
 
 
 @tagged("backup_versatile", "standard", "post_install", "-at_install")
@@ -84,6 +89,28 @@ class TestBackupStartConcurrency(BaseCase):
             env = self._env(cr)
             env["backup.job"].search([("config_id", "=", self.config_id)]).unlink()
 
+    def _wait_for_waiting_advisory_lock(self, timeout=5):
+        """Wait until a session is blocked waiting for an advisory lock."""
+        deadline = time.monotonic() + timeout
+        while time.monotonic() < deadline:
+            with self.registry.cursor() as cr:
+                cr.execute(
+                    "SELECT count(*) FROM pg_locks "
+                    "WHERE locktype = 'advisory' AND NOT granted "
+                    "AND database = (SELECT oid FROM pg_database "
+                    "                WHERE datname = current_database())"
+                )
+                if cr.fetchone()[0]:
+                    return True
+            time.sleep(0.05)
+        return False
+
+    def _job_ids_and_statuses(self):
+        with self.registry.cursor() as cr:
+            env = self._env(cr)
+            jobs = env["backup.job"].search([("config_id", "=", self.config_id)])
+            return {job.id: job.status for job in jobs}
+
     def test_second_start_waits_for_the_winner_then_returns_its_job(self):
         winner_locked = threading.Event()
         release_winner = threading.Event()
@@ -122,13 +149,14 @@ class TestBackupStartConcurrency(BaseCase):
             self.assertTrue(winner_locked.wait(timeout=10))
             loser_future = pool.submit(run_loser)
             try:
-                time.sleep(1.0)
                 # While the winner's transaction is open the second start must
-                # block on the config lock instead of starting its own dump.
-                self.assertFalse(
-                    loser_future.done(),
-                    "create_backup did not wait for the winner's transaction",
+                # block on the config lock instead of starting its own dump:
+                # wait until its advisory lock request shows up as ungranted.
+                self.assertTrue(
+                    self._wait_for_waiting_advisory_lock(),
+                    "second start did not block on the config advisory lock",
                 )
+                self.assertFalse(loser_future.done())
                 release_winner.set()
                 loser_result = loser_future.result(timeout=15)
             finally:
@@ -191,3 +219,87 @@ class TestBackupStartConcurrency(BaseCase):
                 # Never leave a session lock on a pooled connection.
                 self._env(holder)["backup.job"].browse(job_id)._release_run_lock()
                 holder.close()
+
+    def test_stale_committed_job_does_not_block_the_first_start(self):
+        with self.registry.cursor() as cr:
+            env = self._env(cr)
+            stale = env["backup.job"].create(
+                {
+                    "config_id": self.config_id,
+                    "database_name": get_db_name(),
+                    "backup_format": "zip",
+                    "status": "running",
+                    "start_time": fields.Datetime.now() - datetime.timedelta(hours=7),
+                }
+            )
+            stale_id = stale.id
+
+        with self.registry.cursor() as cr:
+            env = self._env(cr)
+            job_model = type(env["backup.job"])
+        processed = []
+
+        def fake_process(job):
+            processed.append(job.id)
+            return {"success": True, "backup_job": job, "message": "ok"}
+
+        with patch.object(job_model, "_process_backup", fake_process):
+            with self.registry.cursor() as cr:
+                env = self._env(cr)
+                result = env["backup.config"].browse(self.config_id).create_backup()
+                cr.commit()
+
+        # The first click closed the dead row and started the new backup; it
+        # was not handed back its own just-closed job through the fresh read.
+        self.assertEqual(result["params"]["type"], "success")
+        self.assertEqual(len(processed), 1)
+        self.assertNotEqual(processed[0], stale_id)
+        statuses = self._job_ids_and_statuses()
+        self.assertEqual(statuses.get(stale_id), "error")
+        self.assertEqual(statuses.get(processed[0]), "running")
+        self.assertEqual(len(statuses), 2)
+
+    def test_release_run_lock_recovers_from_an_aborted_transaction(self):
+        with self.registry.cursor() as cr:
+            env = self._env(cr)
+            job = env["backup.job"].create(
+                {
+                    "config_id": self.config_id,
+                    "database_name": get_db_name(),
+                    "backup_format": "zip",
+                    "status": "running",
+                    "start_time": fields.Datetime.now() - datetime.timedelta(hours=7),
+                }
+            )
+            job_id = job.id
+
+        cr = self.registry.cursor()
+        try:
+            env = self._env(cr)
+            job = env["backup.job"].browse(job_id)
+            job._acquire_run_lock()
+            with self.assertRaises(psycopg2.Error):
+                cr.execute("SELECT 1/0")
+            # The transaction is aborted here; the first unlock attempt fails
+            # and the release must roll back and unlock on the retry.
+            job._release_run_lock()
+            with self.registry.cursor() as check_cr:
+                check_cr.execute(
+                    "SELECT count(*) FROM pg_locks "
+                    "WHERE locktype = 'advisory' AND objsubid = 2 "
+                    "AND classid::bigint = %s AND objid::bigint = %s "
+                    "AND granted",
+                    (JOB_RUN_LOCK_NAMESPACE, job_id),
+                )
+                self.assertEqual(check_cr.fetchone()[0], 0)
+            with self.registry.cursor() as sweep_cr:
+                sweep_env = self._env(sweep_cr)
+                self.assertEqual(sweep_env["backup.job"]._cleanup_stuck_jobs(), 1)
+                sweep_cr.commit()
+            with self.registry.cursor() as cr2:
+                env2 = self._env(cr2)
+                closed = env2["backup.job"].browse(job_id)
+                self.assertEqual(closed.status, "error")
+                self.assertIn("interrupted", closed.error_message or "")
+        finally:
+            cr.close()

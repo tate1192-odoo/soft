@@ -66,7 +66,12 @@ second click; when the worker dies PostgreSQL drops the lock with its
 connection and the next sweep closes the row, letting a new start proceed.
 The "is a job already running?" check is also made against a fresh connection:
 Odoo cursors run at REPEATABLE READ, so a request whose snapshot predates the
-winner's commit would otherwise not see the row the lock was protecting.
+winner's commit would otherwise not see the row the lock was protecting. That
+read applies the same liveness rule as the sweep: the dead row a request just
+closed (still committed as ``running`` until the transaction ends) does not
+block the start that closed it. A run lock is released even when the backup's
+transaction aborted: the release rolls back and retries, so the lock is not
+left on a pooled connection.
 
 Providers
 =========
@@ -187,12 +192,13 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 259 test methods in twenty-three files: file filtering, encryption,
+``tests/`` holds 261 test methods in twenty-three files: file filtering, encryption,
 credential encryption at rest, key management, path safety, provider preflight,
 database preflight, the rclone
 command line, RPC security, the restore guard, restore safety, atomic uploads,
 backup integrity, backup start serialization (including two-connection
-concurrency on the start and run locks), retention policy,
+concurrency on the start and run locks, stale-row replacement and aborted
+transaction lock release), retention policy,
 retention/artifact ownership, the paramiko SFTP session, ZIP verification,
 notifications, UI configuration and authorization scope. They run without a
 network or a remote server: the SFTP session and rclone are stubbed.

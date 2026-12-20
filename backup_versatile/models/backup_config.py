@@ -290,7 +290,7 @@ class BackupConfig(models.Model):
             (f"backup_config:{self.id}",),
         )
 
-    def _find_running_backup_job_id(self):
+    def _find_running_backup_job_id(self, max_age_hours=6):
         """Return the id of the job in progress for this configuration, if any.
 
         Odoo cursors run at REPEATABLE READ, so a request whose first query
@@ -299,6 +299,13 @@ class BackupConfig(models.Model):
         below covers uncommitted rows of this transaction (tests, a job just
         claimed here); when it finds nothing, a fresh pooled connection reads
         the committed state before the request is allowed to dump.
+
+        The fresh read applies the same liveness rule as
+        ``backup.job._cleanup_stuck_jobs``: a committed row that is old and
+        whose worker holds no run lock is dead, even when the sweep just marked
+        it failed in this transaction (that write is not committed yet and the
+        fresh connection still sees ``running``). Such a row must not block the
+        start that closed it.
         """
         running_job = self.env["backup.job"].search(
             [
@@ -309,15 +316,28 @@ class BackupConfig(models.Model):
         )
         if running_job:
             return running_job.id
+        from .backup_job import JOB_RUN_LOCK_NAMESPACE
+
+        cutoff = fields.Datetime.now() - datetime.timedelta(hours=max_age_hours)
         conn = sql_db.db_connect(self.env.cr.dbname)
         with conn.cursor() as fresh_cr:
             fresh_cr.execute(
                 SQL(
-                    "SELECT id FROM %s "
-                    "WHERE config_id = %s AND status IN ('pending', 'running') "
-                    "ORDER BY id LIMIT 1",
+                    "SELECT j.id FROM %s j "
+                    "WHERE j.config_id = %s "
+                    "AND j.status IN ('pending', 'running') "
+                    "AND (j.start_time >= %s OR EXISTS ("
+                    "  SELECT 1 FROM pg_locks l "
+                    "   WHERE l.locktype = 'advisory' AND l.objsubid = 2 "
+                    "     AND l.classid::bigint = %s AND l.objid::bigint = j.id "
+                    "     AND l.granted "
+                    "     AND l.database = (SELECT oid FROM pg_database "
+                    "                        WHERE datname = current_database()))) "
+                    "ORDER BY j.id LIMIT 1",
                     SQL.identifier(self.env["backup.job"]._table),
                     self.id,
+                    cutoff,
+                    JOB_RUN_LOCK_NAMESPACE,
                 )
             )
             row = fresh_cr.fetchone()
