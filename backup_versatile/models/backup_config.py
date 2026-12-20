@@ -271,6 +271,57 @@ class BackupConfig(models.Model):
                 )
             )
 
+    def _lock_backup_start(self):
+        """Serialize backup starts of this configuration in the database.
+
+        ``pg_advisory_xact_lock`` blocks a second request (double click, two
+        tabs, the scheduled action racing a manual run) until the winner's
+        transaction commits. ``backup.job._commit_progress`` commits the new
+        job row at the start of ``_process_backup``, before any dump begins,
+        so the loser's ``_get_running_backup_job`` check always sees the row.
+        """
+        self.ensure_one()
+        # Pending ORM writes of this transaction must be visible to SQL.
+        self.env.flush_all()
+        self.env.cr.execute(
+            "SELECT pg_advisory_xact_lock(hashtext(%s))",
+            (f"backup_config:{self.id}",),
+        )
+
+    def _get_running_backup_job(self):
+        """Return the job already in progress for this configuration, if any."""
+        return self.env["backup.job"].search(
+            [
+                ("config_id", "=", self.id),
+                ("status", "in", ("pending", "running")),
+            ],
+            limit=1,
+        )
+
+    def _backup_already_running_response(self, running_job):
+        """Report ``running_job`` instead of starting a second dump.
+
+        Manual callers get a warning notification; programmatic callers (the
+        scheduled action) get the job back and skip this cycle there.
+        """
+        if not self.env.context.get("manual_execution", True):
+            return running_job
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": self.env._("Backup Already Running"),
+                "message": self.env._(
+                    "A backup is already running for this configuration "
+                    "(job #%(job_id)s). Wait for it to finish before "
+                    "starting another.",
+                    job_id=running_job.id,
+                ),
+                "type": "warning",
+                "sticky": False,
+            },
+        }
+
     def create_backup(self):
         """
         Create a backup using this configuration.
@@ -301,6 +352,14 @@ class BackupConfig(models.Model):
                     raise UserError("Encryption key must be exactly 32 bytes.")
             except Exception as e:
                 raise UserError(f"Invalid encryption key: {e}") from e
+
+        # One dump per configuration at a time: a double click or the cron
+        # racing a manual run must not start a second pg_dump on the same DB.
+        self._lock_backup_start()
+        self.env["backup.job"]._cleanup_stuck_jobs()
+        running_job = self._get_running_backup_job()
+        if running_job:
+            return self._backup_already_running_response(running_job)
 
         # Create backup job
         is_manual = self.env.context.get("manual_execution", True)
@@ -1293,6 +1352,17 @@ class BackupConfig(models.Model):
                 _logger.info("Starting backup for configuration: %s", config.name)
                 # Set context to indicate programmatic execution
                 backup_job = config.with_context(manual_execution=False).create_backup()
+                if backup_job.status in ("pending", "running"):
+                    # create_backup handed back the job already in progress;
+                    # starting another dump on the same database is what this
+                    # cycle must not do, and retention waits for that job.
+                    _logger.info(
+                        "Configuration %s already has backup job #%s in "
+                        "progress; skipping this scheduled run",
+                        config.name,
+                        backup_job.id,
+                    )
+                    continue
                 _logger.info(
                     "Backup completed for configuration %s, status: %s",
                     config.name,

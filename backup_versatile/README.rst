@@ -51,6 +51,15 @@ Retrying is claimed atomically: the job is moved from ``error``/``warning`` to
 click (or a second worker) is rejected instead of running the same dump twice
 under the same name.
 
+Starts are serialized per configuration: a transaction advisory lock makes a
+double click, a second tab or the scheduled action racing a manual run wait for
+the first job's row to commit, then return that running job instead of starting
+a second ``pg_dump`` of the same database. A manual click gets a warning
+notification naming the job; the daily scheduled action skips the configuration
+for that cycle (and its retention waits for the running job to finish). A
+``running`` row older than six hours is closed as interrupted first, so a dead
+worker cannot block new backups.
+
 Providers
 =========
 
@@ -170,14 +179,14 @@ active and has at least one active provider.
 Tests
 =====
 
-``tests/`` holds 234 test methods in twenty-one files: file filtering, encryption,
+``tests/`` holds 256 test methods in twenty-two files: file filtering, encryption,
 credential encryption at rest, key management, path safety, provider preflight,
 database preflight, the rclone
 command line, RPC security, the restore guard, restore safety, atomic uploads,
-backup integrity, retention policy, retention/artifact ownership, the paramiko
-SFTP session, ZIP verification, notifications, UI configuration and
-authorization scope. They run without a network or a remote server: the SFTP
-session and rclone are stubbed.
+backup integrity, backup start serialization, retention policy,
+retention/artifact ownership, the paramiko SFTP session, ZIP verification,
+notifications, UI configuration and authorization scope. They run without a
+network or a remote server: the SFTP session and rclone are stubbed.
 
 The credential migration has its own end-to-end drill, because the unit tests
 can only exercise the migration helper against a synthetic table:

@@ -63,6 +63,16 @@ msgstr ""
 "                                yedekleriniz kalıcı olarak kurtarılamaz."
 
 #. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+msgid ""
+"A backup is already running for this configuration (job #%(job_id)s). Wait "
+"for it to finish before starting another."
+msgstr ""
+"Bu yapılandırma için zaten bir yedek çalışıyor (iş #%(job_id)s). Yenisini "
+"başlatmadan önce bitmesini bekleyin."
+
+#. module: backup_versatile
 #: model:ir.model.fields,help:backup_versatile.field_backup_config__encrypt_key
 msgid ""
 "AES-256 key encoded as base64 (exactly 32 bytes = 44 base64 chars). Use "
@@ -194,6 +204,12 @@ msgstr "Azure Blob Depolama"
 #: model:ir.model.fields.selection,name:backup_versatile.selection__backup_provider_cloud__cloud_service__b2
 msgid "Backblaze B2"
 msgstr "Backblaze B2"
+
+#. module: backup_versatile
+#. odoo-python
+#: code:addons/backup_versatile/models/backup_config.py:0
+msgid "Backup Already Running"
+msgstr "Yedek Zaten Çalışıyor"
 
 #. module: backup_versatile
 #: model:ir.model,name:backup_versatile.model_backup_artifact
