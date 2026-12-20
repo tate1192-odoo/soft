@@ -654,109 +654,17 @@ class BackupConfig(models.Model):
         self._assert_backup_admin()
         self.ensure_one()
 
-        is_manual = self.env.context.get("manual_execution", True)
         results = []
         total_deleted = 0
-
         for provider in self.all_providers:
-            try:
-                # Get only backups whose exact filename is associated with a
-                # successful upload to this provider by a successful job.
-                backups = self._get_owned_backups(provider)
-
-                # Determine which backups to delete
-                backups_to_delete = self._get_backups_to_delete(backups)
-
-                deleted_count = 0
-                failed_count = 0
-
-                # Delete old backups
-                for backup in backups_to_delete:
-                    # Local listings carry the exact path. Passing only the
-                    # basename would make deletion search again and could pick
-                    # a different same-named file from another subdirectory.
-                    delete_target = backup["filename"]
-                    if provider._name == "backup.provider.local" and backup.get(
-                        "full_path"
-                    ):
-                        delete_target = backup["full_path"]
-                    result = provider.delete_backup(delete_target)
-                    if result.get("success"):
-                        deleted_count += 1
-                        artifact_ids = backup.get("_artifact_ids")
-                        if artifact_ids:
-                            self.env["backup.artifact"].browse(artifact_ids).write(
-                                {
-                                    "active": False,
-                                    "deleted_date": fields.Datetime.now(),
-                                }
-                            )
-                        _logger.info(
-                            "Deleted old backup %s from provider %s",
-                            backup["filename"],
-                            provider.name,
-                        )
-                    else:
-                        failed_count += 1
-                        _logger.warning(
-                            "Failed to delete backup %s from provider %s: %s",
-                            backup["filename"],
-                            provider.name,
-                            result.get("message", "Unknown error"),
-                        )
-
-                results.append(
-                    {
-                        "provider": provider.name,
-                        "success": True,
-                        "deleted": deleted_count,
-                        "failed": failed_count,
-                        "total_backups": len(backups),
-                    }
-                )
-                total_deleted += deleted_count
-
-            except Exception as e:
-                _logger.error(
-                    "Error cleaning up backups for provider %s: %s",
-                    provider.name,
-                    str(e),
-                )
-                results.append(
-                    {
-                        "provider": provider.name,
-                        "success": False,
-                        "error": str(e),
-                        "deleted": 0,
-                        "failed": 0,
-                        "total_backups": 0,
-                    }
-                )
+            result = self._cleanup_provider_backups(provider)
+            results.append(result)
+            total_deleted += result["deleted"]
 
         # Prune the job history too: file retention above only deletes the
         # stored backups, so the backup.job rows (and their log text) would
         # otherwise accumulate on every run.
-        jobs_deleted = 0
-        if self.job_retention_days:
-            job_cutoff = fields.Datetime.now() - datetime.timedelta(
-                days=self.job_retention_days
-            )
-            old_jobs = self.env["backup.job"].search(
-                [
-                    ("config_id", "=", self.id),
-                    ("start_time", "<", job_cutoff),
-                    ("status", "not in", ("running", "pending")),
-                ]
-            )
-            if old_jobs:
-                jobs_deleted = len(old_jobs)
-                old_jobs.unlink()
-                _logger.info(
-                    "Pruned %d backup job record(s) older than %d day(s) for config %s",
-                    jobs_deleted,
-                    self.job_retention_days,
-                    self.name,
-                )
+        jobs_deleted = self._prune_old_jobs()
 
         # Close out job rows orphaned by a dead worker (see
         # backup.job._commit_progress): a killed worker leaves its job
@@ -764,52 +672,154 @@ class BackupConfig(models.Model):
         stuck_count = self.env["backup.job"]._cleanup_stuck_jobs()
 
         # Return notification for manual execution
-        if is_manual:
-            # Create summary message
-            message_parts = [f"Cleanup completed! Policy: {self.retention_policy}", ""]
+        if self.env.context.get("manual_execution", True):
+            return self._cleanup_old_backups_notification(
+                results, total_deleted, jobs_deleted, stuck_count
+            )
 
-            if self.retention_policy == "count":
-                message_parts.append(
-                    f"Keeping last {self.retention_count} backups per provider"
-                )
-            elif self.retention_policy == "days":
-                message_parts.append(f"Keeping backups for {self.retention_days} days")
+    def _cleanup_provider_backups(self, provider):
+        """Delete the stale backups of one provider and summarise the run."""
+        try:
+            # Get only backups whose exact filename is associated with a
+            # successful upload to this provider by a successful job.
+            backups = self._get_owned_backups(provider)
 
-            message_parts.extend(["", f"Total files deleted: {total_deleted}", ""])
-            if jobs_deleted:
-                message_parts.append(f"Job records pruned: {jobs_deleted}")
-                message_parts.append("")
-            if stuck_count:
-                message_parts.append(
-                    f"Interrupted jobs marked as failed: {stuck_count}"
-                )
-                message_parts.append("")
+            # Determine which backups to delete
+            backups_to_delete = self._get_backups_to_delete(backups)
 
-            for result in results:
-                if result["success"]:
-                    message_parts.append(f"✓ {result['provider']}:")
-                    message_parts.append(f"  Total backups: {result['total_backups']}")
-                    message_parts.append(f"  Deleted: {result['deleted']}")
-                    if result["failed"] > 0:
-                        message_parts.append(f"  Failed: {result['failed']}")
+            deleted_count = 0
+            failed_count = 0
+            for backup in backups_to_delete:
+                if self._delete_provider_backup(provider, backup):
+                    deleted_count += 1
                 else:
-                    message_parts.append(f"✗ {result['provider']}: {result['error']}")
-                message_parts.append("")
-
-            notification_type = "success" if total_deleted > 0 else "info"
-            if any(not r["success"] for r in results):
-                notification_type = "warning"
+                    failed_count += 1
 
             return {
-                "type": "ir.actions.client",
-                "tag": "display_notification",
-                "params": {
-                    "title": "Backup Cleanup Results",
-                    "message": "\n".join(message_parts),
-                    "type": notification_type,
-                    "sticky": True,
-                },
+                "provider": provider.name,
+                "success": True,
+                "deleted": deleted_count,
+                "failed": failed_count,
+                "total_backups": len(backups),
             }
+
+        except Exception as e:
+            _logger.error(
+                "Error cleaning up backups for provider %s: %s",
+                provider.name,
+                str(e),
+            )
+            return {
+                "provider": provider.name,
+                "success": False,
+                "error": str(e),
+                "deleted": 0,
+                "failed": 0,
+                "total_backups": 0,
+            }
+
+    def _delete_provider_backup(self, provider, backup):
+        """Delete one owned backup file and archive its artifact rows."""
+        # Local listings carry the exact path. Passing only the basename would
+        # make deletion search again and could pick a different same-named file
+        # from another subdirectory.
+        delete_target = backup["filename"]
+        if provider._name == "backup.provider.local" and backup.get("full_path"):
+            delete_target = backup["full_path"]
+        result = provider.delete_backup(delete_target)
+        if not result.get("success"):
+            _logger.warning(
+                "Failed to delete backup %s from provider %s: %s",
+                backup["filename"],
+                provider.name,
+                result.get("message", "Unknown error"),
+            )
+            return False
+
+        artifact_ids = backup.get("_artifact_ids")
+        if artifact_ids:
+            self.env["backup.artifact"].browse(artifact_ids).write(
+                {"active": False, "deleted_date": fields.Datetime.now()}
+            )
+        _logger.info(
+            "Deleted old backup %s from provider %s",
+            backup["filename"],
+            provider.name,
+        )
+        return True
+
+    def _prune_old_jobs(self):
+        """Delete finished job rows older than ``job_retention_days``."""
+        if not self.job_retention_days:
+            return 0
+        job_cutoff = fields.Datetime.now() - datetime.timedelta(
+            days=self.job_retention_days
+        )
+        old_jobs = self.env["backup.job"].search(
+            [
+                ("config_id", "=", self.id),
+                ("start_time", "<", job_cutoff),
+                ("status", "not in", ("running", "pending")),
+            ]
+        )
+        if not old_jobs:
+            return 0
+        jobs_deleted = len(old_jobs)
+        old_jobs.unlink()
+        _logger.info(
+            "Pruned %d backup job record(s) older than %d day(s) for config %s",
+            jobs_deleted,
+            self.job_retention_days,
+            self.name,
+        )
+        return jobs_deleted
+
+    def _cleanup_old_backups_notification(
+        self, results, total_deleted, jobs_deleted, stuck_count
+    ):
+        """Build the manual-execution notification for a cleanup run."""
+        message_parts = [f"Cleanup completed! Policy: {self.retention_policy}", ""]
+
+        if self.retention_policy == "count":
+            message_parts.append(
+                f"Keeping last {self.retention_count} backups per provider"
+            )
+        elif self.retention_policy == "days":
+            message_parts.append(f"Keeping backups for {self.retention_days} days")
+
+        message_parts.extend(["", f"Total files deleted: {total_deleted}", ""])
+        if jobs_deleted:
+            message_parts.append(f"Job records pruned: {jobs_deleted}")
+            message_parts.append("")
+        if stuck_count:
+            message_parts.append(f"Interrupted jobs marked as failed: {stuck_count}")
+            message_parts.append("")
+
+        for result in results:
+            if result["success"]:
+                message_parts.append(f"✓ {result['provider']}:")
+                message_parts.append(f"  Total backups: {result['total_backups']}")
+                message_parts.append(f"  Deleted: {result['deleted']}")
+                if result["failed"] > 0:
+                    message_parts.append(f"  Failed: {result['failed']}")
+            else:
+                message_parts.append(f"✗ {result['provider']}: {result['error']}")
+            message_parts.append("")
+
+        notification_type = "success" if total_deleted > 0 else "info"
+        if any(not r["success"] for r in results):
+            notification_type = "warning"
+
+        return {
+            "type": "ir.actions.client",
+            "tag": "display_notification",
+            "params": {
+                "title": "Backup Cleanup Results",
+                "message": "\n".join(message_parts),
+                "type": notification_type,
+                "sticky": True,
+            },
+        }
 
     @staticmethod
     def _split_provider_result_key(key):
